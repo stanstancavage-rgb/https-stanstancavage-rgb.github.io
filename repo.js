@@ -113,7 +113,7 @@
         $.ajax({
             url: 'https://api.github.com/repos/' + _this.settings.user + '/' + _this.settings.name + '/git/trees/' + _this.settings.branch + '?recursive=1',
             type: 'GET',
-            headers: {'Authorization': 'Bearer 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', 'Accept: application/vnd.github+json', 'X-GitHub-Api-Version: 2026-03-10'},
+            headers: {'Authorization': 'Bearer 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'},
             dataType: 'jsonp',
             success: function(response){
 
