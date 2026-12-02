@@ -112,7 +112,8 @@
         // Query Github Tree API
         $.ajax({
             url: 'https://api.github.com/repos/' + _this.settings.user + '/' + _this.settings.name + '/git/trees/' + _this.settings.branch + '?recursive=1',
-            type: 'GET',headers: {"Authorization": "Bearer YOUR_ACCESS_TOKEN"),
+            type: 'GET',
+            headers: {"Authorization": "Bearer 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"),
             data: {},
             dataType: 'jsonp',
             success: function(response){
