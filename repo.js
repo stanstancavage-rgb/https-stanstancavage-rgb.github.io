@@ -220,7 +220,7 @@
                             $.ajax({
                                 url: 'https://api.github.com/repos/' + _this.settings.user + '/' + _this.settings.name + '/contents/' + link.data('path') + '?ref=' + _this.settings.branch,
                                 type: 'GET',
-                                data: {},
+                                headers: {'Authorization': 'Bearer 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'},
                                 dataType: 'jsonp',
                                 success: function(response){
                                     var fileContainer = $('<div class="file page" id="' + link.data('id') + '"></div>'),
