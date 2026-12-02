@@ -16,6 +16,7 @@
  * Dual licensed under the MIT and GPL licenses.
  * http://darcyclarke.me/
  */
+
  (function($){
 
     // Github repo
