@@ -12,8 +12,33 @@
   </head>
 
 <body>
+    <nav></nav>
     <button>https-stanstancavage-rgb.github.io</button> | <button>testing-appium-app-browserstack-sdk</button>
     <div id="spot3"></div>
 </body>
+    <script>
+    function getRepos(){
+        var userRepos = [];
+        var buttons = '';
+        $.ajax({
+            url: 'https://api.github.com/users/stanstancavage-rgb/repos',
+            type: 'GET',
+            dataType: 'jsonp',
+            success: function(response){
+                var listLength = response.data.length;
+                var index = 0;
+                $.each(response.data, function(i){
+                   buttons += '<button>' + response.data.name + '</button>');
+                   index++;
+                };
+            },
+            error : function(response){
+                if(console && console.log)
+                    console.log('Request Error:', response);
+            }
+        });
+        jQuery("nav").html(buttons);
+    };
+    </script>
     <script>$('div#spot3').repo({ user: 'stanstancavage-rgb', name: 'testing-appium-app-browserstack-sdk', branch: 'main' })</script>
 </html>
