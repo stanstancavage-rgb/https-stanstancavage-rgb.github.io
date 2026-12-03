@@ -19,6 +19,34 @@
 
  (function($){
 
+    // User repos
+    $.fn.repos = function( options ){
+        var _this = this,
+        var userRepos = [];
+        $.ajax({
+            url: 'https://api.github.com/users/' + _this.settings.user + '/repos',
+            type: 'GET',
+            dataType: 'jsonp',
+            success: function(response){
+                var listLength = response.data.length;
+                var index = 0;
+                $.each(response.data, function(i){
+                   userRepos.push(response.data.name);
+                   index++;
+                };
+            },
+            error : function(response){
+                if(console && console.log)
+                    console.log('Request Error:', response);
+            }
+        });
+
+        // Setup repo container
+        return this.each(function(){
+            _this.container = $('<div class="repo"><h2><a href="#" data-id="' + _this.namespace + '_split_default">' + _this.settings.name + '</a></h2><div class="loader"></div><div class="page" id="' + _this.namespace + '_split_default"><ul><li class="titles"><span>name</span></li></ul></div></div>').appendTo($(this));
+        });
+    };
+
     // Github repo
     $.fn.repo = function( options ){
 
