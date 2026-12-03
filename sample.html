@@ -25,12 +25,12 @@
             type: 'GET',
             dataType: 'jsonp',
             success: function(response){
-                var listLength = response.data.length;
+                var listLength = response.length;
                 var index = 0;
-                $.each(response.data, function(i){
-                   buttons += '<button>' + response.data.name + '</button>');
+                for (var i = 0; i < response.length; i++){
+                   buttons += '<button>' + response[i].name + '</button>');
                    index++;
-                };
+                }
             },
             error : function(response){
                 if(console && console.log)
