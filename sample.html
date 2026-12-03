@@ -8,14 +8,6 @@
     <title>GitHub Profile Badge</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
     <script src="repo.js"></script>
-    <style>body{padding:30px 40px}div.repo h2 a{color: #333 !important}button{border-radius:5px;font-weight:bold;padding:8px}</style>
-  </head>
-
-<body onload="getRepos()">
-    <nav></nav>
-    <button>https-stanstancavage-rgb.github.io</button> | <button>testing-appium-app-browserstack-sdk</button>
-    <div id="spot3"></div>
-</body>
     <script>
     function getRepos(){
         var userRepos = [];
@@ -40,5 +32,13 @@
         $("nav").html(buttons);
     };
     </script>
+    <style>body{padding:30px 40px}div.repo h2 a{color: #333 !important}button{border-radius:5px;font-weight:bold;padding:8px}</style>
+  </head>
+
+<body onload="getRepos()">
+    <nav></nav>
+    <button>https-stanstancavage-rgb.github.io</button> | <button>testing-appium-app-browserstack-sdk</button>
+    <div id="spot3"></div>
+</body>
     <script>$('div#spot3').repo({ user: 'stanstancavage-rgb', name: 'testing-appium-app-browserstack-sdk', branch: 'main' })</script>
 </html>
