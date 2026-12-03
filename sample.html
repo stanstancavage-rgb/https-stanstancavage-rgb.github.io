@@ -12,16 +12,14 @@
     function getRepos(){
         var userRepos = [];
         var buttons = '';
-        $.ajax({
+        jQuery.ajax({
             url: 'https://api.github.com/users/stanstancavage-rgb/repos',
             type: 'GET',
             dataType: 'jsonp',
             success: function(response){
                 var listLength = response.length;
-                var index = 0;
                 for (var i = 0; i < response.length; i++){
                    buttons += '<button>' + response[i].name + '</button>');
-                   index++;
                 }
             },
             error : function(response){
@@ -29,7 +27,7 @@
                     console.log('Request Error:', response);
             }
         });
-        $("nav").html(buttons);
+        jQuery('nav').html(buttons);
     };
     </script>
     <style>body{padding:30px 40px}div.repo h2 a{color: #333 !important}button{border-radius:5px;font-weight:bold;padding:8px}</style>
