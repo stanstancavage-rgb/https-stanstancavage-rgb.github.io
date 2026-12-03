@@ -12,7 +12,7 @@
   </head>
 
 <body>
-    <div id="spot1"><script>getRepos();</script></div>
+    <nav></nav>
     <button>https-stanstancavage-rgb.github.io</button> | <button>testing-appium-app-browserstack-sdk</button>
     <div id="spot3"></div>
 </body>
@@ -37,9 +37,7 @@
                     console.log('Request Error:', response);
             }
         });
-
-        // Setup repo container
-        return buttons;
+        document.querySelector("nav").innerHTML = buttons;
     };
     </script>
     <script>$('div#spot3').repo({ user: 'stanstancavage-rgb', name: 'testing-appium-app-browserstack-sdk', branch: 'main' })</script>
