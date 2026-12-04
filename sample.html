@@ -16,20 +16,16 @@
             dataType: 'jsonp',
             success: function(response){
                 // Loop using jQuery's $.each or native .forEach()
+                var index = 0;
                 jQuery.each(response, function(index, repo) {
-                  jQuery('nav').append(`<button>'+repo.name+'</button>`);
+                  jQuery('nav').append('<button>' + repo.name + '</button>');
                 });
-                //var listLength = response.length;
-                //for (var i = 0; i < response.length; i++){
-                //   buttons += '<button>' + response[i].name + '</button>');
-                //}
             },
             error : function(response){
                 if(console && console.log)
                     console.log('Request Error:', response);
             }
         });
-        //jQuery('nav').html(buttons);
     };
     </script>
     <script src="repo.js"></script>
