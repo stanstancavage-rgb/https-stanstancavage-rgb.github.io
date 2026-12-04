@@ -17,8 +17,9 @@
             success: function(response){
                 // Loop using jQuery's $.each or native .forEach()
                 var index = 0;
-                jQuery.each(response, function(index, repo) {
-                  jQuery('nav').append('<button>' + response.name + '</button>');
+                jQuery.each(response, function() {
+                  jQuery('nav').append('<button>' + response[index].name + '</button>');
+                  index++;
                 });
             },
             error : function(response){
