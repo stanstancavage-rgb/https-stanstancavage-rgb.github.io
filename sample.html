@@ -21,7 +21,7 @@
                 jQuery.each(response, function() {
                   jQuery('nav').append('<button>' + response.data[index].name + '</button>');
                   if(index < response.data.length - 1)  {
-                    jQuery('nav').append(' | ');
+                    jQuery('nav').append(' <b>|</b> ');
                   }
                   index++;
                 });
