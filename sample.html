@@ -19,6 +19,9 @@
                 var index = 0;
                 jQuery.each(response, function() {
                   jQuery('nav').append('<button>' + response.data[index].name + '</button>');
+                  if(index < response.data.length - 1)  {
+                    jQuery('nav').append(' | ');
+                  }
                   index++;
                 });
             },
@@ -34,7 +37,6 @@
   </head>
 <body onload="getRepos()">
     <nav></nav>
-    <button>https-stanstancavage-rgb.github.io</button> | <button>testing-appium-app-browserstack-sdk</button>
     <div id="spot3"></div>
 </body>
     <script>$('div#spot3').repo({ user: 'stanstancavage-rgb', name: 'testing-appium-app-browserstack-sdk', branch: 'main' })</script>
