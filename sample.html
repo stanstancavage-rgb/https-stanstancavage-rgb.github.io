@@ -19,7 +19,7 @@
                 // Loop using jQuery's $.each or native .forEach()
                 var index = 0;
                 jQuery.each(response, function() {
-                  jQuery('nav').append('<button>' + response.data[index].name + '</button>');
+                  jQuery('nav').append('<button onclick="$("div#spot3").repo({ user: "stanstancavage-rgb", name: ' + response.data[index].name + ', branch: "main" })">' + response.data[index].name + '</button>');
                   if(index < response.data.length - 1)  {
                     jQuery('nav').append(' <b>|</b> ');
                   }
