@@ -6,6 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>GitHub Profile Badge</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
+    <script src="repo.js"></script>
     <script>
     function getRepos(){
         var userRepos = [];
@@ -32,7 +33,6 @@
         });
     };
     </script>
-    <script src="repo.js"></script>
     <style>body{padding:30px 40px}div.repo h2 a{text-transform: uppercase;font-family:"Play";color:#333 !important}button{text-transform: uppercase;font-family:"Play";border-radius:5px;font-weight:bold;padding:8px}</style>
   </head>
 <body onload="getRepos()">
