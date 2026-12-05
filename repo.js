@@ -374,7 +374,7 @@
         // clientHeight is element containing fetched results, plus the h1 tag, plus
         // the div repo margin has of 15 pixels.
         return (
-          el[0].clientHeight + _this.container.find("h1").outerHeight(true) + 15
+          el[0].clientHeight + _this.container.find("h2").outerHeight(true) + 15
         );
       },
       getMimeTypeByExtension = function (extension) {
