@@ -5,10 +5,8 @@
     <style>*{font-weight:bold !important;animation: pulse 1.5s infinite alternate}@keyframes pulse{from {text-shadow: 0 0 1px #333, 0 0 1px #333, 0 0 1px #333;}to {text-shadow: 0 0 2px #333, 0 0 2px #333, 0 0 2px #333}}</style>
     <script>
       function printIframe() {
-        const iframe = document.getElementById('myIframe');
-        // Ensure the iframe is focused before printing (required for some browsers)
-        iframe.contentWindow.focus();
-        iframe.contentWindow.print();
+        await document.getElementById('myIframe').contentWindow.focus();
+        document.getElementById('myIframe').contentWindow.print();
       }
     </script>
   </head>
