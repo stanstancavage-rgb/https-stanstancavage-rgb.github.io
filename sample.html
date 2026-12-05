@@ -21,7 +21,7 @@
                 jQuery.each(response, function() {
                   jQuery('nav').append('<button onclick="$(\'div#spot3\').empty();$(\'div#spot3\').repo({user:\'stanstancavage-rgb\',name:\'' + response.data[index].name + '\',branch:\'main\'})">' + response.data[index].name + '</button>');
                   if(index < response.data.length - 1)  {
-                    jQuery('nav').append(' <b>|</b> ');
+                    jQuery('nav').append(' ');
                   }
                   index++;
                 });
@@ -33,7 +33,7 @@
         });
     };
     </script>
-    <style>body{padding:30px 40px}div.repo h2 a{text-transform: uppercase;font-family:"Play";color:#333 !important}button{cursor: pointer;text-transform: uppercase;font-family:"Play";border-radius:5px;font-weight:bold;padding:8px}</style>
+    <style>.repo{overflow:hidden visible !important}body{padding:30px 40px}div.repo h2 a{text-transform: uppercase;font-family:"Play";color:#333 !important}button{cursor: pointer;text-transform: uppercase;font-family:"Play";border-radius:5px;font-weight:bold;padding:8px}</style>
   </head>
 <body onload="getRepos()">
     <nav></nav>
