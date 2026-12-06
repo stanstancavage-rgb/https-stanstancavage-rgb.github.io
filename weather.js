@@ -1,4 +1,4 @@
-if (!sessionStorage.getItem('hasVisited') || sessionStorage.getItem('hasVisited') == NULL) {
+if (sessionStorage.getItem('hasVisited') == NULL) {
   alert(getVisitorLocation());
   sessionStorage.setItem('hasVisited', 'true');
 }
