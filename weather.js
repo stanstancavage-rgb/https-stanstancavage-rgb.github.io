@@ -30,5 +30,3 @@ async function getVisitorLocation() {
     console.error("Error fetching IP location:", error);
   }
 }
-
-getVisitorLocation();
