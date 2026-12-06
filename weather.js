@@ -1,6 +1,8 @@
-if (sessionStorage.getItem('hasVisited') == NULL) {
-  alert(getVisitorLocation());
-  sessionStorage.setItem('hasVisited', 'true');
+function initWeather() {
+  if (sessionStorage.getItem('hasVisited') == NULL) {
+    alert(getVisitorLocation());
+    sessionStorage.setItem('hasVisited', 'true');
+  }
 }
 
 // https://api.weather.gov/points/{latitude},{longitude}
