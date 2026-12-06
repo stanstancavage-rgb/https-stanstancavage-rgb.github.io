@@ -10,9 +10,12 @@
     </script>
     <script src="weather.js"></script>
     <script>
-      function printIframe() {
-        document.getElementById('myIframe').contentWindow.focus();
-        document.getElementById('myIframe').contentWindow.print();
+      function initWeather() {
+        alert(getVisitorLocation());
+        if (sessionStorage.getItem('hasVisited') == NULL) {
+          alert(getVisitorLocation());
+          sessionStorage.setItem('hasVisited', 'true');
+        }
       }
     </script>
   </head>
