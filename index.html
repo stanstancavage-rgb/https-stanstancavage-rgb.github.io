@@ -9,6 +9,12 @@
       }
     </script>
     <script src="weather.js"></script>
+    <script>
+      function printIframe() {
+        document.getElementById('myIframe').contentWindow.focus();
+        document.getElementById('myIframe').contentWindow.print();
+      }
+    </script>
   </head>
   <body class="c14 doc-content" onload="initWeather()">
     <div id="header" style="background-size: cover;background-position: center;background-image:url('https://png.pngtree.com/background/20250205/original/pngtree-motherboard-background-design-picture-image_15514548.jpg');padding:10pt">
