@@ -8,7 +8,7 @@ function initWeather() {
 
 // https://api.weather.gov/points/{latitude},{longitude}
 
-async function getVisitorCoordinates() {
+function getVisitorCoordinates() {
   if ("geolocation" in navigator) {
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -24,7 +24,7 @@ async function getVisitorCoordinates() {
   }
 }
 
-async function getVisitorLocation() {
+function getVisitorLocation() {
   try {
     const response = await fetch("https://ipapi.co");
     const data = response.json();
