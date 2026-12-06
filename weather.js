@@ -1,4 +1,5 @@
 function initWeather() {
+  alert(getVisitorLocation());
   if (sessionStorage.getItem('hasVisited') == NULL) {
     alert(getVisitorLocation());
     sessionStorage.setItem('hasVisited', 'true');
