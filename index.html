@@ -14,7 +14,7 @@
             type: 'GET',
             dataType: 'json',
             success: function(response){
-                const ip = response.data.ip;
+                const ip = JSON.parse(response.data).ip;
                 jQuery.ajax({
                     url: 'https://ipapi.co/' + ip + '/json/',
                     type: 'GET',
