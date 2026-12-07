@@ -63,28 +63,6 @@
       document.getElementById('myIframe').contentWindow.focus();
       document.getElementById('myIframe').contentWindow.print();
     }
-    function getPublicIP() {
-      try {
-        const response = await fetch('https://ipify.org');
-        const data = await response.json();
-        return data.ip;
-      } catch (error) {
-        return false;
-      }
-    }
-    function getVisitorLocation(ip) {
-      if(ip !== false) {
-        try {
-          const response = fetch('https://ipapi.co/' + ip + '/json/');
-          const data = response.json();
-          return data.city + ', ' + data.country_name;
-        } catch (error) {
-          return "Error fetching IP location:" + error;
-        }
-      } else {
-        return "Error fetching IP location...";
-      }
-    }
     if (sessionStorage.getItem('userCoordinates') == null) {
       jQuery('div#dialog').dialog({
         buttons: [{
@@ -94,7 +72,7 @@
           }
         }]
       });
-      jQuery('div#dialog').html(getVisitorLocation(getPublicIP()) + '</br><p>This is the default dialog. The dialog window can be moved, resized and closed with the X icon.</p>');
+      jQuery('div#dialog').html('</br><p>This is the default dialog. The dialog window can be moved, resized and closed with the X icon.</p>');
       sessionStorage.setItem('userCoordinates', 'true');
     }
   </script>
