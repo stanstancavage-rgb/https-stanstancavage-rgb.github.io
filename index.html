@@ -58,7 +58,6 @@
   <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
   <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
   <script>
-    jQuery('iframe#myIframe').height(jQuery('body').innerHeight() - jQuery('div#header').outerHeight());
     function printIframe() {
       document.getElementById('myIframe').contentWindow.focus();
       document.getElementById('myIframe').contentWindow.print();
@@ -75,5 +74,6 @@
       jQuery('div#dialog').html('</br><p>This is the default dialog. The dialog window can be moved, resized and closed with the X icon.</p>');
       sessionStorage.setItem('userCoordinates', 'true');
     }
+    jQuery('iframe#myIframe').height(jQuery('body').innerHeight() - jQuery('div#header').outerHeight());
   </script>
 </html>
