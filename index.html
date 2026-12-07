@@ -96,8 +96,8 @@
             jQuery(this).dialog("close");
           }
         }]
-      });
-      jQuery('div#dialog').html(getVisitorLocation(getPublicIP()) + '</br><p>This is the default dialog. The dialog window can be moved, resized and closed with the X icon.</p>');
+      }); // getVisitorLocation(getPublicIP())
+      jQuery('div#dialog').html(getPublicIP() + '</br><p>This is the default dialog. The dialog window can be moved, resized and closed with the X icon.</p>');
       sessionStorage.setItem('userCoordinates', 'true');
     }
   </script>
