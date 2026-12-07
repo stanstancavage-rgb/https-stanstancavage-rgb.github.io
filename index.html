@@ -67,15 +67,13 @@
   </script>
   <script>
     if (sessionStorage.getItem('userCoordinates') == null) {
-      jQuery( "#dialog" ).dialog({
-        buttons: [
-          {
-            text: "CLOSE",
-            click: function() {
-              jQuery( this ).dialog( "close" );
-            }
+      jQuery('#dialog').dialog({
+        buttons: [{
+          text: "CLOSE",
+          click: function(){
+            jQuery(this).dialog("close");
           }
-        ]
+        }]
       });
       jQuery('div#dialog').html(getVisitorLocation() + '</br><p>This is the default dialog. The dialog window can be moved, resized and closed with the X icon.</p>');
       sessionStorage.setItem('userCoordinates', 'true');
