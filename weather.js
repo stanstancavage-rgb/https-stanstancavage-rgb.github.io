@@ -3,7 +3,7 @@
 
 function getPublicIP() {
   try {
-    const response = await fetch('https://ipify.org');
+    const response = fetch('https://ipify.org');
     const data = await response.json();
     return data.ip;
   } catch (error) {
@@ -30,7 +30,7 @@ function getVisitorCoordinates() {
 function getVisitorLocation(ip) {
   if(ip !== false) {
     try {
-      const response = await fetch('https://ipapi.co/' + ip + '/json/');
+      const response = fetch('https://ipapi.co/' + ip + '/json/');
       const data = response.json();
       return data.city + ', ' + data.country_name;
     } catch (error) {
