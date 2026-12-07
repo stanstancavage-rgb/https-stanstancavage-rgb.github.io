@@ -73,7 +73,7 @@
       return data.ip;
     }
     async function getVisitorLocation(ip) {
-      const data = {};
+      var data = {};
       if(ip !== false) {
         try {
           const response = await fetch('https://ipapi.co/' + ip + '/json/');
