@@ -8,6 +8,30 @@
     <script>
       jQuery(document).ready(function() {
         jQuery('iframe#myIframe').height(jQuery('body').innerHeight() - jQuery('div#header').outerHeight());
+        jQuery.ajax({
+            url: 'https://api.ipify.org?format=json',
+            type: 'GET',
+            dataType: 'json',
+            success: function(response){
+                const ip = response.data.ip;
+                jQuery.ajax({
+                    url: 'https://ipapi.co/' + ip + '/json/',
+                    type: 'GET',
+                    dataType: 'jsonp',
+                    success: function(response){
+                        jQuery('div#dialog').append(return response.data.city + ', ' + response.data.region_code + ', ' + response.data.country_code_iso3;);
+                    },
+                    error : function(response){
+                        if(console && console.log)
+                            console.log('Request Error:', response);
+                    }
+                });
+            },
+            error : function(response){
+                if(console && console.log)
+                    console.log('Request Error:', response);
+            }
+        });
       });
     </script>
   </head>
@@ -62,30 +86,6 @@
     data-testid="cmx25q0oc005411y0asvcujxi-zapier-interfaces-page-embed-iframe">
   </iframe>
   <script>
-    async function getPublicIP() {
-      var data = {};
-      try {
-        const response = await fetch('https://api.ipify.org?format=json');
-        data = await response.json();
-      } catch (error) {
-        return false;
-      }
-      return data.ip;
-    }
-    async function getVisitorLocation(ip) {
-      var data = {};
-      if(ip !== false) {
-        try {
-          const response = await fetch('https://ipapi.co/' + ip + '/json/');
-          data = await response.json();
-        } catch (error) {
-          return "Error fetching visitor location:" + error;
-        }
-      } else {
-        return "Error fetching IP address...";
-      }
-      return data.city + ', ' + data.region_code + ', ' + data.country_code_iso3;
-    }
     function printIframe() {
       document.getElementById('myIframe').contentWindow.focus();
       document.getElementById('myIframe').contentWindow.print();
