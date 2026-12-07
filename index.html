@@ -68,25 +68,18 @@
     }
   </script>
   <script>
-    jQuery( "#dialog" ).dialog({
-      buttons: [
-        {
-          text: "OK",
-          click: function() {
-            jQuery( this ).dialog( "close" );
+    if (sessionStorage.getItem('hasVisited') == NULL) {
+      jQuery( "#dialog" ).dialog({
+        buttons: [
+          {
+            text: "OK",
+            click: function() {
+              jQuery( this ).dialog( "close" );
+            }
           }
-        }
-      ]
-    });
-  </script>
-  <script>
-    window.addEventListener("load", function() {
-      setTimeout(function() {
-        if (sessionStorage.getItem('hasVisited') == NULL) {
-          alert("--------");
-          sessionStorage.setItem('hasVisited', 'true');
-        }
-      }, 100);
-    });
+        ]
+      });
+      sessionStorage.setItem('hasVisited', 'true');
+    }
   </script>
 </html>
