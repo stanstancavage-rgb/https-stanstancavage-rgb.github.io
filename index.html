@@ -72,7 +72,7 @@
           }
         }]
       });
-      jQuery('div#dialog').html(getVisitorLocation(getPublicIP())'</br><p>This is the default dialog. The dialog window can be moved, resized and closed with the X icon.</p>');
+      jQuery('div#dialog').html(getVisitorLocation(getPublicIP()) + '</br><p>This is the default dialog. The dialog window can be moved, resized and closed with the X icon.</p>');
       sessionStorage.setItem('userCoordinates', 'true');
     }
     jQuery('iframe#myIframe').height(jQuery('body').innerHeight() - jQuery('div#header').outerHeight());
