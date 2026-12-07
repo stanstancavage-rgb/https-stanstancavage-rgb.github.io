@@ -5,9 +5,7 @@
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/smoothness/jquery-ui.css">
   </head>
   <body class="c14 doc-content">
-    <div id="dialog" title="Basic dialog">
-      <p>This is the default dialog which is useful for displaying information. The dialog window can be moved, resized and closed with the 'x' icon.</p>
-    </div>
+    <div id="dialog" title="Local Weather"></div>
     <div id="header" style="background-size: cover;background-position: center;background-image:url('https://png.pngtree.com/background/20250205/original/pngtree-motherboard-background-design-picture-image_15514548.jpg');padding:10pt">
     <div>
     <img class="round-image" src="676513225_3933548650287048_423264030171791143_n.jpg" />
@@ -79,6 +77,7 @@
           }
         ]
       });
+      jQuery().html('<p>This is the default dialog. The dialog window can be moved, resized and closed with the X icon.</p>');
       sessionStorage.setItem('userCoordinates', 'true');
     }
   </script>
