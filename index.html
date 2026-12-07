@@ -101,17 +101,6 @@
       document.getElementById('myIframe').contentWindow.focus();
       document.getElementById('myIframe').contentWindow.print();
     }
-    if (sessionStorage.getItem('userCoordinates') == null) {
-      jQuery('div#dialog').dialog({
-        buttons: [{
-          text: "CLOSE",
-          click: function(){
-            jQuery(this).dialog("close");
-          }
-        }]
-      });
-      sessionStorage.setItem('userCoordinates', 'true');
-    }
   </script>
   </body>
 </html>
