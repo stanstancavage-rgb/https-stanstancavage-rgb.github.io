@@ -59,29 +59,12 @@
   <script>function getPublicIP() {
   try {
     const response = fetch('https://ipify.org');
-    const data = await response.json();
+    const data = response.json();
     return data.ip;
   } catch (error) {
     return false;
   }
 }
-
-function getVisitorCoordinates() {
-  if ("geolocation" in navigator) {
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
-      },
-      (error) => {
-        console.error("Location access denied or unavailable:", error.message);
-      }
-    );
-  } else {
-    console.log("Geolocation is not supported by this browser.");
-  }
-}
-
 function getVisitorLocation(ip) {
   if(ip !== false) {
     try {
