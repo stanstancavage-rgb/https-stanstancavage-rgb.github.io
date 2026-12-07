@@ -21,7 +21,7 @@ function getVisitorLocation() {
   try {
     const response = await fetch("https://ipapi.co");
     const data = response.json();
-    return {`City: ${data.city}, Country: ${data.country_name}`};
+    return data.city + ', ' + data.country_name;
   } catch (error) {
     return "Error fetching IP location " + error;
   }
