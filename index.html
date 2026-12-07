@@ -59,7 +59,7 @@
   <script>
     function getPublicIP() {
       try {
-        const response = fetch('https://ipify.org');
+        const response = fetch('https://api.ipify.org?format=json');
         const data = response.json();
         return data.ip;
       } catch (error) {
