@@ -14,19 +14,8 @@
             type: 'GET',
             dataType: 'json',
             success: function(response){
-                const ip = JSON.parse(response).ip;
-                jQuery.ajax({
-                    url: 'https://ipapi.co/' + ip + '/json/',
-                    type: 'GET',
-                    dataType: 'jsonp',
-                    success: function(response){
-                        jQuery('div#dialog').append(response.data.city + ', ' + response.data.region_code + ', ' + response.data.country_code_iso3);
-                    },
-                    error : function(response){
-                        if(console && console.log)
-                            console.log('Request Error:', response);
-                    }
-                });
+                // const ip = JSON.parse(response).ip;
+                jQuery('div#dialog').append(response);
             },
             error : function(response){
                 if(console && console.log)
