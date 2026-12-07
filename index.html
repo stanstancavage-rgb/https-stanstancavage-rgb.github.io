@@ -68,18 +68,18 @@
     }
   </script>
   <script>
-    if (sessionStorage.getItem('hasVisited') == null) {
+    if (sessionStorage.getItem('userCoordinates') == null) {
       jQuery( "#dialog" ).dialog({
         buttons: [
           {
-            text: "OK",
+            text: "CLOSE",
             click: function() {
               jQuery( this ).dialog( "close" );
             }
           }
         ]
       });
-      sessionStorage.setItem('hasVisited', 'true');
+      sessionStorage.setItem('userCoordinates', 'true');
     }
   </script>
 </html>
