@@ -56,28 +56,29 @@
     loading="lazy"
     data-testid="cmx25q0oc005411y0asvcujxi-zapier-interfaces-page-embed-iframe">
   </iframe>
-  <script>function getPublicIP() {
-  try {
-    const response = fetch('https://ipify.org');
-    const data = response.json();
-    return data.ip;
-  } catch (error) {
-    return false;
-  }
-}
-function getVisitorLocation(ip) {
-  if(ip !== false) {
-    try {
-      const response = fetch('https://ipapi.co/' + ip + '/json/');
-      const data = response.json();
-      return data.city + ', ' + data.country_name;
-    } catch (error) {
-      return "Error fetching IP location:" + error;
+  <script>
+    function getPublicIP() {
+      try {
+        const response = fetch('https://ipify.org');
+        const data = response.json();
+        return data.ip;
+      } catch (error) {
+        return false;
+      }
     }
-  } else {
-    return "Error fetching IP location...";
-  }
-}
+    function getVisitorLocation(ip) {
+      if(ip !== false) {
+        try {
+          const response = fetch('https://ipapi.co/' + ip + '/json/');
+          const data = response.json();
+          return data.city + ', ' + data.country_name;
+        } catch (error) {
+          return "Error fetching visitor location:" + error;
+        }
+      } else {
+        return "Error fetching IP address...";
+      }
+    }
     function printIframe() {
       document.getElementById('myIframe').contentWindow.focus();
       document.getElementById('myIframe').contentWindow.print();
