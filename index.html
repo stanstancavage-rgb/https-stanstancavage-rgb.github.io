@@ -6,7 +6,8 @@
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
     <script>
-      jQuery(document).ready(function() {
+    jQuery(document).ready(function() {
+      if (sessionStorage.getItem('userCoordinates') == null) {
         jQuery('iframe#myIframe').height(jQuery('body').innerHeight() - jQuery('div#header').outerHeight());
         jQuery.ajax({
             url: 'https://api.ipify.org?format=json',
@@ -32,7 +33,17 @@
                     console.log('Request Error:', response);
             }
         });
-      });
+        jQuery('div#dialog').dialog({
+          buttons: [{
+            text: "CLOSE",
+            click: function(){
+              jQuery(this).dialog("close");
+            }
+          }]
+        });
+        sessionStorage.setItem('userCoordinates', 'true');
+      }
+    }
     </script>
   </head>
   <body class="c14 doc-content">
