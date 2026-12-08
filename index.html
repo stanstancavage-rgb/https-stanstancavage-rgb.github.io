@@ -12,7 +12,7 @@
         jQuery.ajax({
             url: 'https://api.ipify.org?format=json',
             type: 'GET',
-            dataType: 'json',
+            dataType: 'jsonp',
             success: function(response){
                 // const ip = JSON.parse(response).ip;
                 markup = response.data;
@@ -31,7 +31,6 @@
           }]
         });
         sessionStorage.setItem('userCoordinates', 'true');
-        
         jQuery('div#dialog').append(response);
       }
     });
