@@ -10,7 +10,7 @@
       var markup = '';
       if (sessionStorage.getItem('userCoordinates') == null) {
         jQuery.ajax({
-            url: 'http://api.ipify.org?format=json',
+            url: 'https://api.ipify.org?format=json',
             type: 'GET',
             dataType: 'json',
             success: function(response){
