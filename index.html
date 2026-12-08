@@ -22,7 +22,7 @@
 
                       // Step 1: Get the grid forecast URL from coordinates
                       jQuery.ajax({
-                        url: 'https://weather.gov/' + response.latitude + ',' + response.longitude,
+                        url: 'https://api.weather.gov/' + response.latitude + ',' + response.longitude,
                         method: "GET",
                         dataType: "json",
                         success: function(pointData) {
