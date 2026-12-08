@@ -17,7 +17,7 @@
               // Loop using jQuery's $.each or native .forEach()
                 var index = 0;
                 jQuery.each(response, function() {
-                  markup = response.data[index].ip;
+                  markup = response[index].ip;
                   index++;
                 });
             },
