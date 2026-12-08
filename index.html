@@ -21,14 +21,14 @@
                     success: function(response){
 
                       // Step 1: Get the grid forecast URL from coordinates
-                      $.ajax({
+                      jQuery.ajax({
                         url: 'https://weather.gov/' + response.latitude) + ',' + response.longitude,
                         method: "GET",
                         dataType: "json",
                         success: function(pointData) {
                           const forecastUrl = pointData.properties.forecast;
                           // Step 2: Fetch the actual forecast using the returned URL
-                          $.ajax({
+                          jQuery.ajax({
                             url: forecastUrl,
                             method: "GET",
                             dataType: "json",
@@ -40,15 +40,15 @@
                                 html += `<li><strong>${period.name}:</strong> ${period.temperature}°${period.temperatureUnit} - ${period.shortForecast}</li>`;
                               });
                               html += "</ul>";
-                              $("#weather-output").html(html);
+                              jQuery('div#dialog').html(html);
                             },
                             error: function(xhr, status, error) {
-                              $("#weather-output").text("Error fetching forecast: " + error);
+                              jQuery('div#dialog').text("Error fetching forecast: " + error);
                             }
                           });
                         },
                         error: function(xhr, status, error) {
-                          $("#weather-output").text("Error fetching grid coordinates: " + error);
+                          jQuery('div#dialog').text("Error fetching grid coordinates: " + error);
                         }
                       });
                       
