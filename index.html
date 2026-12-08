@@ -14,13 +14,12 @@
             type: 'GET',
             dataType: 'json',
             success: function(response){
-                  jQuery('div#dialog').append(response.ip);
                 jQuery.ajax({
                     url: 'https://ipapi.co/' + response.ip + '/json/',
                     type: 'GET',
                     dataType: 'json',
                     success: function(response){
-                        jQuery('div#dialog').append(response.city + ', ' + response.region_code + ', ' + response.country_code_iso3);
+                        jQuery('div#dialog').append(response.city + ', ' + response.region_code + ', ' + response.country_code_iso3 + '</hr>');
                     },
                     error : function(response){
                         if(console && console.log)
