@@ -12,7 +12,7 @@
         jQuery.ajax({
             url: 'https://api.ipify.org?format=json',
             type: 'POST',
-            dataType: 'jsonp',
+            dataType: 'json',
             success: function(response){
                 // const ip = JSON.parse(response).ip;
                 markup = response;
