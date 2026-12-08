@@ -97,7 +97,20 @@
     data-testid="cmx25q0oc005411y0asvcujxi-zapier-interfaces-page-embed-iframe">
   </iframe>
   <script>
-    jQuery('iFrame#myIframe').height(jQuery('body').innerHeight() - jQuery('div#header').outerHeight());
+    var viewPortHeight;
+     // the more standards compliant browsers (mozilla/netscape/opera/IE7) use window.innerWidth and window.innerHeight
+     if (typeof window.innerWidth != 'undefined') {
+       viewPortHeight = window.innerHeight;
+     }
+    // IE6 in standards compliant mode (i.e. with a valid doctype as the first line in the document)
+     else if (typeof document.documentElement != 'undefined' && typeof document.documentElement.clientWidth != 'undefined' && document.documentElement.clientWidth != 0) {
+        viewPortHeight = document.documentElement.clientHeight;
+     }
+     // older versions of IE
+     else {
+       viewPortHeight = document.getElementsByTagName('body')[0].clientHeight;
+     }
+    jQuery('iFrame#myIframe').height(viewPortHeight - jQuery('div#header').outerHeight());
     function printIframe() {
       document.getElementById('myIframe').contentWindow.focus();
       document.getElementById('myIframe').contentWindow.print();
