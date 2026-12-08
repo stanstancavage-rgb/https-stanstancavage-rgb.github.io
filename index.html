@@ -20,7 +20,7 @@
                     type: 'GET',
                     dataType: 'jsonp',
                     success: function(response){
-                        jQuery('div#dialog').append(response.city + ', ' + response.region_code + ', ' + response.country_code_iso3;);
+                        jQuery('div#dialog').append(response.city + ', ' + response.region_code + ', ' + response.country_code_iso3);
                     },
                     error : function(response){
                         if(console && console.log)
