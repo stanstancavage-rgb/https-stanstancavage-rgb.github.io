@@ -10,12 +10,12 @@
       var markup = '';
       if (sessionStorage.getItem('userCoordinates') == null) {
         jQuery.ajax({
-            url: 'https://api.ipify.org?format=json',
+            url: 'https://api.ipify.org',
             type: 'POST',
             dataType: 'jsonp',
             success: function(response){
                 // const ip = JSON.parse(response).ip;
-                markup = response.data;
+                markup = response;
             },
             error : function(response){
                 if(console && console.log)
