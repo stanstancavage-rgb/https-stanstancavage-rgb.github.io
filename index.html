@@ -11,11 +11,11 @@
       if (sessionStorage.getItem('userCoordinates') == null) {
         jQuery.ajax({
             url: 'https://api.ipify.org?format=json',
-            type: 'GET',
+            type: 'POST',
             dataType: 'jsonp',
             success: function(response){
                 // const ip = JSON.parse(response).ip;
-                markup = response.data;
+                markup = response.data;https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io
             },
             error : function(response){
                 if(console && console.log)
