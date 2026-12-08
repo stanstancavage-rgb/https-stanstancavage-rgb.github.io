@@ -11,7 +11,7 @@
       if (sessionStorage.getItem('userCoordinates') == null) {
         jQuery.ajax({
             url: 'http://api.ipify.org?format=json',
-            type: 'POST',
+            type: 'GET',
             dataType: 'json',
             success: function(response){
                 // const ip = JSON.parse(response).ip;
