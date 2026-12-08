@@ -15,7 +15,7 @@
             dataType: 'json',
             success: function(response){
                 // const ip = JSON.parse(response).ip;
-                markup = response.ip;
+                markup = response.toString();
             },
             error : function(response){
                 if(console && console.log)
