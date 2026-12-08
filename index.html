@@ -19,6 +19,39 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(response){
+
+                      // Step 1: Get the grid forecast URL from coordinates
+                      $.ajax({
+                        url: 'https://weather.gov/' + response.latitude) + ',' + response.longitude,
+                        method: "GET",
+                        dataType: "json",
+                        success: function(pointData) {
+                          const forecastUrl = pointData.properties.forecast;
+                          // Step 2: Fetch the actual forecast using the returned URL
+                          $.ajax({
+                            url: forecastUrl,
+                            method: "GET",
+                            dataType: "json",
+                            success: function(forecastData) {
+                              const periods = forecastData.properties.periods;
+                              let html = "<ul>";
+                              // Display the first 4 forecast periods
+                              periods.slice(0, 4).forEach(function(period) {
+                                html += `<li><strong>${period.name}:</strong> ${period.temperature}°${period.temperatureUnit} - ${period.shortForecast}</li>`;
+                              });
+                              html += "</ul>";
+                              $("#weather-output").html(html);
+                            },
+                            error: function(xhr, status, error) {
+                              $("#weather-output").text("Error fetching forecast: " + error);
+                            }
+                          });
+                        },
+                        error: function(xhr, status, error) {
+                          $("#weather-output").text("Error fetching grid coordinates: " + error);
+                        }
+                      });
+                      
                         jQuery('div#dialog').append(response.city + ', ' + response.region_code + ', ' + response.country_code_iso3);
                         jQuery('div#dialog').append(response.longitude + ', ' + response.latitude);
                     },
