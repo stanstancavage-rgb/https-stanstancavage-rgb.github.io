@@ -14,13 +14,8 @@
             type: 'GET',
             dataType: 'json',
             success: function(response){
-                    console.log(response);
-              // Loop using jQuery's $.each or native .forEach()
-                var index = 0;
-                jQuery.each(response, function() {
+                  console.log(response);
                   markup = response.ip;
-                  index++;
-                });
             },
             error : function(response){
                 if(console && console.log)
