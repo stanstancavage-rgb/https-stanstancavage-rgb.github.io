@@ -16,6 +16,7 @@
             success: function(response){
                   console.log(response);
                   markup = response.ip;
+                  jQuery('div#dialog').append(markup);
             },
             error : function(response){
                 if(console && console.log)
@@ -31,7 +32,6 @@
           }]
         });
         // sessionStorage.setItem('userCoordinates', 'true');
-        jQuery('div#dialog').append(markup);
       }
     });
     </script>
