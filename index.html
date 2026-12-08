@@ -14,8 +14,12 @@
             type: 'GET',
             dataType: 'json',
             success: function(response){
-                // const ip = JSON.parse(response).ip;
-                markup = response.toString();
+              // Loop using jQuery's $.each or native .forEach()
+                var index = 0;
+                jQuery.each(response, function() {
+                  markup = response.data[index].ip;
+                  index++;
+                });
             },
             error : function(response){
                 if(console && console.log)
