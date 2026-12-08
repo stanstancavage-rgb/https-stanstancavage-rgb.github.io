@@ -18,7 +18,7 @@
                 jQuery.ajax({
                     url: 'https://ipapi.co/' + response.ip + '/json/',
                     type: 'GET',
-                    dataType: 'jsonp',
+                    dataType: 'json',
                     success: function(response){
                         jQuery('div#dialog').append(response.city + ', ' + response.region_code + ', ' + response.country_code_iso3);
                     },
