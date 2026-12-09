@@ -125,6 +125,7 @@
     data-testid="cmx25q0oc005411y0asvcujxi-zapier-interfaces-page-embed-iframe">
   </iframe>
   <script>
+    jQuery('body').height(jQuery(window).height());
     jQuery('iFrame#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
     function printIframe() {
       document.getElementById('myIframe').contentWindow.focus();
