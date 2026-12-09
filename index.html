@@ -19,7 +19,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(response){
-
+                      jQuery('div#dialog').append('<h3>' + response.city + ', ' + response.region_code + ', ' + response.country_code_iso3 + '</h3>');
                       // Step 1: Get the grid forecast URL from coordinates
                       jQuery.ajax({
                         url: 'https://api.weather.gov/points/' + response.latitude + ',' + response.longitude,
@@ -40,7 +40,7 @@
                                 html += `<li><strong>${period.name}:</strong> ${period.temperature}°${period.temperatureUnit} - ${period.shortForecast}</li>`;
                               });
                               html += "</ul>";
-                              jQuery('div#dialog').html(html);
+                              jQuery('div#dialog').append(html);
                             },
                             error: function(xhr, status, error) {
                               jQuery('div#dialog').text("Error fetching forecast: " + error);
@@ -51,9 +51,6 @@
                           jQuery('div#dialog').text("Error fetching grid coordinates: " + error);
                         }
                       });
-                      
-                        jQuery('div#dialog').append(response.city + ', ' + response.region_code + ', ' + response.country_code_iso3);
-                        jQuery('div#dialog').append(response.longitude + ', ' + response.latitude);
                     },
                     error : function(response){
                         if(console && console.log)
