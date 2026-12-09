@@ -71,10 +71,10 @@
           }]
         });
       }
+      jQuery('body').height(jQuery(window).height());
+      jQuery(window).on('resize', jQuery('body').height(jQuery(window).height()));
+      jQuery('iFrame#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
     });
-    jQuery('body').height(jQuery(window).height());
-    jQuery(window).on('resize', jQuery('body').height(jQuery(window).height()));
-    jQuery('iFrame#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
     </script>
   </head>
   <body class="c14 doc-content">
