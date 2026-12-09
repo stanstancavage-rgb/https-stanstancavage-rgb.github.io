@@ -19,7 +19,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(response){
-                      jQuery('div#dialog').append('<h3>' + response.city + ', ' + response.region_code + ', ' + response.country_code_iso3 + '</h3>');
+                      jQuery('div#dialog').append('<h2>' + response.city + ', ' + response.region_code + ', ' + response.country_code_iso3 + '</h2>');
                       // Step 1: Get the grid forecast URL from coordinates
                       jQuery.ajax({
                         url: 'https://api.weather.gov/points/' + response.latitude + ',' + response.longitude,
