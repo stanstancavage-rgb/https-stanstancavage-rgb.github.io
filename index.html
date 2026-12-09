@@ -53,25 +53,23 @@
                       });
                     },
                     error : function(response){
-                        if(console && console.log)
-                            console.log('Request Error:', response);
+                        jQuery('div#dialog').text('Request Error: ' + response);
                     }
                 });
             },
             error : function(response){
-                if(console && console.log)
-                    console.log('Request Error:', response);
+                jQuery('div#dialog').text('Request Error: ' + response);
             }
         });
         jQuery('div#dialog').dialog({
           buttons: [{
             text: "CLOSE",
             click: function(){
+              sessionStorage.setItem('userCoordinates', 'true');
               jQuery(this).dialog("close");
             }
           }]
         });
-        // sessionStorage.setItem('userCoordinates', 'true');
       }
     });
     </script>
