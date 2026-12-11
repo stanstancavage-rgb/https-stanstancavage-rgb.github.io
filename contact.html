@@ -1,1 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>GitHub Profile Badge</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
+    <style>
+      body {
+        padding: 30px 40px
+      }
+      * {
+        box-sizing: border-box;
+      }
+      /* Style inputs */
+      input[type=text],
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        margin-top: 6px;
+        margin-bottom: 16px;
+        resize: vertical;
+      }
+      input[type=submit] {
+        background-color: #04AA6D;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        cursor: pointer;
+      }
+      input[type=submit]:hover {
+        background-color: #45a049;
+      }
+      /* Style the container/contact section */
+      .container {
+        border-radius: 5px;
+        background-color: #f2f2f2;
+        padding: 10px;
+      }
+      /* Create two columns that float next to eachother */
+      .column {
+        float: left;
+        width: 50%;
+        margin-top: 6px;
+        padding: 20px;
+      }
+      /* Clear floats after the columns */
+      .row:after {
+        content: "";
+        display: table;
+        clear: both;
+      }
+      @media screen and (max-width: 600px) {
+        .column,
+        input[type=submit] {
+          width: 100%;
+          margin-top: 0;
+        }
+      }
+    </style>
+  </head>
 
+  <body>
+    <div class="container">
+      <div style="text-align:center">
+        <h2>Contact Us</h2>
+      </div>
+      <div class="row">
+        <div class="column">
+          <div style="border:1px solid #333">
+            <iframe src="https://maps.google.com/maps?q=135%20Bridge%20St%20Old%20Forge%20PA%2018518&t=m&z=15&ie=UTF8&iwloc=B&output=embed" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+        <div class="column" id="contact">
+          <form action="https://hooks.zapier.com/hooks/catch/13577645/4rbxq0j/" method="POST">
+            <label for="fname">Your name:</label>
+            <input type="text" id="fname" name="name" placeholder="Your name..">
+            <label for="lname">Last Name</label>
+            <input type="email" id="email" name="email" placeholder="Your email..">
+            <label for="subject">Subject</label>
+            <textarea id="subject" name="message" placeholder="Write something.." style="height:170px"></textarea>
+            <input type="submit" value="Submit">
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    jQuery('iframe').height(jQuery('#contact').height())
+  </script>
+</html>
