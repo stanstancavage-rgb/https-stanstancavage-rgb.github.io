@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>GitHub Profile Badge</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
-    <script src="repo.js"></script>
-    <script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
+    <script type="text/javascript" src="repo.js"></script>
+    <script type="text/javascript">
       function getRepos() {
         var userRepos = [];
         var buttons = '';
@@ -60,14 +60,12 @@
     <nav></nav>
     <div id="spot3"></div>
   </body>
-  <script>
+  <script type="text/javascript">
     $('div#spot3').repo({
       user: 'stanstancavage-rgb',
       name: 'https-stanstancavage-rgb.github.io',
       branch: 'main'
     })
-  </script>
-  <script>
     if (window.self === window.top) {
       window.location.replace('https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/');
     }
