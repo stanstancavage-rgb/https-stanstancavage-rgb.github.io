@@ -7,6 +7,7 @@ div.ui-dialog-titlebar {
 }
 
 .ui-dialog {
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.2);
   position: absolute;
   top: 0;
   left: 0;
