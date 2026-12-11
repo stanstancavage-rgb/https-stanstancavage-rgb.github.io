@@ -1,3 +1,7 @@
+div#dialog ul{
+  padding-left: 12px
+}
+
 div.ui-dialog-titlebar {
   background-size: cover;
   background-position: center;
