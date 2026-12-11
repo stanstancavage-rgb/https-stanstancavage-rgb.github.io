@@ -29,18 +29,26 @@
     <script>
       const scriptURL = 'https://script.google.com/macros/s/AKfycbx6NJVmWiFrOEtwv351F50kQLrd7TyiuUKthoK4zd4ozCjmUFsolSiRSZKh6v7og0LS/exec';
       const form = document.getElementById('customContactForm');
-      const statusText = document.getElementById('status');
+      const statusMessage = document.getElementById('statusMessage');
+      const submitBtn = document.getElementById('submitBtn');
       form.addEventListener('submit', e => {
         e.preventDefault();
-        statusText.textContent = 'Sending...';
+        submitBtn.disabled = true;
+        statusMessage.textContent = "Sending...";
         fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-          .then(response => {
-            statusText.textContent = 'Success! Form submitted.';
-            form.reset();
+          .then(response => response.json())
+          .then(data => {
+            if (data.result === 'success') {
+              statusMessage.textContent = "Message sent successfully!";
+              form.reset();
+            } else {
+              statusMessage.textContent = "Error sending message.";
+            }
+            submitBtn.disabled = false;
           })
           .catch(error => {
-            statusText.textContent = 'Error! Something went wrong.';
-            console.error('Error:', error.message);
+            statusMessage.textContent = "Network error. Please try again.";
+            submitBtn.disabled = false;
           });
       });
     </script>
@@ -49,6 +57,11 @@
     <div class="container">
       <div style="text-align:center">
         <h2>Contact</h2>
+        <p class="c15">
+          <span class="c0">
+            <a href="https://www.google.com/maps/@41.3562482,-75.7487774,15z" target="_blank">Old Forge, PA 18518</a> | <a href="tel:+12723476647">+1 (272) 347-6647</a> | <a href="mailto:stan.stancavage@verizon.net">stan.stancavage@verizon.net</a>
+          </span>
+        </p>
       </div>
       <div class="row">
         <div class="column">
@@ -66,7 +79,8 @@
             <input type="tel" id="phone" name="phone" placeholder="Your phone #..." />
             <label for="message">Message:</label>
             <textarea id="message" name="message" placeholder="Write something..." style="height:170px"  required ></textarea>
-            <input type="submit" value="Submit" /> <label for="carbonCopy">Receive copy of email:</label> <input type="checkbox" id="carbonCopy" name="carbonCopy" value="yes" />
+            <label for="carbonCopy">Receive copy of email:</label> <input type="checkbox" id="carbonCopy" name="carbonCopy" value="yes" /> <input id="submitBtn" type="submit" value="Submit" />
+            <p id="statusMessage"></p>
           </form>
         </div>
       </div>
