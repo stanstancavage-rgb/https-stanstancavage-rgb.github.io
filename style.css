@@ -1,3 +1,10 @@
+div.ui-dialog-titlebar {
+  background-size: cover;
+  background-position: center;
+  background-image: url('https://png.pngtree.com/background/20250205/original/pngtree-motherboard-background-design-picture-image_15514548.jpg');
+  color: #FFF
+}
+
 .ui-dialog {
   position: absolute;
   top: 0;
