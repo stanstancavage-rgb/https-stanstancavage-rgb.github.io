@@ -1,3 +1,18 @@
+div.repo h2 a {
+  text-transform: uppercase;
+  font-family: "Play";
+  color: #333 !important
+}
+
+button {
+  cursor: pointer;
+  text-transform: uppercase;
+  font-family: "Play";
+  border-radius: 5px;
+  font-weight: bold;
+  padding: 8px
+}
+
 div.ui-dialog-titlebar {
   background-size: cover;
   background-position: center;
