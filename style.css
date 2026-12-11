@@ -1,5 +1,6 @@
 /* Style inputs */
 input[type=email],
+input[type=tel],
 input[type=text],
 select,
 textarea {
