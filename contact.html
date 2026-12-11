@@ -61,8 +61,25 @@
         }
       }
     </style>
+    <script>
+      const scriptURL = 'https://script.google.com/macros/s/AKfycbx6NJVmWiFrOEtwv351F50kQLrd7TyiuUKthoK4zd4ozCjmUFsolSiRSZKh6v7og0LS/exec';
+      const form = document.getElementById('customContactForm');
+      const statusText = document.getElementById('status');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        statusText.textContent = 'Sending...';
+        fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+          .then(response => {
+            statusText.textContent = 'Success! Form submitted.';
+            form.reset();
+          })
+          .catch(error => {
+            statusText.textContent = 'Error! Something went wrong.';
+            console.error('Error:', error.message);
+          });
+      });
+    </script>
   </head>
-
   <body>
     <div class="container">
       <div style="text-align:center">
@@ -75,14 +92,14 @@
           </div>
         </div>
         <div class="column" id="contact">
-          <form action="https://script.google.com/macros/s/AKfycbx6NJVmWiFrOEtwv351F50kQLrd7TyiuUKthoK4zd4ozCjmUFsolSiRSZKh6v7og0LS/exec" method="POST">
+          <form id="customContactForm">
             <label for="fname">Your name:</label>
-            <input type="text" id="fname" name="name" placeholder="Your name..">
+            <input type="text" id="fname" name="name" placeholder="Your name..." />
             <label for="lname">Last Name</label>
-            <input type="email" id="email" name="email" placeholder="Your email..">
+            <input type="email" id="email" name="email" placeholder="Your email..." />
             <label for="subject">Subject</label>
-            <textarea id="subject" name="message" placeholder="Write something.." style="height:170px"></textarea>
-            <input type="submit" value="Submit">
+            <textarea id="subject" name="message" placeholder="Write something..." style="height:170px"></textarea>
+            <input type="submit" value="Submit" />
           </form>
         </div>
       </div>
