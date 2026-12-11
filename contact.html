@@ -59,14 +59,14 @@
         <div class="column" id="contact">
           <form id="customContactForm">
             <label for="fname">Full Name:</label>
-            <input type="text" id="fname" name="fname" placeholder="Your name..." />
+            <input type="text" id="fname" name="fname" placeholder="Your name..."  required />
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email" placeholder="Your email..." />
+            <input type="email" id="email" name="email" placeholder="Your email..."  required />
             <label for="phone">Phone #:</label>
             <input type="tel" id="phone" name="phone" placeholder="Your phone #..." />
             <label for="message">Message:</label>
-            <textarea id="message" name="message" placeholder="Write something..." style="height:170px"></textarea>
-            <input type="submit" value="Submit" />
+            <textarea id="message" name="message" placeholder="Write something..." style="height:170px"  required ></textarea>
+            <input type="submit" value="Submit" /><label for="carbonCopy">Recieve copy of email:</label>><input type="checkbox" id="carbonCopy" name="carbonCopy" value="yes" />
           </form>
         </div>
       </div>
