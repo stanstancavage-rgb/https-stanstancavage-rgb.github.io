@@ -8,37 +8,68 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
     <script src="repo.js"></script>
     <script>
-    function getRepos(){
+      function getRepos() {
         var userRepos = [];
         var buttons = '';
         jQuery.ajax({
-            url: 'https://api.github.com/users/stanstancavage-rgb/repos',
-            type: 'GET',
-            dataType: 'jsonp',
-            success: function(response){
-                // Loop using jQuery's $.each or native .forEach()
-                var index = 0;
-                jQuery.each(response, function() {
-                  jQuery('nav').append('<button onclick="$(\'div#spot3\').empty();$(\'div#spot3\').repo({user:\'stanstancavage-rgb\',name:\'' + response.data[index].name + '\',branch:\'main\'})">' + response.data[index].name + '</button>');
-                  if(index < response.data.length - 1)  {
-                    jQuery('nav').append(' ');
-                  }
-                  index++;
-                });
-            },
-            error : function(response){
-                if(console && console.log)
-                    console.log('Request Error:', response);
-            }
+          url: 'https://api.github.com/users/stanstancavage-rgb/repos',
+          type: 'GET',
+          dataType: 'jsonp',
+          success: function(response) {
+            // Loop using jQuery's $.each or native .forEach()
+            var index = 0;
+            jQuery.each(response, function() {
+              jQuery('nav').append('<button onclick="$(\'div#spot3\').empty();$(\'div#spot3\').repo({user:\'stanstancavage-rgb\',name:\'' + response.data[index].name + '\',branch:\'main\'})">' + response.data[index].name + '</button>');
+              if (index < response.data.length - 1) {
+                jQuery('nav').append(' ');
+              }
+              index++;
+            });
+          },
+          error: function(response) {
+            if (console && console.log)
+              console.log('Request Error:', response);
+          }
         });
-    };
+      };
     </script>
-    <style>.repo{}body{padding:30px 40px}div.repo h2 a{text-transform: uppercase;font-family:"Play";color:#333 !important}button{cursor: pointer;text-transform: uppercase;font-family:"Play";border-radius:5px;font-weight:bold;padding:8px}</style>
+    <style>
+      .repo {}
+
+      body {
+        padding: 30px 40px
+      }
+
+      div.repo h2 a {
+        text-transform: uppercase;
+        font-family: "Play";
+        color: #333 !important
+      }
+
+      button {
+        cursor: pointer;
+        text-transform: uppercase;
+        font-family: "Play";
+        border-radius: 5px;
+        font-weight: bold;
+        padding: 8px
+      }
+    </style>
   </head>
   <body onload="getRepos()">
-      <nav></nav>
-      <div id="spot3"></div>
+    <nav></nav>
+    <div id="spot3"></div>
   </body>
-  <script>$('div#spot3').repo({ user: 'stanstancavage-rgb', name: 'https-stanstancavage-rgb.github.io', branch: 'main' })</script>
-  <script>if (window.self === window.top) {window.location.replace('https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/');}</script>
+  <script>
+    $('div#spot3').repo({
+      user: 'stanstancavage-rgb',
+      name: 'https-stanstancavage-rgb.github.io',
+      branch: 'main'
+    })
+  </script>
+  <script>
+    if (window.self === window.top) {
+      window.location.replace('https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/');
+    }
+  </script>
 </html>
