@@ -1,1 +1,46 @@
-
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>GitHub Profile Badge</title>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      body {
+        background-color: #CCC !important;
+        padding: 30px 40px !important;
+      }
+      h2 a {
+        background: transparent !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- The single video tag -->
+    <video id="videoPlayer" width="640" height="360" controls muted autoplay>
+      <source src="video1.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </body>
+  <script>
+    const videoPlayer = document.getElementById('videoPlayer');
+    // 1. Add your video file paths or URLs to this list
+    const playlist = [
+      'video1.mp4',
+      'video2.mp4',
+      'video3.mp4'
+    ];
+    let currentVideoIndex = 0;
+    // 2. Listen for when the current video finishes
+    videoPlayer.addEventListener('ended', () => {
+      // Move to the next video (loops back to 0 at the end of the list)
+      currentVideoIndex = (currentVideoIndex + 1) % playlist.length;
+      
+      // Load and play the new video
+      videoPlayer.src = playlist[currentVideoIndex];
+      videoPlayer.play();
+    });
+  </script>
+</html>
