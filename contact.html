@@ -30,29 +30,31 @@
     </style>
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script>
-      const scriptURL = 'https://script.google.com/macros/s/AKfycbx6NJVmWiFrOEtwv351F50kQLrd7TyiuUKthoK4zd4ozCjmUFsolSiRSZKh6v7og0LS/exec';
-      const form = document.getElementById('customContactForm');
-      const statusMessage = document.getElementById('statusMessage');
-      const submitBtn = document.getElementById('submitBtn');
-      form.addEventListener('submit', e => {
-        e.preventDefault();
-        submitBtn.disabled = true;
-        statusMessage.textContent = "Sending...";
-        fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-          .then(response => response.json())
-          .then(data => {
-            if (data.result === 'success') {
-              statusMessage.textContent = "Message sent successfully!";
-              form.reset();
-            } else {
-              statusMessage.textContent = "Error sending message.";
-            }
-            submitBtn.disabled = false;
-          })
-          .catch(error => {
-            statusMessage.textContent = "Network error. Please try again.";
-            submitBtn.disabled = false;
-          });
+      document.addEventListener("DOMContentLoaded", () => {
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbx6NJVmWiFrOEtwv351F50kQLrd7TyiuUKthoK4zd4ozCjmUFsolSiRSZKh6v7og0LS/exec';
+        const form = document.getElementById('customContactForm');
+        const statusMessage = document.getElementById('statusMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          submitBtn.disabled = true;
+          statusMessage.textContent = "Sending...";
+          fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+            .then(response => response.json())
+            .then(data => {
+              if (data.result === 'success') {
+                statusMessage.textContent = "Message sent successfully!";
+                form.reset();
+              } else {
+                statusMessage.textContent = "Error sending message.";
+              }
+              submitBtn.disabled = false;
+            })
+            .catch(error => {
+              statusMessage.textContent = "Network error. Please try again.";
+              submitBtn.disabled = false;
+            });
+        });
       });
     </script>
   </head>
