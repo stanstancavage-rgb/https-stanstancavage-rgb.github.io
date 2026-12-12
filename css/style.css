@@ -155,7 +155,6 @@ div h1 span, div p span {
   border: 2px solid #fff;
   float: left;
   width: auto;
-  height: 20%;
   border-radius: 50%;
   object-fit: cover;
 }
