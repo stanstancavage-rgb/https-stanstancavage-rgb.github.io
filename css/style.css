@@ -124,7 +124,7 @@ body {
 }
 
 div h2 a img {
-  filter: grayscale(25%) brightness(75%);
+  filter: grayscale(20%) brightness(80%);
   height: 20px;
   width: auto;
   display: inline-block;
