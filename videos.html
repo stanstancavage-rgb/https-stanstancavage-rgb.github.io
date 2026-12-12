@@ -37,10 +37,16 @@
     videoPlayer.addEventListener('ended', () => {
       // Move to the next video (loops back to 0 at the end of the list)
       currentVideoIndex = (currentVideoIndex + 1) % playlist.length;
-      
       // Load and play the new video
       videoPlayer.src = playlist[currentVideoIndex];
       videoPlayer.play();
+    });
+    videoPlayer.addEventListener('ended', () => {
+      currentVideoIndex++;
+      if (currentVideoIndex < playlist.length) {
+        videoPlayer.src = playlist[currentVideoIndex];
+        videoPlayer.play();
+      }
     });
   </script>
 </html>
