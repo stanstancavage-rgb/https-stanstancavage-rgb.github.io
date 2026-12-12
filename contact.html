@@ -43,15 +43,30 @@
             .then(response => response.json())
             .then(data => {
               if (data.result === 'success') {
+                form.style.display = 'none';
                 statusMessage.textContent = "Message sent successfully!";
                 form.reset();
+                setTimeout(() => {
+                  form.style.display = 'block';
+                  statusMessage.textContent = "";
+                }, 5000);
               } else {
+                form.style.display = 'none';
                 statusMessage.textContent = "Error sending message.";
+                setTimeout(() => {
+                  statusMessage.textContent = "";
+                  form.style.display = 'block';
+                }, 5000);
               }
               submitBtn.disabled = false;
             })
             .catch(error => {
+              form.style.display = 'none';
               statusMessage.textContent = "Network error. Please try again.";
+              setTimeout(() => {
+                statusMessage.textContent = "";
+                form.style.display = 'block';
+              }, 5000);
               submitBtn.disabled = false;
             });
         });
@@ -85,8 +100,8 @@
             <label for="message">Message:</label>
             <textarea id="message" name="message" placeholder="Write something..." style="height:170px"  required ></textarea>
             <label for="carbonCopy">Receive copy of email:</label> <input type="checkbox" id="carbonCopy" name="carbonCopy" value="yes" /> <input id="submitBtn" type="submit" value="Submit" />
-            <p id="statusMessage"></p>
           </form>
+          <p id="statusMessage"></p>
         </div>
       </div>
     </div>
