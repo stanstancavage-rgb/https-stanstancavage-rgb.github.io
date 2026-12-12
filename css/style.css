@@ -1044,9 +1044,8 @@ p {
 
 h1 {
   padding-top: 7pt;
-  color: #1f3d53;
   font-weight: 700;
-  font-size: 11pt;
+  font-size: 12pt;
   padding-bottom: 3pt;
   font-family: "Play";
   line-height: 1.0416666666666667;
@@ -1058,9 +1057,8 @@ h1 {
 
 h2 {
   padding-top: 4pt;
-  color: #1f3d53;
   font-weight: 700;
-  font-size: 9.5pt;
+  font-size: 10.5pt;
   padding-bottom: 1pt;
   font-family: "Play";
   line-height: 1.0416666666666667;
@@ -1099,7 +1097,6 @@ h4 {
 
 h5 {
   padding-top: 10pt;
-  color: #243f61;
   font-size: 9pt;
   padding-bottom: 0pt;
   font-family: "Calibri";
@@ -1112,7 +1109,6 @@ h5 {
 
 h6 {
   padding-top: 10pt;
-  color: #243f61;
   font-size: 9pt;
   padding-bottom: 0pt;
   font-family: "Calibri";
