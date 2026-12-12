@@ -149,9 +149,8 @@ div h1 span, div p span {
 
 .round-image {
   display: inline-block;
-  filter: grayscale(25%) brightness(100%);
+  filter: grayscale(25%) brightness(115%);
   margin-right: 10pt;
-  margin-bottom: 7pt;
   border: 2px solid #fff;
   float: left;
   width: auto;
