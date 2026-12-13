@@ -417,6 +417,7 @@
     // Repo
     _this.repo = {
       name: "default",
+      description: "",
       folders: [],
       files: [],
     };
