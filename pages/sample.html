@@ -9,7 +9,7 @@
     <script type="text/javascript">
       function getRepos() {
         var DESCRIPT;
-        .ajax({
+        jQuery.ajax({
           url: 'https://api.github.com/users/stanstancavage-rgb/repos',
           type: 'GET',
           dataType: 'jsonp',
