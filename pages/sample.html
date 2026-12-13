@@ -9,7 +9,7 @@
     <script type="text/javascript">
       function getRepos() {
         var DESCRIPT;
-        jQuery.ajax({
+        .ajax({
           url: 'https://api.github.com/users/stanstancavage-rgb/repos',
           type: 'GET',
           dataType: 'jsonp',
@@ -30,7 +30,7 @@
               console.log('Request Error:', response);
           }
         });
-        $('div#spot3').repo({
+        jQuery('div#spot3').repo({
           user: 'stanstancavage-rgb',
           name: 'https-stanstancavage-rgb.github.io',
           description: DESCRIPT,
