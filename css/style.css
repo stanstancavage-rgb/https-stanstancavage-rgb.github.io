@@ -36,7 +36,7 @@ input[type=submit]:hover {
 /* Create two columns that float next to eachother */
 div.column {
   float: left;
-  width: 46%;
+  width: 45%;
   margin: 2%;
 }
 
