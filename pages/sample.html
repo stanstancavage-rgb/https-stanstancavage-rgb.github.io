@@ -21,13 +21,13 @@
               description: response.data[index].description,
               branch: 'main'
             });
-            jQuery.each(response, function() {
+            for (;index < response.data.length;) {
               jQuery('nav').append('<button onclick="$(\'div#spot3\').empty();$(\'div#spot3\').repo({user:\'stanstancavage-rgb\',name:\'' + response.data[index].name + '\',description:\'' + response.data[index].description + '\',branch:\'main\'})">' + response.data[index].name + '</button>');
               if (index < response.data.length - 1) {
                 jQuery('nav').append(' ');
               }
               index++;
-            });
+            }
           },
           error: function(response) {
             if (console && console.log)
