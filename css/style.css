@@ -60,6 +60,7 @@ button {
   border-radius: 10px;
   font-weight: bold;
   padding: 4px;
+  margin-bottom: 8px;
 }
 
 div.ui-dialog-titlebar {
