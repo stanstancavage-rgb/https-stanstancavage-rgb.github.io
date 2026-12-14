@@ -149,7 +149,7 @@ div p span {
   color: #fff !important;
 }
 
-.round-image {
+img.round-image {
   display: inline-block;
   filter: grayscale(25%) brightness(115%);
   margin-right: 10pt;
@@ -158,6 +158,13 @@ div p span {
   width: auto;
   border-radius: 50%;
   object-fit: cover;
+}
+
+img.right-image {
+  display:inline-block;
+  float:right;
+  max-height:50px;
+  width:auto
 }
 
 .c1 {
