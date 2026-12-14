@@ -53,7 +53,11 @@ div.repo h2 a {
   color: #333 !important;
 }
 
-button {
+nav {
+  display: flex
+}
+
+nav button {
   cursor: pointer;
   text-transform: uppercase;
   font-family: "Play";
