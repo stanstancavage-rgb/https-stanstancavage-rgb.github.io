@@ -13,7 +13,7 @@ input[type="tel"],
 input[type="text"],
 select,
 textarea {
-  width: 100%;
+  width: 98%;
   padding: 12px;
   border: 1px solid #ccc;
   margin-top: 6px;
