@@ -57,10 +57,9 @@ button {
   cursor: pointer;
   text-transform: uppercase;
   font-family: "Play";
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: bold;
-  padding: 4px;
-  margin-bottom: 8px;
+  padding: 5px;
 }
 
 div.ui-dialog-titlebar {
