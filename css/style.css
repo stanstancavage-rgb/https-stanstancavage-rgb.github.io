@@ -161,10 +161,11 @@ img.round-image {
 }
 
 img.right-image {
-  display: inline-block;
-  float: right;
-  max-height: 50px;
-  width: auto;
+  display:inline-block;
+  filter: brightness(115%);
+  float:right;
+  max-height:50px;
+  width:auto;
 }
 
 .c1 {
