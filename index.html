@@ -18,7 +18,6 @@
     <script type="text/javascript" src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
     <script type="text/javascript">
     jQuery(document).ready(function() {
-      var markup = '';
       if (sessionStorage.getItem('userCoordinates') == null) {
         jQuery.ajax({
             url: 'https://api.ipify.org?format=json',
