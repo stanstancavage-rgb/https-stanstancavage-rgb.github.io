@@ -17,6 +17,9 @@ textarea {
   border: 1px solid #ccc;
   margin-top: 6px;
   margin-bottom: 16px;
+}
+
+textarea {
   resize: vertical;
 }
 
@@ -101,12 +104,6 @@ div.ui-dialog-titlebar {
   padding: 0.5em 1em;
   background: 0 0;
   overflow: auto;
-}
-
-a:link.ui-button,
-a:visited.ui-button {
-  color: #555;
-  text-decoration: none;
 }
 
 div#dialog ul {
