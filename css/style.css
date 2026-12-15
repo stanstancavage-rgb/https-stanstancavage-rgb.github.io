@@ -65,6 +65,10 @@ nav button {
   padding: 5px;
 }
 
+nav button:hover {
+  filter: invert(80%);
+}
+
 div.ui-dialog-titlebar {
   background-size: cover;
   background-position: center;
