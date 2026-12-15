@@ -83,8 +83,8 @@
         });
       }
       jQuery('body').height(jQuery(window).height());
-      jQuery('iFrame#myIframe').height(jQuery(window).height() - jQuery('div#header').innerHeight());
-      jQuery('img.round-image').height(jQuery('div#header').innerHeight());
+      jQuery('iframe#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
+      jQuery('img.round-image').height(jQuery('div#header').height());
       jQuery('img.right-image').height(Math.floor(jQuery('img.round-image').height() * 0.28));
       jQuery(window).on('resize', function() {
         jQuery('body').height(jQuery(window).height());
