@@ -68,7 +68,9 @@
               submitBtn.disabled = false;
             });
         });
-        jQuery('form#customContactForm').width(jQuery('iframe').width());
+        jQuery(window).on('resize', function() {
+          jQuery('form#customContactForm').width(jQuery('iframe').width());
+        });
       });
     </script>
   </head>
