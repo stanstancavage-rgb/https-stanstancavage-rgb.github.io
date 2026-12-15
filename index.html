@@ -84,7 +84,7 @@
       }
       jQuery('body').height(jQuery(window).height());
       jQuery('iFrame#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
-      jQuery('img.round-image').height(jQuery('div#header div').innerHeight());
+      jQuery('img.round-image').height(jQuery('div#header').innerHeight());
       jQuery('img.right-image').height(Math.floor(jQuery('img.round-image').height() * 0.28));
       jQuery(window).on('resize', function() {
         jQuery('body').height(jQuery(window).height());
@@ -95,9 +95,8 @@
   </head>
   <body class="c14 doc-content">
     <div id="dialog" title="NOAA National Weather Service"></div>
-    <div id="header" style="background-size: cover;background-position: center;background-image:url('https://png.pngtree.com/background/20250205/original/pngtree-motherboard-background-design-picture-image_15514548.jpg');padding:10pt">
-    <div>
-      <a href="https://scranton.psu.edu/" target="_blank"><img class="right-image" src="https://scranton.psu.edu/sites/scranton/files/logos/PSU_WSO_RGB_2C.svg" /><img class="round-image" src="images/676513225_3933548650287048_423264030171791143_n.jpg" /></a>
+    <div id="header">
+    <a href="https://scranton.psu.edu/" target="_blank"><img class="right-image" src="https://scranton.psu.edu/sites/scranton/files/logos/PSU_WSO_RGB_2C.svg" /><img class="round-image" src="images/676513225_3933548650287048_423264030171791143_n.jpg" /></a>
     <p class="c19">
       <span class="c16 c20">
         STANLEY STANCAVAGE
@@ -121,7 +120,6 @@
       <a href="https://www.lastwar.com/en/home.html?1775714020309" target="_blank"><img src="https://www.lastwar.com/en/img/logo.png" /></a> | 
       <a href="#" onclick="printIframe();return false;">Print Iframe</a>
     </h2>
-    </div>
     </div>
   <iframe style="border:none;width:100%" id="myIframe" name="myIframe"
     src="pages/resume.html" 
