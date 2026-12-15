@@ -83,7 +83,7 @@
         });
       }
       jQuery('body').height(jQuery(window).height());
-      jQuery('iFrame#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
+      jQuery('iFrame#myIframe').height(jQuery(window).height() - jQuery('div#header').innerHeight());
       jQuery('img.round-image').height(jQuery('div#header').innerHeight());
       jQuery('img.right-image').height(Math.floor(jQuery('img.round-image').height() * 0.28));
       jQuery(window).on('resize', function() {
