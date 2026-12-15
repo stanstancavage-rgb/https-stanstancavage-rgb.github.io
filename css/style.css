@@ -147,7 +147,7 @@ div h2 a {
 }
 
 div h2 a:hover {
-  filter: invert(100%);
+  filter: invert(90%);
 }
 
 div h1 span,
