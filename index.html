@@ -109,9 +109,9 @@
       });
       const timestamp = Date.now(); // Current Unix timestamp in milliseconds
       jQuery('h2 a').each(function() {
-        let href = jQuery(this).attr('href').split('?', 1)[0];
-        // Skip links without a href, anchor links (#), or javascript: links
-        if (href || !href.startsWith('#') || !href.startsWith('javascript:')) {
+        // Skip links without a href, anchor links (#), target _blank, or javascript: links
+        if (jQuery(this).attr('href') || !jQuery(this).attr('href').startsWith('#') || !jQuery(this).attr('href').startsWith('javascript:') || jQuery(this).attr('target') !== '_blank') {
+          const href = jQuery(this).attr('href').split('?', 1)[0];
           // Check if the URL already has query parameters to decide between '?' and '&'
           const separator = href.includes('?') ? '&' : '?';
           jQuery(this).attr('href', href + separator + 't=' + timestamp);
@@ -120,9 +120,9 @@
       jQuery('h2 a').on('click', function() {
         const timestamp = Date.now(); // Current Unix timestamp in milliseconds
         jQuery('h2 a').each(function() {
-          let href = jQuery(this).attr('href').split('?', 1)[0];
-          // Skip links without a href, anchor links (#), or javascript: links
-          if (href || !href.startsWith('#') || !href.startsWith('javascript:')) {
+          // Skip links without a href, anchor links (#), target _blank, or javascript: links
+          if (jQuery(this).attr('href') || !jQuery(this).attr('href').startsWith('#') || !jQuery(this).attr('href').startsWith('javascript:') || jQuery(this).attr('target') !== '_blank') {
+            const href = jQuery(this).attr('href').split('?', 1)[0];
             // Check if the URL already has query parameters to decide between '?' and '&'
             const separator = href.includes('?') ? '&' : '?';
             jQuery(this).attr('href', href + separator + 't=' + timestamp);
