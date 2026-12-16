@@ -109,7 +109,7 @@
       });
       const timestamp = Date.now(); // Current Unix timestamp in milliseconds
       jQuery('h2 a').each(function() {
-        let href = jQuery(this).attr('href').split('?', 1);
+        let href = jQuery(this).attr('href').split('?', 1)[0];
         // Skip links without a href, anchor links (#), or javascript: links
         if (href || !href.startsWith('#') || !href.startsWith('javascript:')) {
           // Check if the URL already has query parameters to decide between '?' and '&'
@@ -120,7 +120,7 @@
       jQuery('h2 a').on('click', function() {
         const timestamp = Date.now(); // Current Unix timestamp in milliseconds
         jQuery('h2 a').each(function() {
-          let href = jQuery(this).attr('href').split('?', 1);
+          let href = jQuery(this).attr('href').split('?', 1)[0];
           // Skip links without a href, anchor links (#), or javascript: links
           if (href || !href.startsWith('#') || !href.startsWith('javascript:')) {
             // Check if the URL already has query parameters to decide between '?' and '&'
