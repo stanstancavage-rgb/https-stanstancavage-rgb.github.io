@@ -131,6 +131,8 @@ div h2 a img {
   width: auto;
   display: inline-block;
   vertical-align: middle;
+  background: #333;
+  border-bottom: 2px solid #333;
 }
 
 div h2 a {
