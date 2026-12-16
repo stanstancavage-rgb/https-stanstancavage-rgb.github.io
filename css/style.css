@@ -127,7 +127,7 @@ div#header {
 
 div h2 a img {
   filter: grayscale(20%) brightness(80%);
-  height: 19px;
+  height: 18px;
   width: auto;
   display: inline-block;
   vertical-align: middle;
