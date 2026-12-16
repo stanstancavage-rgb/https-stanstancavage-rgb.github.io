@@ -109,7 +109,7 @@
       });
       jQuery('div#header h2 a').each(function() {
         // Skip links without a href, anchor links (#), target _blank, or javascript: links
-        if ((jQuery(this).attr('href') && jQuery(this).attr('target') === 'myIframe') || !jQuery(this).attr('href').startsWith('#') || !jQuery(this).attr('href').startsWith('javascript:')) {
+        if ((jQuery(this).attr('href') !== undefined && jQuery(this).attr('target') === 'myIframe') || !jQuery(this).attr('href').startsWith('#') || !jQuery(this).attr('href').startsWith('javascript:')) {
           const href = jQuery(this).attr('href').split('?', 1)[0];
           // Check if the URL already has query parameters to decide between '?' and '&'
           const separator = href.includes('?') ? '&' : '?';
@@ -118,7 +118,7 @@
       });
       jQuery('div#header h2 a').on('click', function() {
         // Skip links without a href, anchor links (#), target _blank, or javascript: links
-        if ((jQuery(this).attr('href') && jQuery(this).attr('target') === 'myIframe') || !jQuery(this).attr('href').startsWith('#') || !jQuery(this).attr('href').startsWith('javascript:')) {
+        if ((jQuery(this).attr('href') !== undefined && jQuery(this).attr('target') === 'myIframe') || !jQuery(this).attr('href').startsWith('#') || !jQuery(this).attr('href').startsWith('javascript:')) {
           const href = jQuery(this).attr('href').split('?', 1)[0];
           // Check if the URL already has query parameters to decide between '?' and '&'
           const separator = href.includes('?') ? '&' : '?';
