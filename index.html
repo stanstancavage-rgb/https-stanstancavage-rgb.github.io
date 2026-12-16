@@ -109,23 +109,23 @@
       });
       const timestamp = Date.now(); // Current Unix timestamp in milliseconds
       jQuery('h2 a').each(function() {
-        let href = jQuery(this).attr('href');
+        let href = jQuery(this).attr('href').split('?', 1);
         // Skip links without a href, anchor links (#), or javascript: links
         if (href || !href.startsWith('#') || !href.startsWith('javascript:')) {
           // Check if the URL already has query parameters to decide between '?' and '&'
           const separator = href.includes('?') ? '&' : '?';
-          jQuery(this).attr('href', href.split('?', 1) + separator + 't=' + timestamp);
+          jQuery(this).attr('href', href + separator + 't=' + timestamp);
         }
       });
       jQuery('h2 a').on('click', function() {
         const timestamp = Date.now(); // Current Unix timestamp in milliseconds
         jQuery('h2 a').each(function() {
-          let href = jQuery(this).attr('href');
+          let href = jQuery(this).attr('href').split('?', 1);
           // Skip links without a href, anchor links (#), or javascript: links
           if (href || !href.startsWith('#') || !href.startsWith('javascript:')) {
             // Check if the URL already has query parameters to decide between '?' and '&'
             const separator = href.includes('?') ? '&' : '?';
-            jQuery(this).attr('href', href.split('?', 1) + separator + 't=' + timestamp);
+            jQuery(this).attr('href', href + separator + 't=' + timestamp);
           }
         });
       });
