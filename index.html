@@ -117,6 +117,18 @@
           jQuery(this).attr('href', `jQuery{href}jQuery{separator}t=jQuery{timestamp}`);
         }
       });
+      jQuery('h2 a').on('click', function() {
+        const timestamp = Date.now(); // Current Unix timestamp in milliseconds
+        jQuery('h2 a').each(function() {
+          let href = jQuery(this).attr('href');
+          // Skip links without a href, anchor links (#), or javascript: links
+          if (href || !href.startsWith('#') || !href.startsWith('javascript:')) {
+            // Check if the URL already has query parameters to decide between '?' and '&'
+            const separator = href.includes('?') ? '&' : '?';
+            jQuery(this).attr('href', `jQuery{href}jQuery{separator}t=jQuery{timestamp}`);
+          }
+        });
+      });
     });
     </script>
   </head>
