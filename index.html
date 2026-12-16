@@ -117,15 +117,13 @@
         }
       });
       jQuery('h2 a').on('click', function() {
-        jQuery('h2 a').each(function() {
-          // Skip links without a href, anchor links (#), target _blank, or javascript: links
-          if ((jQuery(this).attr('href') && jQuery(this).attr('target') !== '_blank') || !jQuery(this).attr('href').startsWith('#') || !jQuery(this).attr('href').startsWith('javascript:')) {
-            const href = jQuery(this).attr('href').split('?', 1)[0];
-            // Check if the URL already has query parameters to decide between '?' and '&'
-            const separator = href.includes('?') ? '&' : '?';
-            jQuery(this).attr('href', href + separator + 't=' + Date.now());
-          }
-        });
+        // Skip links without a href, anchor links (#), target _blank, or javascript: links
+        if ((jQuery(this).attr('href') && jQuery(this).attr('target') !== '_blank') || !jQuery(this).attr('href').startsWith('#') || !jQuery(this).attr('href').startsWith('javascript:')) {
+          const href = jQuery(this).attr('href').split('?', 1)[0];
+          // Check if the URL already has query parameters to decide between '?' and '&'
+          const separator = href.includes('?') ? '&' : '?';
+          jQuery(this).attr('href', href + separator + 't=' + Date.now());
+        }
       });
     });
     </script>
