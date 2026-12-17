@@ -83,10 +83,6 @@
                         jQuery('div#dialog').text('Request Error: ' + response);
                     }
                 });
-            },
-            error : function(response){
-                jQuery('div#dialog').text('Request Error: ' + response);
-            }
                         jQuery('div#dialog').dialog({
                           width: 320,
                           position: {
@@ -107,6 +103,30 @@
                             }
                           }]
                         });
+            },
+            error : function(response){
+                jQuery('div#dialog').text('Request Error: ' + response);
+                        jQuery('div#dialog').dialog({
+                          width: 320,
+                          position: {
+                            my: "center",
+                            at: "center",
+                            of: window
+                          },
+                          buttons: [{
+                            text: "OK",
+                            click: function(){
+                              sessionStorage.setItem('userCoordinates', 'true');
+                              jQuery(this).dialog("close");
+                            }
+                          },{
+                            text: "CLOSE",
+                            click: function(){
+                              jQuery(this).dialog("close");
+                            }
+                          }]
+                        });
+            }
         });
       }
       jQuery('body').height(jQuery(window).height());
