@@ -77,6 +77,16 @@
                         error: function(xhr, status, error) {
                           jQuery('div#dialog').text("Error fetching grid coordinates: " + error);
                         }
+                      });
+                    },
+                    error : function(response){
+                        jQuery('div#dialog').text('Request Error: ' + response);
+                    }
+                });
+            },
+            error : function(response){
+                jQuery('div#dialog').text('Request Error: ' + response);
+            }
                         jQuery('div#dialog').dialog({
                           width: 320,
                           position: {
@@ -97,16 +107,6 @@
                             }
                           }]
                         });
-                      });
-                    },
-                    error : function(response){
-                        jQuery('div#dialog').text('Request Error: ' + response);
-                    }
-                });
-            },
-            error : function(response){
-                jQuery('div#dialog').text('Request Error: ' + response);
-            }
         });
       }
       jQuery('body').height(jQuery(window).height());
