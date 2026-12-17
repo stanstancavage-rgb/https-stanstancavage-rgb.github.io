@@ -376,7 +376,8 @@
         return (
           el[0].clientHeight +
           _this.container.find("h2").outerHeight(true) +
-          _this.container.find("p").outerHeight(true) +
+          _this.container.find("p.language").outerHeight(true) +
+          _this.container.find("p.description").outerHeight(true) +
           15
         );
       },
@@ -703,9 +704,9 @@
           _this.namespace +
           '_split_default">' +
           _this.settings.name +
-          "</a></h2><p>" +
+          "</a></h2><p class="language">" +
           _this.settings.language +
-          "</p><p>" +
+          "</p><p class="description">" +
           _this.settings.description +
           '</p><div class="loader"></div><div class="page" id="' +
           _this.namespace +
