@@ -90,10 +90,20 @@
         });
         jQuery('div#dialog').dialog({
           width: 320,
+          position: {
+            my: "center",
+            at: "center",
+            of: window
+          },
           buttons: [{
-            text: "CLOSE",
+            text: "OK",
             click: function(){
               sessionStorage.setItem('userCoordinates', 'true');
+              jQuery(this).dialog("close");
+            }
+          },{
+            text: "CLOSE",
+            click: function(){
               jQuery(this).dialog("close");
             }
           }]
