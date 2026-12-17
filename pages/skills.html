@@ -19,7 +19,9 @@
     </style>
     <script type="text/javascript">
       jQuery(document).ready(function() {
-        jQuery('div._resourceTileContainer_12s2n_39:hidden').fadeIn(700);
+        jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function( i ) {
+          $(this).fadeIn(700);
+        });
       });
     </script>
   </head>
