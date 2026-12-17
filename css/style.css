@@ -846,7 +846,8 @@ ol {
   padding: 0;
 }
 
-table td,
-table th {
+table tr,
+table tr td,
+table tr th {
   padding: 0;
 }
