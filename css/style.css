@@ -169,7 +169,7 @@ div p span {
 img.round-image {
   display: inline-block;
   filter: grayscale(25%) brightness(115%);
-  margin-right: 10pt;
+  margin-right: 1.5rem;
   border: 2px solid #fff;
   float: left;
   width: auto;
