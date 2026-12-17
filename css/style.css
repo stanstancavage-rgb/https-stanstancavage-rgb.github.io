@@ -57,6 +57,8 @@ div.repo h2 a {
 
 nav {
   display: flex;
+  text-align: center;
+  width: 100%;
 }
 
 nav button {
