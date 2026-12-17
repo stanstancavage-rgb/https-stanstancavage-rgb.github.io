@@ -3,7 +3,6 @@ body {
   margin: 0 !important;
   padding: 1.2rem !important;
   height: 100%;
-  overflow: hidden; /* Prevents outer page scrollbars */
 }
 
 /* Style inputs */
