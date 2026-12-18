@@ -4,10 +4,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const audio = new Audio(
     "https://github.com/stanstancavage-rgb/https-stanstancavage-rgb.github.io/music/all-summer-long.mp3",
   );
-
   // Function to play audio
   function playAudio() {
-    audio.play();
+    audio.addEventListener("canplaythrough", (event) => {
+      /* the audio is now playable; play it if permissions allow */
+      audio.play();
+    });
   }
 
   // Function to pause audio
