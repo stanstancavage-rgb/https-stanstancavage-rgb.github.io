@@ -858,3 +858,7 @@ table tr td,
 table tr th {
   padding: 0;
 }
+
+footer {
+  text-align: center;
+}
