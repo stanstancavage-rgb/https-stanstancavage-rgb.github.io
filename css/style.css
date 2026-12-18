@@ -45,6 +45,7 @@ div#musicPlayer {
 }
 
 div#musicPlayer span {
+  width: 280px;
   display: flex;
   flex-wrap: nowrap;
   flex-direction: row;
