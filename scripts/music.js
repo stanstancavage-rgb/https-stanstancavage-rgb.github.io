@@ -1,5 +1,5 @@
 // Create an audio object
-const audio = new Audio("path/to/your/audiofile.mp3");
+const audio = new Audio("https://github.com/stanstancavage-rgb/https-stanstancavage-rgb.github.io/music/all-summer-long.mp3");
 
 // Function to play audio
 function playAudio() {
