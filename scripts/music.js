@@ -26,8 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var slider = document.getElementById("myRange");
 
   // Update the current slider value (each time you drag the slider handle)
-  slider.oninput = function () {
-  };
+  slider.oninput = function () {};
 
   // Add event listeners to buttons
   document.getElementById("playBtn").addEventListener("click", playAudio);
