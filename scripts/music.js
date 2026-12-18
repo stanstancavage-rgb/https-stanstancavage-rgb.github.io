@@ -4,12 +4,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const audio = new Audio(
     "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/all-summer-long.mp3",
   );
+  audio.addEventListener("canplaythrough", (event) => {
   // Function to play audio
   function playAudio() {
-    audio.addEventListener("canplaythrough", (event) => {
       /* the audio is now playable; play it if permissions allow */
       audio.play();
-    });
   }
 
   // Function to pause audio
@@ -32,4 +31,5 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("playBtn").addEventListener("click", playAudio);
   document.getElementById("pauseBtn").addEventListener("click", pauseAudio);
   document.getElementById("stopBtn").addEventListener("click", stopAudio);
+    });
 });
