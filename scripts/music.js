@@ -5,11 +5,13 @@ document.addEventListener("DOMContentLoaded", function () {
     "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/baby-its-cold-outside.mp3",
   );
   var slider = document.getElementById("myRange");
-  audio.addEventListener('loadedmetadata', function() {
+  audio.addEventListener("loadedmetadata", function () {
     slider.max = audio.duration;
   });
   // Update the current slider value (each time you drag the slider)
-  slider.oninput = function() {audio.currentTime};
+  slider.oninput = function () {
+    audio.currentTime;
+  };
   audio.addEventListener("canplaythrough", (event) => {
     // Add event listeners to buttons
     document.getElementById("playBtn").addEventListener("click", function () {
