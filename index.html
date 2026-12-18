@@ -156,6 +156,7 @@
           jQuery(this).attr('href', href + separator + 't=' + Date.now());
         }
       });
+      jQuery('#yourElementId').css({'right': jQuery('iframe#myIframe').contentWindow.document.body.scrollWidth - jQuery('iframe#myIframe').clientWidth) + 'px'});
     });
     </script>
   </head>
