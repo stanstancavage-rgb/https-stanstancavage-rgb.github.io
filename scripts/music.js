@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   // Create an audio object
   var audio = new Audio(
-    "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/baby-its-cold-outside.mp3",
+    "https://samplelib.com/mp3/sample-55s.mp3",
   );
   var slider = document.getElementById("myRange");
   audio.addEventListener("loadedmetadata", function () {
