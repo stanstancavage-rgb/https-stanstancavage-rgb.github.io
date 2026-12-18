@@ -5,6 +5,14 @@ body {
   height: 100%;
 }
 
+div#musicPlayer {
+  position: fixed;
+  bottom: 50%;
+  right: 0;
+  width: 300px;
+  border: 3px solid #73AD21;
+}
+
 /* The slider itself */
 .slider {
   -webkit-appearance: none; /* Override default CSS styles */
