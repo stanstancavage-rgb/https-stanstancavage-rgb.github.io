@@ -1,3 +1,5 @@
+// Add Event Listener to document
+document.addEventListener("DOMContentLoaded", function () {
 // Create an audio object
 const audio = new Audio(
   "https://github.com/stanstancavage-rgb/https-stanstancavage-rgb.github.io/music/all-summer-long.mp3",
@@ -32,3 +34,4 @@ slider.oninput = function () {
 document.getElementById("playBtn").addEventListener("click", playAudio);
 document.getElementById("pauseBtn").addEventListener("click", pauseAudio);
 document.getElementById("stopBtn").addEventListener("click", stopAudio);
+});
