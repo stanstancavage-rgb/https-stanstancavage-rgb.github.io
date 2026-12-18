@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const audio = new Audio(
     "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/all-summer-long.mp3",
   );
-  audio.addEventListener("canplaythrough", (event) => {
     // Function to play audio
     function playAudio() {
       /* the audio is now playable; play it if permissions allow */
@@ -26,6 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Update the current slider value (each time you drag the slider handle)
     slider.oninput = function () {};
+  audio.addEventListener("canplaythrough", (event) => {
 
     // Add event listeners to buttons
     document.getElementById("playBtn").addEventListener("click", playAudio);
