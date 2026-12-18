@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   // Create an audio object
   const audio = new Audio(
-    "https://github.com/stanstancavage-rgb/https-stanstancavage-rgb.github.io/music/all-summer-long.mp3",
+    "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/all-summer-long.mp3",
   );
   // Function to play audio
   function playAudio() {
