@@ -1,9 +1,7 @@
 // Add Event Listener to document
 document.addEventListener("DOMContentLoaded", function () {
   // Create an audio object
-  var audio = new Audio(
-    "https://samplelib.com/mp3/sample-55s.mp3",
-  );
+  var audio = new Audio("https://samplelib.com/mp3/sample-55s.mp3");
   var slider = document.getElementById("myRange");
   audio.addEventListener("loadedmetadata", function () {
     slider.max = audio.duration;
