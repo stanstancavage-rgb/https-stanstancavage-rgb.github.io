@@ -38,11 +38,14 @@ div#musicPlayer {
   width: 300px;
   background: #666;
   border-radius: 1.2rem 0 0 1.2rem;
+  padding: 0.4rem;
+}
+
+div#musicPlayer span {
   display: flex;
   flex-wrap: nowrap;
   flex-direction: row;
   justify-content: center !important;
-  padding: 0.4rem;
 }
 
 div#musicPlayer span button {
