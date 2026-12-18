@@ -6,10 +6,18 @@ document.addEventListener("DOMContentLoaded", function () {
   audio.addEventListener("loadedmetadata", function () {
     slider.max = audio.duration;
   });
-  // Update the current slider value (each time you drag the slider)
-  slider.oninput = function () {
-    audio.currentTime;
-  };
+  audio.addEventListener('timeupdate', () => {
+    // Check for duration to avoid dividing by NaN before metadata loads
+    if (audio.duration) {
+      slider.value = (audio.currentTime / audio.duration) * 100;
+    }
+  });
+  // Allow the user to seek by dragging the slider
+  slider.addEventListener('input', () => {
+    if (audio.duration) {
+      audio.currentTime = (slider.value / 100) * audio.duration;
+    }
+  });
   audio.addEventListener("canplaythrough", (event) => {
     // Add event listeners to buttons
     document.getElementById("playBtn").addEventListener("click", function () {
