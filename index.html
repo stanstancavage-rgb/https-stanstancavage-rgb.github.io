@@ -14,192 +14,199 @@
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/smoothness/jquery-ui.css" />
     <link rel="stylesheet" href="css/style.css">
     <style>
-      html, body {
+      html,
+      body {
         margin: 0 !important;
         padding: 0 !important;
         height: 100%;
-        overflow: hidden; /* Prevents outer page scrollbars */
+        overflow: hidden;
+        /* Prevents outer page scrollbars */
       }
+
       iframe {
         width: 100%;
         height: 100%;
         border: none;
-        display: block; /* Removes tiny bottom gap caused by inline spacing */
+        display: block;
+        /* Removes tiny bottom gap caused by inline spacing */
         background-color: #ddd !important;
       }
-      span.c0, span.c20, span.c21, a {
-        color:#FFF !important
+
+      span.c0,
+      span.c20,
+      span.c21,
+      a {
+        color: #FFF !important
       }
     </style>
     <script type="text/javascript" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/scripts/music.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
     <script type="text/javascript">
-    jQuery(document).ready(function() {
-      if (sessionStorage.getItem('userCoordinates') == null) {
-        jQuery.ajax({
+      jQuery(document).ready(function() {
+        if (sessionStorage.getItem('userCoordinates') == null) {
+          jQuery.ajax({
             url: 'https://api.ipify.org?format=json',
             type: 'GET',
             dataType: 'json',
-            success: function(response){
-                jQuery.ajax({
-                    url: 'https://ipapi.co/' + response.ip + '/json/',
-                    type: 'GET',
-                    dataType: 'json',
-                    success: function(response){
-                      jQuery('div#dialog').append('<h2>' + response.city + ', ' + response.region_code + ', ' + response.country_code_iso3 + '</h2>');
-                      // Step 1: Get the grid forecast URL from coordinates
+            success: function(response) {
+              jQuery.ajax({
+                url: 'https://ipapi.co/' + response.ip + '/json/',
+                type: 'GET',
+                dataType: 'json',
+                success: function(response) {
+                  jQuery('div#dialog').append('<h2>' + response.city + ', ' + response.region_code + ', ' + response.country_code_iso3 + '</h2>');
+                  // Step 1: Get the grid forecast URL from coordinates
+                  jQuery.ajax({
+                    url: 'https://api.weather.gov/points/' + response.latitude + ',' + response.longitude,
+                    method: "GET",
+                    dataType: "json",
+                    success: function(pointData) {
+                      const forecastUrl = pointData.properties.forecast;
+                      // Step 2: Fetch the actual forecast using the returned URL
                       jQuery.ajax({
-                        url: 'https://api.weather.gov/points/' + response.latitude + ',' + response.longitude,
+                        url: forecastUrl,
                         method: "GET",
                         dataType: "json",
-                        success: function(pointData) {
-                          const forecastUrl = pointData.properties.forecast;
-                          // Step 2: Fetch the actual forecast using the returned URL
-                          jQuery.ajax({
-                            url: forecastUrl,
-                            method: "GET",
-                            dataType: "json",
-                            success: function(forecastData) {
-                              const periods = forecastData.properties.periods;
-                              let html = "<ul>";
-                              // Display the first 4 forecast periods
-                              periods.slice(0, 4).forEach(function(period) {
-                                html += `<li><strong>${period.name}:</strong> ${period.temperature}°${period.temperatureUnit} - ${period.shortForecast}</li>`;
-                              });
-                              html += "</ul>";
-                              jQuery('div#dialog').append(html);
-                            },
-                            error: function(xhr, status, error) {
-                              jQuery('div#dialog').text("Error fetching forecast: " + error);
-                            }
+                        success: function(forecastData) {
+                          const periods = forecastData.properties.periods;
+                          let html = "<ul>";
+                          // Display the first 4 forecast periods
+                          periods.slice(0, 4).forEach(function(period) {
+                            html += `<li><strong>${period.name}:</strong> ${period.temperature}°${period.temperatureUnit} - ${period.shortForecast}</li>`;
                           });
+                          html += "</ul>";
+                          jQuery('div#dialog').append(html);
                         },
                         error: function(xhr, status, error) {
-                          jQuery('div#dialog').text("Error fetching grid coordinates: " + error);
+                          jQuery('div#dialog').text("Error fetching forecast: " + error);
                         }
                       });
                     },
-                    error : function(response){
-                        jQuery('div#dialog').text('Request Error: ' + response);
+                    error: function(xhr, status, error) {
+                      jQuery('div#dialog').text("Error fetching grid coordinates: " + error);
                     }
-                });
-                        jQuery('div#dialog').dialog({
-                          width: 320,
-                          position: {
-                            my: "center",
-                            at: "center",
-                            of: window
-                          },
-                          buttons: [{
-                            text: "OK",
-                            click: function(){
-                              sessionStorage.setItem('userCoordinates', 'true');
-                              jQuery(this).dialog("close");
-                            }
-                          },{
-                            text: "CLOSE",
-                            click: function(){
-                              jQuery(this).dialog("close");
-                            }
-                          }]
-                        });
+                  });
+                },
+                error: function(response) {
+                  jQuery('div#dialog').text('Request Error: ' + response);
+                }
+              });
+              jQuery('div#dialog').dialog({
+                width: 320,
+                position: {
+                  my: "center",
+                  at: "center",
+                  of: window
+                },
+                buttons: [{
+                  text: "OK",
+                  click: function() {
+                    sessionStorage.setItem('userCoordinates', 'true');
+                    jQuery(this).dialog("close");
+                  }
+                }, {
+                  text: "CLOSE",
+                  click: function() {
+                    jQuery(this).dialog("close");
+                  }
+                }]
+              });
             },
-            error : function(response){
-                jQuery('div#dialog').text('Request Error: ' + response);
-                        jQuery('div#dialog').dialog({
-                          width: 320,
-                          position: {
-                            my: "center",
-                            at: "center",
-                            of: window
-                          },
-                          buttons: [{
-                            text: "OK",
-                            click: function(){
-                              sessionStorage.setItem('userCoordinates', 'true');
-                              jQuery(this).dialog("close");
-                            }
-                          },{
-                            text: "CLOSE",
-                            click: function(){
-                              jQuery(this).dialog("close");
-                            }
-                          }]
-                        });
+            error: function(response) {
+              jQuery('div#dialog').text('Request Error: ' + response);
+              jQuery('div#dialog').dialog({
+                width: 320,
+                position: {
+                  my: "center",
+                  at: "center",
+                  of: window
+                },
+                buttons: [{
+                  text: "OK",
+                  click: function() {
+                    sessionStorage.setItem('userCoordinates', 'true');
+                    jQuery(this).dialog("close");
+                  }
+                }, {
+                  text: "CLOSE",
+                  click: function() {
+                    jQuery(this).dialog("close");
+                  }
+                }]
+              });
             }
-        });
-      }
-      jQuery('body').height(jQuery(window).height());
-      jQuery('iframe#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
-      jQuery('img.round-image').height(jQuery('div#header').height());
-      jQuery('img.right-image').height(Math.floor(jQuery('img.round-image').height() * 0.28));
-      jQuery(window).on('resize', function() {
+          });
+        }
         jQuery('body').height(jQuery(window).height());
-        jQuery('iFrame#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
+        jQuery('iframe#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
+        jQuery('img.round-image').height(jQuery('div#header').height());
+        jQuery('img.right-image').height(Math.floor(jQuery('img.round-image').height() * 0.28));
+        jQuery(window).on('resize', function() {
+          jQuery('body').height(jQuery(window).height());
+          jQuery('iFrame#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
+        });
+        jQuery('div#header h2 a').each(function() {
+          // Skip links without a href, anchor links (#), target _blank, or javascript: links
+          if (jQuery(this).attr('target') === 'myIframe') {
+            const href = jQuery(this).attr('href').split('?', 1)[0];
+            // Check if the URL already has query parameters to decide between '?' and '&'
+            const separator = href.includes('?') ? '&' : '?';
+            jQuery(this).attr('href', href + separator + 't=' + Date.now());
+          }
+        });
+        jQuery('div#header h2 a').on('click', function() {
+          // Skip links without a href, anchor links (#), target _blank, or javascript: links
+          if (jQuery(this).attr('target') === 'myIframe') {
+            const href = jQuery(this).attr('href').split('?', 1)[0];
+            // Check if the URL already has query parameters to decide between '?' and '&'
+            const separator = href.includes('?') ? '&' : '?';
+            jQuery(this).attr('href', href + separator + 't=' + Date.now());
+          }
+        });
+        jQuery('div#musicPlayer').css({
+            'right': jQuery('iframe#myIframe').contentWindow.document.body.scrollWidth - jQuery('iframe#myIframe').clientWidth) + 'px'
+        });
       });
-      jQuery('div#header h2 a').each(function() {
-        // Skip links without a href, anchor links (#), target _blank, or javascript: links
-        if (jQuery(this).attr('target') === 'myIframe') {
-          const href = jQuery(this).attr('href').split('?', 1)[0];
-          // Check if the URL already has query parameters to decide between '?' and '&'
-          const separator = href.includes('?') ? '&' : '?';
-          jQuery(this).attr('href', href + separator + 't=' + Date.now());
-        }
-      });
-      jQuery('div#header h2 a').on('click', function() {
-        // Skip links without a href, anchor links (#), target _blank, or javascript: links
-        if (jQuery(this).attr('target') === 'myIframe') {
-          const href = jQuery(this).attr('href').split('?', 1)[0];
-          // Check if the URL already has query parameters to decide between '?' and '&'
-          const separator = href.includes('?') ? '&' : '?';
-          jQuery(this).attr('href', href + separator + 't=' + Date.now());
-        }
-      });
-      jQuery('div#musicPlayer').css({'right': jQuery('iframe#myIframe').contentWindow.document.body.scrollWidth - jQuery('iframe#myIframe').clientWidth) + 'px'});
-    });
     </script>
   </head>
   <body class="c14 doc-content">
     <div id="dialog" title="NOAA National Weather Service"></div>
     <div id="musicPlayer"><button id="playBtn">Play</button><button id="pauseBtn">Pause</button><input type="range" min="0" max="100" value="0" class="slider" id="myRange"><button id="stopBtn">Stop</button></div>
     <div id="header">
-    <a href="https://scranton.psu.edu/" target="_blank"><img class="right-image" src="https://scranton.psu.edu/sites/scranton/files/logos/PSU_WSO_RGB_2C.svg" /></a><img class="round-image" src="images/676513225_3933548650287048_423264030171791143_n.jpg" />
-    <p class="c19">
-      <span class="c16 c20">
-        STANLEY STANCAVAGE
-      </span>
-    </p>
-    <p class="c18">
-      <span class="c16 c21">
-        SOFTWARE, DATA, & QA ENGINEER = FUTURE CIO
-      </span>
-    </p>
-    <p class="c15">
-      <span class="c0">
-        <a href="https://www.google.com/maps/@41.3562482,-75.7487774,15z" target="_blank">Old Forge, PA 18518</a> | <a href="tel:+12723476647">+1 (272) 347-6647</a> | <a href="mailto:stan.stancavage@verizon.net">stan.stancavage@verizon.net</a>
-      </span>
-    </p>
-    <h2 style="text-align:right">
-      <a href="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html" target="myIframe">Resume</a> | 
-      <a href="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/samples.html" target="myIframe">Repos</a> | 
-      <a href="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/skills.html" target="myIframe">Skills</a> | 
-      <a href="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/contact.html" target="myIframe">Contact</a> | 
-      <a href="https://www.centurygames.com/games/kingshot/" target="_blank"><img src="https://static.wikia.nocookie.net/logopedia/images/a/a0/Kingshot-logo-1568x502.png" /></a> | 
-      <a href="https://www.lastwar.com/en/home.html" target="_blank"><img src="https://www.lastwar.com/en/img/logo.png" /></a> | 
-      <a href="#" onclick="printIframe();return false;">Print</a>
-    </h2>
+      <a href="https://scranton.psu.edu/" target="_blank"><img class="right-image" src="https://scranton.psu.edu/sites/scranton/files/logos/PSU_WSO_RGB_2C.svg" /></a><img class="round-image" src="images/676513225_3933548650287048_423264030171791143_n.jpg" />
+      <p class="c19">
+        <span class="c16 c20">
+          STANLEY STANCAVAGE
+        </span>
+      </p>
+      <p class="c18">
+        <span class="c16 c21">
+          SOFTWARE, DATA, & QA ENGINEER = FUTURE CIO
+        </span>
+      </p>
+      <p class="c15">
+        <span class="c0">
+          <a href="https://www.google.com/maps/@41.3562482,-75.7487774,15z" target="_blank">Old Forge, PA 18518</a> | <a href="tel:+12723476647">+1 (272) 347-6647</a> | <a href="mailto:stan.stancavage@verizon.net">stan.stancavage@verizon.net</a>
+        </span>
+      </p>
+      <h2 style="text-align:right">
+        <a href="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html" target="myIframe">Resume</a> |
+        <a href="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/samples.html" target="myIframe">Repos</a> |
+        <a href="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/skills.html" target="myIframe">Skills</a> |
+        <a href="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/contact.html" target="myIframe">Contact</a> |
+        <a href="https://www.centurygames.com/games/kingshot/" target="_blank"><img src="https://static.wikia.nocookie.net/logopedia/images/a/a0/Kingshot-logo-1568x502.png" /></a> |
+        <a href="https://www.lastwar.com/en/home.html" target="_blank"><img src="https://www.lastwar.com/en/img/logo.png" /></a> |
+        <a href="#" onclick="printIframe();return false;">Print</a>
+      </h2>
     </div>
-  <iframe style="border:none;width:100%" id="myIframe" name="myIframe"
-    src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html" 
-    title="Example Website" 
-    loading="lazy">
-  </iframe>
-  <script type="text/javascript">
-    function printIframe() {
-      document.getElementById('myIframe').contentWindow.focus();
-      document.getElementById('myIframe').contentWindow.print();
-    }
-  </script>
+    <iframe style="border:none;width:100%" id="myIframe" name="myIframe" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html" title="Example Website" loading="lazy">
+    </iframe>
+    <script type="text/javascript">
+      function printIframe() {
+        document.getElementById('myIframe').contentWindow.focus();
+        document.getElementById('myIframe').contentWindow.print();
+      }
+    </script>
   </body>
 </html>
