@@ -6,8 +6,10 @@ document.addEventListener("DOMContentLoaded", function () {
   );
   var slider = document.getElementById("myRange");
   // Update the current slider value (each time you drag the slider)
-  slider.oninput = function() {audio.currentTime};
-  audio.addEventListener('loadedmetadata', function() {
+  slider.oninput = function () {
+    audio.currentTime;
+  };
+  audio.addEventListener("loadedmetadata", function () {
     slider.max = audio.duration;
   });
   audio.addEventListener("canplaythrough", (event) => {
