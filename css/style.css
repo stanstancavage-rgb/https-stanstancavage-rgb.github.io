@@ -45,11 +45,15 @@ div#musicPlayer {
   padding: 0.4rem;
 }
 
-div#musicPlayer button {
+div#musicPlayer span button {
   border-radius: 50%;
 }
 
-div#musicPlayer input {
+div#musicPlayer label {
+  color: #FFF;
+}
+
+div#musicPlayer span input {
 }
 
 /* Style inputs */
