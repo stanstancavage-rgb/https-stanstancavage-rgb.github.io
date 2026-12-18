@@ -860,6 +860,7 @@ table tr th {
 }
 
 footer {
+  display: block;
   padding: 1.5rem;
   text-align: center;
 }
