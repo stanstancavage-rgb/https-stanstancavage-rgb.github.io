@@ -6,6 +6,9 @@ document.addEventListener("DOMContentLoaded", function () {
   audio.addEventListener("timeupdate", () => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
+      if (audio.currentTime === audio.duration) {
+        audio.currentTime = 0;
+      }
       slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
     }
   });
