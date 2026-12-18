@@ -16,6 +16,7 @@ div#musicPlayer {
   flex-wrap: nowrap;
   flex-direction: row;
   justify-content: center !important;
+  padding: 0.2rem;
 }
 
 /* The slider itself */
