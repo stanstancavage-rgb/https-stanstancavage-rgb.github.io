@@ -9,13 +9,13 @@ document.addEventListener("DOMContentLoaded", function () {
   slider.oninput = function () {};
   audio.addEventListener("canplaythrough", (event) => {
     // Add event listeners to buttons
-    document.getElementById("playBtn").addEventListener("click", function() {
+    document.getElementById("playBtn").addEventListener("click", function () {
       audio.play();
     });
-    document.getElementById("pauseBtn").addEventListener("click", function() {
+    document.getElementById("pauseBtn").addEventListener("click", function () {
       audio.pause();
     });
-    document.getElementById("stopBtn").addEventListener("click", function() {
+    document.getElementById("stopBtn").addEventListener("click", function () {
       audio.pause();
       audio.currentTime = 0;
     });
