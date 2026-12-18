@@ -5,6 +5,10 @@ body {
   height: 100%;
 }
 
+audio {
+  background-color: #C00;
+}
+
 /* Style inputs */
 input::placeholder,
 textarea::placeholder {
