@@ -8,8 +8,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (audio.duration) {
       if (audio.currentTime === audio.duration) {
         audio.currentTime = 0;
+        slider.value = 0;
+      } else {
+        slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
       }
-      slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
     }
   });
   // Allow the user to seek by dragging the slider
