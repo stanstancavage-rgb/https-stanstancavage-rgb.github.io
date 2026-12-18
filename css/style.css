@@ -5,6 +5,32 @@ body {
   height: 100%;
 }
 
+html {
+  /* Modern standard (Firefox, Chrome 121+, Edge 121+) */
+  scrollbar-width: thin; /* Options: auto | thin | none */
+  scrollbar-color: #888888 #f1f1f1; /* thumb color | track color */
+}
+
+/* Legacy WebKit fallback (Safari & older Chromium) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555555;
+}
+
 div#musicPlayer {
   position: fixed;
   bottom: 50%;
