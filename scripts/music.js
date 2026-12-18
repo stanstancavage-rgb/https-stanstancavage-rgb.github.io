@@ -3,19 +3,16 @@ document.addEventListener("DOMContentLoaded", function () {
   // Create an audio object
   var audio = new Audio("https://samplelib.com/mp3/sample-55s.mp3");
   var slider = document.getElementById("myRange");
-  audio.addEventListener("loadedmetadata", function () {
-    slider.max = audio.duration;
-  });
   audio.addEventListener("timeupdate", () => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
-      slider.value = (audio.currentTime / audio.duration) * 100;
+      slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
     }
   });
   // Allow the user to seek by dragging the slider
   slider.addEventListener("input", () => {
     if (audio.duration) {
-      audio.currentTime = (slider.value / 100) * audio.duration;
+      audio.currentTime = Math.floor((slider.value / 100) * audio.duration);
     }
   });
   audio.addEventListener("canplaythrough", (event) => {
