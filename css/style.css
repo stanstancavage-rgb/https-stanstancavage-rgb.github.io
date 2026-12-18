@@ -34,7 +34,7 @@ div#musicPlayer {
   position: fixed;
   bottom: 50%;
   right: 0;
-  background: #666;
+  background: #777;
   border-radius: 1.2rem 0 0 1.2rem;
   padding: 0.4rem;
   display: flex;
@@ -43,8 +43,15 @@ div#musicPlayer {
   justify-content: center !important;
 }
 
+div#musicPlayer label {
+  border: 1px solid #ddd;
+  background: #000;
+  border-radius: 1rem 0 0 1rem;
+  color: #fff;
+}
+
 div#musicPlayer span {
-  width: 290px;
+  width: 240px;
   display: flex;
   flex-wrap: nowrap;
   flex-direction: row;
@@ -53,12 +60,6 @@ div#musicPlayer span {
 
 div#musicPlayer span button {
   border-radius: 50%;
-}
-
-div#musicPlayer label {
-  border: 1px solid #ddd;
-  border-radius: 1rem 0 0 1rem;
-  color: #fff;
 }
 
 div#musicPlayer span input {
