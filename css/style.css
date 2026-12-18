@@ -34,7 +34,6 @@ div#musicPlayer {
   position: fixed;
   bottom: 50%;
   right: 0;
-  width: 300px;
   background: #666;
   border-radius: 1.2rem 0 0 1.2rem;
   padding: 0.4rem;
