@@ -31,26 +31,25 @@ html {
   background: #555555;
 }
 
-input.slider {
-}
-
 div#musicPlayer {
   position: fixed;
   bottom: 50%;
   right: 0;
   width: 300px;
   background: #666;
-  border: 3px solid #333;
-  border-radius: 1.5rem 0 0 1.5rem;
+  border-radius: 1.2rem 0 0 1.2rem;
   display: flex;
   flex-wrap: nowrap;
   flex-direction: row;
   justify-content: center !important;
-  padding: 0.2rem;
+  padding: 0.4rem;
 }
 
 div#musicPlayer button {
   border-radius: 50%;
+}
+
+div#musicPlayer input {
 }
 
 /* Style inputs */
