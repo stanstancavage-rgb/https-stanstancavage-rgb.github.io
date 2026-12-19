@@ -23,17 +23,14 @@ document.addEventListener("DOMContentLoaded", function () {
   audio.addEventListener("canplaythrough", (event) => {
     // Add event listeners to buttons
     document.getElementById("playBtn").addEventListener("click", function () {
-      if (audio.paused) {
-        audio.play();
-        button.textContent = "Pause";
-      } else {
-        audio.pause();
-        button.textContent = "Play";
-      }
       audio.play();
+      document.getElementById('playBtn').style.display = 'none';
+      document.getElementById('pauseBtn').style.display = 'inline';
     });
     document.getElementById("pauseBtn").addEventListener("click", function () {
       audio.pause();
+      document.getElementById('playBtn').style.display = 'inline';
+      document.getElementById('pauseBtn').style.display = 'none';
     });
     document.getElementById("stopBtn").addEventListener("click", function () {
       audio.pause();
