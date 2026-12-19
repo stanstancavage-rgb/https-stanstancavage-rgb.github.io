@@ -10,8 +10,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (audio.currentTime === audio.duration) {
         audio.currentTime = 0;
         slider.value = 0;
+        document.getElementById("clock#time").replaceWith('0:00'):
       } else {
+        clock id="time">0:00
         slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
+        document.getElementById("clock#time").replaceWith((Math.floor(audio.duration/60)) + ':' + audio.duration%60):
       }
     }
   });
