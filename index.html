@@ -169,9 +169,11 @@
           if (jQuery('div#musicPlayer span').is(':visible')) {
               // Element is visible
             jQuery('div#musicPlayer span').hide('slide', {direction: 'right'}, 500);
+            jQuery('label#playerToggle').html('&laquo;');
           } else {
               // Element is hidden
             jQuery('div#musicPlayer span').show('slide', {direction: 'left'}, 500);
+            jQuery('label#playerToggle').html('&raquo;');
           }
         });
       });
@@ -179,7 +181,7 @@
   </head>
   <body class="c14 doc-content">
     <div id="dialog" title="NOAA National Weather Service"></div>
-    <div id="musicPlayer"><label id="playerToggle">&laquo;</label><span><button id="playBtn">▶</button><button id="pauseBtn">⏸</button><input type="range" min="0" max="100" value="0" class="slider" id="myRange"><button id="stopBtn">⏹</button></span></div>
+    <div id="musicPlayer"><label id="playerToggle">&raquo;</label><span><button id="playBtn">▶</button><button id="pauseBtn">⏸</button><input type="range" min="0" max="100" value="0" class="slider" id="myRange"><button id="stopBtn">⏹</button></span></div>
     <div id="header">
       <a href="https://scranton.psu.edu/" target="_blank"><img class="right-image" src="https://scranton.psu.edu/sites/scranton/files/logos/PSU_WSO_RGB_2C.svg" /></a><img class="round-image" src="images/676513225_3933548650287048_423264030171791143_n.jpg" />
       <p class="c19">
