@@ -44,7 +44,8 @@ div#musicPlayer {
 }
 
 div#musicPlayer label {
-  border: 1px solid #ddd;
+  padding: 1px 6px;
+  border: 1.6px solid #ddd;
   background: #000;
   border-radius: 1rem 0 0 1rem;
   color: #fff;
