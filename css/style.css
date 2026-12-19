@@ -47,10 +47,10 @@ div#musicPlayer label {
   font-weight: 600;
   font-size: 0.8rem;
   padding: 1px 6px;
-  border: 1.6px solid #CCC;
+  border: 1.6px solid #ccc;
   background: #000;
   border-radius: 1rem 0 0 1rem;
-  color: #CCC;
+  color: #ccc;
   margin: 0.4rem 0;
 }
 
@@ -71,10 +71,10 @@ div#musicPlayer span button {
 
 div#musicPlayer span clock#time {
   font-size: 1.5rem;
-  color: #CCC;
+  color: #ccc;
   margin: 0.4rem 0;
 }
-  
+
 div#musicPlayer span input {
 }
 
