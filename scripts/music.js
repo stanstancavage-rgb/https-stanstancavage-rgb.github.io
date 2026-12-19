@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document
           .getElementById("time")
           .replaceWith(
-            Math.floor(audio.duration / 60) + ":" + (audio.duration % 60),
+            Math.floor(audio.duration / 60) + ":" + Math.round(audio.duration % 60)),
           );
       }
     }
