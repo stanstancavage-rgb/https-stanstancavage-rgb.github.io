@@ -42,7 +42,9 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("playBtn").style.display = "inline";
     });
     document.getElementById("stopBtn").addEventListener("click", function () {
+      document.getElementById("pauseBtn").style.display = "none";
       audio.pause();
+      document.getElementById("playBtn").style.display = "inline";
       audio.currentTime = 0;
     });
   });
