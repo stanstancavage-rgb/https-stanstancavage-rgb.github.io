@@ -166,12 +166,12 @@
             'right': (document.getElementById('myIframe').contentWindow.document.body.scrollWidth - document.getElementById('myIframe').clientWidth) + 'px'
         });
         jQuery("label#playerToggle").on("click", function() {
-          if (jQuery('div#mediaPlayer span').is(':visible')) {
+          if (jQuery('div#musicPlayer span').is(':visible')) {
               // Element is visible
-            jQuery('div#mediaPlayer span').hide('slide', {direction: 'right'}, 500);
+            jQuery('div#musicPlayer span').hide('slide', {direction: 'right'}, 500);
           } else {
               // Element is hidden
-            jQuery('div#mediaPlayer span').show('slide', {direction: 'left'}, 500);
+            jQuery('div#musicPlayer span').show('slide', {direction: 'left'}, 500);
           }
         });
       });
