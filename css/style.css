@@ -36,7 +36,6 @@ div#musicPlayer {
   right: 0;
   background: #777;
   border-radius: 1.2rem 0 0 1.2rem;
-  padding: 0.4rem;
   display: flex;
   flex-wrap: nowrap;
   flex-direction: row;
@@ -52,6 +51,7 @@ div#musicPlayer label {
   background: #000;
   border-radius: 1rem 0 0 1rem;
   color: #CCC;
+  margin: 0.4rem 0;
 }
 
 div#musicPlayer span {
@@ -60,16 +60,19 @@ div#musicPlayer span {
   flex-wrap: nowrap;
   flex-direction: row;
   justify-content: center !important;
+  margin: 0.4rem 0;
 }
 
 div#musicPlayer span button {
   border-radius: 50%;
   font-size: 0.8rem;
+  margin: 0.4rem 0;
 }
 
 div#musicPlayer span clock#time {
   font-size: 1.5rem;
   color: #CCC;
+  margin: 0.4rem 0;
 }
   
 div#musicPlayer span input {
