@@ -82,7 +82,63 @@ div#musicPlayer span clock#time {
   margin: 0 0.1rem;
 }
 
-div#musicPlayer span input {
+/* Reset the base input */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Style the Track (Chrome, Safari, Edge) */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+/* Style the Track (Firefox) */
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+/* Style the Thumb (Chrome, Safari, Edge) */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  background: #2563eb;
+  border-radius: 50%;
+  /* Centering formula: (track height / 2) - (thumb height / 2) */
+  margin-top: -6px; 
+}
+
+/* Style the Thumb (Firefox) */
+input[type="range"]::-moz-range-thumb {
+  border: none; /* Removes default Firefox border */
+  height: 18px;
+  width: 18px;
+  background: #2563eb;
+  border-radius: 50%;
+}
+
+/* Accessible Focus State */
+input[type="range"]:focus {
+  outline: none;
+}
+
+input[type="range"]:focus::-webkit-slider-thumb {
+  outline: 3px solid rgba(37, 99, 235, 0.4);
+  outline-offset: 2px;
+}
+
+input[type="range"]:focus::-moz-range-thumb {
+  outline: 3px solid rgba(37, 99, 235, 0.4);
+  outline-offset: 2px;
 }
 
 /* Style inputs */
