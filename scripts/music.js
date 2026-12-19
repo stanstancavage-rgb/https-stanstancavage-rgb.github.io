@@ -44,6 +44,9 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("playBtn").style.display = "inline";
     });
     document.getElementById("stopBtn").addEventListener("click", function () {
+      audio.currentTime = 0;
+      document.getElementById("pauseBtn").style.display = "none";
+      audio.pause();
       document.getElementById("playBtn").style.display = "inline";
     });
   });
