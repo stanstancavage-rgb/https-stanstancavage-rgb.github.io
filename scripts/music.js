@@ -9,7 +9,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (audio.currentTime === audio.duration) {
         audio.currentTime = 0;
         document.getElementById("myRange").value = 0;
+        document.getElementById("pauseBtn").style.display = "none";
         document.getElementById("time").textContent = "0:00";
+        document.getElementById("playBtn").style.display = "inline";
       } else {
         document.getElementById("myRange").value = Math.floor(
           (audio.currentTime / audio.duration) * 100,
@@ -42,10 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("playBtn").style.display = "inline";
     });
     document.getElementById("stopBtn").addEventListener("click", function () {
-      document.getElementById("pauseBtn").style.display = "none";
-      audio.pause();
       document.getElementById("playBtn").style.display = "inline";
-      audio.currentTime = 0;
     });
   });
 });
