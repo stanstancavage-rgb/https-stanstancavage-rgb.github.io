@@ -9,12 +9,15 @@ document.addEventListener("DOMContentLoaded", function () {
       if (audio.currentTime === audio.duration) {
         audio.currentTime = 0;
         document.getElementById("myRange").value = 0;
-        document.getElementById("time").textContent = '0:00';
+        document.getElementById("time").textContent = "0:00";
       } else {
         document.getElementById("myRange").value = Math.floor(
           (audio.currentTime / audio.duration) * 100,
         );
-        document.getElementById("time").textContent = Math.floor(audio.duration / 60) + ":" + Math.round(audio.duration % 60);
+        document.getElementById("time").textContent =
+          Math.floor(audio.duration / 60) +
+          ":" +
+          Math.round(audio.duration % 60);
       }
     }
   });
