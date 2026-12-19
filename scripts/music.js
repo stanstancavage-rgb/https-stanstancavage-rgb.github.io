@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("time").replaceWith('0:00');
       } else {
         document.getElementById("myRange").value = Math.floor((audio.currentTime / audio.duration) * 100);
-        document.getElementById("time").replaceWith(Math.floor(audio.duration/60) + ':' + audio.duration%60):
+        document.getElementById("time").replaceWith(Math.floor(audio.duration/60) + ':' + audio.duration%60);
       }
     }
   });
