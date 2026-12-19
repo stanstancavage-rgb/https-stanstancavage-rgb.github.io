@@ -24,13 +24,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // Add event listeners to buttons
     document.getElementById("playBtn").addEventListener("click", function () {
       audio.play();
-      document.getElementById('playBtn').style.display = 'none';
-      document.getElementById('pauseBtn').style.display = 'inline';
+      document.getElementById("playBtn").style.display = "none";
+      document.getElementById("pauseBtn").style.display = "inline";
     });
     document.getElementById("pauseBtn").addEventListener("click", function () {
       audio.pause();
-      document.getElementById('playBtn').style.display = 'inline';
-      document.getElementById('pauseBtn').style.display = 'none';
+      document.getElementById("playBtn").style.display = "inline";
+      document.getElementById("pauseBtn").style.display = "none";
     });
     document.getElementById("stopBtn").addEventListener("click", function () {
       audio.pause();
