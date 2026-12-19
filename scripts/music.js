@@ -23,6 +23,13 @@ document.addEventListener("DOMContentLoaded", function () {
   audio.addEventListener("canplaythrough", (event) => {
     // Add event listeners to buttons
     document.getElementById("playBtn").addEventListener("click", function () {
+    if (audio.paused) {
+        audio.play();
+        button.textContent = 'Pause';
+    } else {
+        audio.pause();
+        button.textContent = 'Play';
+    }
       audio.play();
     });
     document.getElementById("pauseBtn").addEventListener("click", function () {
