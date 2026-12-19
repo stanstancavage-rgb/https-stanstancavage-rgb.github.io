@@ -45,8 +45,8 @@ div#musicPlayer {
 }
 
 div#musicPlayer label {
-  font-weight: 500;
-  font-size: 0.7rem;
+  font-weight: 600;
+  font-size: 0.8rem;
   padding: 1px 6px;
   border: 1.6px solid #CCC;
   background: #000;
@@ -55,7 +55,7 @@ div#musicPlayer label {
 }
 
 div#musicPlayer span {
-  width: 240px;
+  width: 260px;
   display: flex;
   flex-wrap: nowrap;
   flex-direction: row;
@@ -64,11 +64,11 @@ div#musicPlayer span {
 
 div#musicPlayer span button {
   border-radius: 50%;
-  font-size: 1.2rem;
+  font-size: 0.8rem;
 }
 
 div#musicPlayer span clock#time {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   color: #CCC;
 }
   
