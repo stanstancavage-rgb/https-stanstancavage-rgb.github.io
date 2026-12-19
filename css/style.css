@@ -44,6 +44,8 @@ div#musicPlayer {
 }
 
 div#musicPlayer label {
+  font-weight: 500;
+  font-size: 0.7rem;
   padding: 1px 6px;
   border: 1.6px solid #ddd;
   background: #000;
