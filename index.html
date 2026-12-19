@@ -136,15 +136,6 @@
             }
           });
         }
-        jQuery("label#playerToggle").on("click", function() {
-          if ($('div#mediaPlayer span').is(':visible')) {
-              // Element is visible
-            jQuery('div#mediaPlayer span').hide('slide', {direction: 'right'}, 500);
-          } else {
-              // Element is hidden
-            jQuery('div#mediaPlayer span').show('slide', {direction: 'left'}, 500);
-          }
-        });
         jQuery('body').height(jQuery(window).height());
         jQuery('iframe#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
         jQuery('img.round-image').height(jQuery('div#header').height());
@@ -173,6 +164,15 @@
         });
         jQuery('div#musicPlayer').css({
             'right': (document.getElementById('myIframe').contentWindow.document.body.scrollWidth - document.getElementById('myIframe').clientWidth) + 'px'
+        });
+        jQuery("label#playerToggle").on("click", function() {
+          if (jQuery('div#mediaPlayer span').is(':visible')) {
+              // Element is visible
+            jQuery('div#mediaPlayer span').hide('slide', {direction: 'right'}, 500);
+          } else {
+              // Element is hidden
+            jQuery('div#mediaPlayer span').show('slide', {direction: 'left'}, 500);
+          }
         });
       });
     </script>
