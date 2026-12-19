@@ -136,6 +136,15 @@
             }
           });
         }
+        jQuery("label#playerToggle").on("click", function() {
+          if ($('div#mediaPlayer span').is(':visible')) {
+              // Element is visible
+            jQuery('div#mediaPlayer span').hide('slide', {direction: 'right'}, 500);
+          } else {
+              // Element is hidden
+            jQuery('div#mediaPlayer span').show('slide', {direction: 'left'}, 500);
+          }
+        });
         jQuery('body').height(jQuery(window).height());
         jQuery('iframe#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
         jQuery('img.round-image').height(jQuery('div#header').height());
@@ -170,7 +179,7 @@
   </head>
   <body class="c14 doc-content">
     <div id="dialog" title="NOAA National Weather Service"></div>
-    <div id="musicPlayer"><label>&laquo;</label><span><button id="playBtn">▶</button><button id="pauseBtn">⏸</button><input type="range" min="0" max="100" value="0" class="slider" id="myRange"><button id="stopBtn">⏹</button></span></div>
+    <div id="musicPlayer"><label id="playerToggle">&laquo;</label><span><button id="playBtn">▶</button><button id="pauseBtn">⏸</button><input type="range" min="0" max="100" value="0" class="slider" id="myRange"><button id="stopBtn">⏹</button></span></div>
     <div id="header">
       <a href="https://scranton.psu.edu/" target="_blank"><img class="right-image" src="https://scranton.psu.edu/sites/scranton/files/logos/PSU_WSO_RGB_2C.svg" /></a><img class="round-image" src="images/676513225_3933548650287048_423264030171791143_n.jpg" />
       <p class="c19">
