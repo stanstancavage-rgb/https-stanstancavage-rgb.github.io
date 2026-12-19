@@ -1,5 +1,6 @@
 // Add Event Listener to document
 document.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("pauseBtn").style.display = "none";
   // Create an audio object
   var audio = new Audio("https://samplelib.com/mp3/sample-55s.mp3");
   var slider = document.getElementById("myRange");
