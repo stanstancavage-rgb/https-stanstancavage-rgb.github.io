@@ -85,6 +85,12 @@ div#musicPlayer span clock#time {
   opacity: 1;
 }
 
+div#musicPlayer select#track {
+  position: relative;
+  left: 0;
+  top: 28px !important;
+}
+
 /* Reset the base input */
 input[type="range"] {
   -webkit-appearance: none;
