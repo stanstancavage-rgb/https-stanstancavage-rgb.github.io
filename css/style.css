@@ -46,23 +46,12 @@ div#musicPlayer {
 }
 
 div#musicPlayer:hover {
-  position: fixed;
-  bottom: 50%;
-  right: 0;
-  background: #777;
-  border: 0.2rem solid #777;
-  border-radius: 1.2rem 0 0 1.2rem;
-  display: flex;
-  flex-wrap: nowrap;
-  flex-direction: row;
-  justify-content: center !important;
-  padding: 0 1rem 0 0;
   opacity: 1;
 }
 
 div#musicPlayer label {
   height: 28px !important;
-  font-weight: 800;
+  font-weight: 900;
   font-size: 1.35rem;
   padding: 2px 6px;
   border: 1.6px solid #ccc;
