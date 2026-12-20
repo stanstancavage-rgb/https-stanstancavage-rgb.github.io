@@ -169,7 +169,7 @@
                         success: function(playlist) {
                           var data = [];
                           jQuery(playlist).find('track').each(function() {
-                            data.push({artist: jQuery(this).find('artist')text(), title: jQuery(this).find('title').text(), url: encodeURI(jQuery(this).find('url').text()))
+                            data.push({artist: jQuery(this).find('artist').text(), title: jQuery(this).find('title').text(), url: encodeURI(jQuery(this).find('url').text())});
                           });
                           console.log(data);
                         },
