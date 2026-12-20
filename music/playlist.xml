@@ -1,1 +1,9 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample XML data for XML formatter -->
+<catalog>
+    <track>
+        <title>Private Dancer</title>
+        <artict>Tina Turner</artist>
+        <url>UK</url>
+    </track>
+</catalog>
