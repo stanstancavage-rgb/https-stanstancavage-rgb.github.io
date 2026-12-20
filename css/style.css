@@ -330,6 +330,10 @@ img.right-image {
   width: auto;
 }
 
+li::marker {
+  color: red;
+}
+
 .c1 {
   margin-left: 36pt;
   padding-top: 0;
