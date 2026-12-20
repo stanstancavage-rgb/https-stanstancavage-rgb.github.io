@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("pauseBtn").style.display = "none";
   // Create an audio object
-  var audio = new Audio("https://samplelib.com/mp3/sample-55s.mp3");
+  var audio = new Audio("https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/Only%20God%20Knows%20Why.mp3");
   audio.addEventListener("timeupdate", () => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
