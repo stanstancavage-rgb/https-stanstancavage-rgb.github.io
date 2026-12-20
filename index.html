@@ -70,7 +70,7 @@
                           const periods = forecastData.properties.periods;
                           let html = "<ul>";
                           // Display the first 4 forecast periods
-                          periods.slice(0, 4).forEach(function(period) {
+                          periods.slice(0, 6).forEach(function(period) {
                             html += `<li><strong>${period.name}:</strong> ${period.temperature}°${period.temperatureUnit} - ${period.shortForecast}</li>`;
                           });
                           html += "</ul>";
@@ -162,6 +162,20 @@
             jQuery(this).attr('href', href + separator + 't=' + Date.now());
           }
         });
+                      jQuery.ajax({
+                        url: 'https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/playlist.xml',
+                        method: "GET",
+                        dataType: "xml",
+                        success: function(playlist) {
+                          jQuery(playlist).find('track').each(function() {
+                            var data = jQuery(this).text();
+                            console.log(data);
+                          });
+                        },
+                        error: function(xhr, status, error) {
+                          jQuery('div#dialog').text("Error fetching playlist: " + error);
+                        }
+                      });
         jQuery('div#musicPlayer').css({
             'right': (document.getElementById('myIframe').contentWindow.document.body.scrollWidth - document.getElementById('myIframe').clientWidth) + 'px'
         });
