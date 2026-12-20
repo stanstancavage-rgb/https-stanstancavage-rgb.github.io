@@ -167,20 +167,11 @@
                         method: "GET",
                         dataType: "xml",
                         success: function(playlist) {
+                          var data = [];
                           jQuery(playlist).find('track').each(function() {
-                            jQuery(this).find('artist').each(function() {
-                              var data = jQuery(this).text();
-                              console.log(data);
-                            });
-                            jQuery(this).find('title').each(function() {
-                              var data = jQuery(this).text();
-                              console.log(data);
-                            });
-                            jQuery(this).find('url').each(function() {
-                              var data = encodeURI(jQuery(this).text());
-                              console.log(data);
-                            });
+                            data.push({artist: jQuery(this).find('artist')text(), title: jQuery(this).find('title').text(), url: encodeURI(jQuery(this).find('url').text()))
                           });
+                          console.log(data);
                         },
                         error: function(xhr, status, error) {
                           jQuery('div#dialog').text("Error fetching playlist: " + error);
