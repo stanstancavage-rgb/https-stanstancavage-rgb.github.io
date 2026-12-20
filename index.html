@@ -183,10 +183,13 @@
         });
         jQuery("div#musicPlayer span").on("mouseover", function() {
           if (jQuery('div#musicPlayer span').is(':visible')) {
-              // Element is visible
+            // Element is visible
             jQuery('div#musicPlayer select').show('slide', {direction: 'down'}, 500);
-          } else {
-              // Element is hidden
+          }
+        });
+        jQuery("div#musicPlayer span").on("mouseout", function() {
+          if (jQuery('div#musicPlayer span').is(':visible')) {
+            // Element is hidden
             jQuery('div#musicPlayer select').hide('slide', {direction: 'down'}, 500);
           }
         });
