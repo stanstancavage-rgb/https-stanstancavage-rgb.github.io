@@ -5,6 +5,13 @@ document.addEventListener("DOMContentLoaded", function () {
   var audio = new Audio(
     "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/Only%20God%20Knows%20Why.mp3",
   );
+  document.getElementById("track").addEventListener("input", () => {
+    audio.currentTime = 0;
+    document.getElementById("pauseBtn").style.display = "none";
+    audio.pause();
+    document.getElementById("playBtn").style.display = "inline";
+    audio = new Audio(document.getElementById("track").value);
+  });
   audio.addEventListener("timeupdate", () => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
