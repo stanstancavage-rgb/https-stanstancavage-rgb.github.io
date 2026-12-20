@@ -61,6 +61,7 @@ div#musicPlayer label:hover {
 }
 
 div#musicPlayer span {
+  height: 28px !important;
   width: 280px;
   display: flex;
   flex-wrap: nowrap;
