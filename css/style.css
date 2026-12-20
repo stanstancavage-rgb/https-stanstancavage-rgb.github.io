@@ -159,10 +159,10 @@ input[type="text"],
 select,
 textarea {
   width: 97%;
-  padding: 12px;
+  padding: 10px;
   border: 1px solid #ccc;
-  margin-top: 6px;
-  margin-bottom: 16px;
+  margin-top: 4px;
+  margin-bottom: 12px;
 }
 
 textarea {
