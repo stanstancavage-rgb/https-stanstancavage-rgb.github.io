@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Sample XML data for XML formatter -->
-<catalog>
+<root>
     <track>
         <title>All Summer Long.mp3</title>
         <artict>Kid Rock</artist>
@@ -11,4 +11,4 @@
         <artict>Kid Rock</artist>
         <url>>https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/Only God Knows Why.mp3</url>
     </track>
-</catalog>
+</root>
