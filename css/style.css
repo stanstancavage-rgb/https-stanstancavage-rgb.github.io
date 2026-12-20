@@ -49,7 +49,7 @@ div#musicPlayer:hover {
   opacity: 1;
 }
 
-div#musicPlayer label 
+div#musicPlayer label {
   cursor: pointer;
   height: 28px !important;
   font-weight: 900;
