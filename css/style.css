@@ -41,8 +41,23 @@ div#musicPlayer {
   flex-wrap: nowrap;
   flex-direction: row;
   justify-content: center !important;
-  opacity: 0.75;
   padding: 0 1rem 0 0;
+  opacity: 0.5;
+}
+
+div#musicPlayer:hover {
+  position: fixed;
+  bottom: 50%;
+  right: 0;
+  background: #777;
+  border: 0.2rem solid #777;
+  border-radius: 1.2rem 0 0 1.2rem;
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: row;
+  justify-content: center !important;
+  padding: 0 1rem 0 0;
+  opacity: 1;
 }
 
 div#musicPlayer label {
