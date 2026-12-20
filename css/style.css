@@ -64,7 +64,8 @@ div#musicPlayer select#track {
   width: 280px;
   position: relative;
   left: 0;
-  top: 28px !important;
+  top: 29px !important;
+  margin: 0.1rem 0;
 }
 
 div#musicPlayer span {
