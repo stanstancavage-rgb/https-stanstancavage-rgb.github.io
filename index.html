@@ -168,8 +168,18 @@
                         dataType: "xml",
                         success: function(playlist) {
                           jQuery(playlist).find('track').each(function() {
-                            var data = jQuery(this).text();
-                            console.log(data);
+                            jQuery(this).find('artist').each(function() {
+                              var data = jQuery(this).text();
+                              console.log(data);
+                            });
+                            jQuery(this).find('title').each(function() {
+                              var data = jQuery(this).text();
+                              console.log(data);
+                            });
+                            jQuery(this).find('url').each(function() {
+                              var data = encodeURI(jQuery(this).text());
+                              console.log(data);
+                            });
                           });
                         },
                         error: function(xhr, status, error) {
