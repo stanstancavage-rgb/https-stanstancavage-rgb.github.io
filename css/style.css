@@ -73,6 +73,7 @@ div#musicPlayer span button {
   font-weight: 800;
   border-radius: 50%;
   font-size: 0.8rem;
+  padding: 1px 7px;
   margin: 0 0.1rem;
 }
 
