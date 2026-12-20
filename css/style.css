@@ -65,7 +65,6 @@ div#musicPlayer label:hover {
 }
 
 div#musicPlayer select#track {
-  display: none;
   width: 280px;
   position: absolute;
   left: 1.6rem;
