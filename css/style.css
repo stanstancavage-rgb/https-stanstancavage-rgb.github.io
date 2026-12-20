@@ -60,6 +60,13 @@ div#musicPlayer label:hover {
   filter: invert(80%);
 }
 
+div#musicPlayer select#track {
+  width: 280px;
+  position: relative;
+  left: 0;
+  top: 28px !important;
+}
+
 div#musicPlayer span {
   height: 28px !important;
   width: 280px;
@@ -84,12 +91,6 @@ div#musicPlayer span clock#time {
   color: #ccc;
   margin: 0 0.1rem;
   opacity: 1;
-}
-
-div#musicPlayer select#track {
-  position: relative;
-  left: 0;
-  top: 28px !important;
 }
 
 /* Reset the base input */
