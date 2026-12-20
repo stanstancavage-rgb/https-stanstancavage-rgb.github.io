@@ -2,8 +2,13 @@
 <!-- Sample XML data for XML formatter -->
 <catalog>
     <track>
-        <title>Private Dancer</title>
-        <artict>Tina Turner</artist>
-        <url>UK</url>
+        <title>All Summer Long.mp3</title>
+        <artict>Kid Rock</artist>
+        <url>https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/All Summer Long.mp3</url>
+    </track>
+    <track>
+        <title>Only God Knows Why.mp3</title>
+        <artict>Kid Rock</artist>
+        <url>>https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/Only God Knows Why.mp3</url>
     </track>
 </catalog>
