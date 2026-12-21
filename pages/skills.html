@@ -20,10 +20,10 @@
     </style>
     <script type="text/javascript">
       if (sessionStorage.getItem('skillsAnimation') == null) {
-        jQuery('div._resourceTileContainer_12s2n_39').hide();
         jQuery(document).ready(function() {
+        jQuery('div._resourceTileContainer_12s2n_39').hide();
           jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
-            $(this).delay(index * 500).fadeIn(700);
+            jQuery(this).delay(index * 500).fadeIn(700);
           });
         });
         sessionStorage.setItem('skillsAnimation', 'true');
