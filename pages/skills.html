@@ -9,7 +9,7 @@
     <style type="text/css">
       div._resourceTileContainer_12s2n_39 {
         margin: 1.5rem;
-        /*display: none;*/
+        display: none;
         white-space: nowrap;
         text-align: center;
       }
@@ -27,6 +27,8 @@
           });
         });
         sessionStorage.setItem('skillsAnimation', 'true');
+      } else {
+        jQuery('div._resourceTileContainer_12s2n_39').show();
       }
     </script>
   </head>
