@@ -68,6 +68,7 @@ div#musicPlayer label:hover {
 div#musicPlayer select#track {
   height: 31.6px;
   width: 280px;
+  color: #665;
   font-size: 12pt;
   cursor: pointer;
   position: absolute;
