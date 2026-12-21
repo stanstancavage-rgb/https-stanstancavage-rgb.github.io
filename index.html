@@ -22,6 +22,7 @@
         overflow: hidden;
         /* Prevents outer page scrollbars */
       }
+
       iframe {
         width: 100%;
         height: 100%;
@@ -30,6 +31,7 @@
         /* Removes tiny bottom gap caused by inline spacing */
         background-color: #ddd !important;
       }
+
       span.c0,
       span.c20,
       span.c21,
@@ -162,35 +164,47 @@
             jQuery(this).attr('href', href + separator + 't=' + Date.now());
           }
         });
-                      jQuery.ajax({
-                        url: 'https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/playlist.xml',
-                        method: "GET",
-                        dataType: "xml",
-                        success: function(playlist) {
-                          var data = [];
-                          jQuery(playlist).find('track').each(function() {
-                            data.push({artist: jQuery(this).find('artist').text(), title: jQuery(this).find('title').text(), url: encodeURI(jQuery(this).find('url').text())});
-                            jQuery('select#track').append("<option class='ddindent' value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-                          });
-                          console.log(data);
-                        },
-                        error: function(xhr, status, error) {
-                          jQuery('div#musicPlayer').text("Error fetching playlist: " + error);
-                        }
-                      });
+        jQuery.ajax({
+          url: 'https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/playlist.xml',
+          method: "GET",
+          dataType: "xml",
+          success: function(playlist) {
+            var data = [];
+            jQuery(playlist).find('track').each(function() {
+              data.push({
+                artist: jQuery(this).find('artist').text(),
+                title: jQuery(this).find('title').text(),
+                url: encodeURI(jQuery(this).find('url').text())
+              });
+              jQuery('select#track').append("<option class='ddindent' value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
+            });
+            console.log(data);
+          },
+          error: function(xhr, status, error) {
+            jQuery('div#musicPlayer').text("Error fetching playlist: " + error);
+          }
+        });
         jQuery('div#musicPlayer').css({
-            'right': (document.getElementById('myIframe').contentWindow.document.body.scrollWidth - document.getElementById('myIframe').clientWidth) + 'px'
+          'right': (document.getElementById('myIframe').contentWindow.document.body.scrollWidth - document.getElementById('myIframe').clientWidth) + 'px'
         });
         jQuery("label#playerToggle").on("click", function() {
           if (jQuery('div#musicPlayer span').is(':visible')) {
-              // Element is visible
-            jQuery('div#musicPlayer select').hide('slide', {direction: 'down'}, 500);
-            jQuery('div#musicPlayer span').delay(500).hide('slide', {direction: 'right'}, 500);
+            // Element is visible
+            jQuery('div#musicPlayer select').hide('slide', {
+              direction: 'down'
+            }, 500);
+            jQuery('div#musicPlayer span').delay(500).hide('slide', {
+              direction: 'right'
+            }, 500);
             jQuery('label#playerToggle').html('&laquo;');
           } else {
-              // Element is hidden
-            jQuery('div#musicPlayer span').show('slide', {direction: 'right'}, 500);
-            jQuery('div#musicPlayer select').delay(500).show('slide', {direction: 'down'}, 500);
+            // Element is hidden
+            jQuery('div#musicPlayer span').show('slide', {
+              direction: 'right'
+            }, 500);
+            jQuery('div#musicPlayer select').delay(500).show('slide', {
+              direction: 'down'
+            }, 500);
             jQuery('label#playerToggle').html('&raquo;');
           }
         });
@@ -199,7 +213,9 @@
   </head>
   <body class="c14 doc-content">
     <div id="dialog" title="NOAA National Weather Service"></div>
-    <div id="musicPlayer"><label id="playerToggle">&raquo;</label><select id="track"></select><span><button id="playBtn">▶</button><button id="pauseBtn">⏸</button><clock id="time">0:00</clock><input type="range" min="0" max="100" value="0" class="slider" id="myRange"><button id="stopBtn">⏹</button></span></div>
+    <div id="musicPlayer"><label id="playerToggle">&raquo;</label><select id="track"></select><span><button id="playBtn">▶</button><button id="pauseBtn">⏸</button>
+        <clock id="time">0:00</clock><input type="range" min="0" max="100" value="0" class="slider" id="myRange"><button id="stopBtn">⏹</button>
+      </span></div>
     <div id="header">
       <a href="https://scranton.psu.edu/" target="_blank"><img class="right-image" src="https://scranton.psu.edu/sites/scranton/files/logos/PSU_WSO_RGB_2C.svg" /></a><img class="round-image" src="images/676513225_3933548650287048_423264030171791143_n.jpg" />
       <p class="c19">
