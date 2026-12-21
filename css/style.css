@@ -73,6 +73,7 @@ div#musicPlayer select#track {
   position: absolute;
   left: 1.6rem;
   top: 31px !important;
+  padding: 3px 5px;
   margin: 0.2rem 0;
   background: #fff linear-gradient(180deg, #efefef 0%, #fff 70%);
   z-index: 9999;
