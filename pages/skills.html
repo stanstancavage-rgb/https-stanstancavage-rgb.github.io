@@ -9,7 +9,7 @@
     <style type="text/css">
       div._resourceTileContainer_12s2n_39 {
         margin: 1.5rem;
-        display: none;
+        /*display: none;*/
         white-space: nowrap;
         text-align: center;
       }
@@ -19,11 +19,14 @@
       }
     </style>
     <script type="text/javascript">
-      jQuery(document).ready(function() {
-        jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
-          $(this).delay(index * 500).fadeIn(700);
+      if (sessionStorage.getItem('userCoordinates') == null) {
+        jQuery('div._resourceTileContainer_12s2n_39').hide();
+        jQuery(document).ready(function() {
+          jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
+            $(this).delay(index * 500).fadeIn(700);
+          });
         });
-      });
+      }
     </script>
   </head>
   <body class="c14 doc-content">
