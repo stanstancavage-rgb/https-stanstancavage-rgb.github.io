@@ -154,15 +154,6 @@
             jQuery(this).attr('href', href + separator + 't=' + Date.now());
           }
         });
-        jQuery('div#header h2 a').on('click', function() {
-          // Skip links without a href, anchor links (#), target _blank, or javascript: links
-          if (jQuery(this).attr('target') === 'myIframe') {
-            const href = jQuery(this).attr('href').split('?', 1)[0];
-            // Check if the URL already has query parameters to decide between '?' and '&'
-            const separator = href.includes('?') ? '&' : '?';
-            jQuery(this).attr('href', href + separator + 't=' + Date.now());
-          }
-        });
         jQuery.ajax({
           url: 'https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/playlist.xml',
           method: "GET",
