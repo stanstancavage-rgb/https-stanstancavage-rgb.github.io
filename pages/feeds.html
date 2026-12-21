@@ -15,6 +15,9 @@
       form#customContactForm {
         display: inline-block;
       }
+      div.column {
+        width: 33.33% !important;
+      }
       @media screen and (max-width: 900px) {
         div.column,
         input[type=submit] {
@@ -24,7 +27,6 @@
       }
     </style>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
   </head>
   <body class="c14 doc-content">
     <div class="gtranslate_wrapper"></div>
@@ -46,23 +48,28 @@
     <hr style="height: 2px;color: #1f3d53" />
       <div class="row">
         <div class="column">
+          <span class="c16 c21">
+            TechCrunch
+          </span>
           <div style="border:1px solid #333">
-            <iframe src="https://maps.google.com/maps?q=135%20Bridge%20St%20Old%20Forge%20PA%2018518&t=m&z=15&ie=UTF8&iwloc=B&output=embed" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe src="https://techcrunch.com/feed/" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
-        <div class="column" id="contact">
-          <form id="customContactForm">
-            <label for="fname">Full Name:</label>
-            <input type="text" id="fname" name="fname" placeholder="Your name..."  required />
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" pattern="[^ @]*@[^ @]*" placeholder="Your email..."  required />
-            <label for="phone">Phone #:</label>
-            <input type="tel" id="phone" name="phone" pattern="([0-9]{3})[0-9]{3}-[0-9]{4}" placeholder="(272) 555-1212" />
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" placeholder="Write something..." style="height:170px"  required ></textarea>
-            <label for="carbonCopy">Receive copy of email:</label> <input type="checkbox" id="carbonCopy" name="carbonCopy" value="yes" /> <input id="submitBtn" type="submit" value="Submit" />
-          </form>
-          <p id="statusMessage"></p>
+        <div class="column">
+          <span class="c16 c21">
+            Wired
+          </span>
+          <div style="border:1px solid #333">
+            <iframe src="https://www.wired.com/feed/rss" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+        <div class="column">
+          <span class="c16 c21">
+            TechCrunch
+          </span>
+          <div style="border:1px solid #333">
+            <iframe src="https://www.theverge.com/rss/partner/subscriber-only-full-feed/rss.xml" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
         </div>
       </div>
     </div>
