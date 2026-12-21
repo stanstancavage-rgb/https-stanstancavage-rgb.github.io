@@ -19,16 +19,16 @@
       }
     </style>
     <script type="text/javascript">
-      if (sessionStorage.getItem('skillsAnimation') == null) {
-        jQuery(document).ready(function() {
+      jQuery(document).ready(function() {
+        if (sessionStorage.getItem('skillsAnimation') == null) {
+          sessionStorage.setItem('skillsAnimation', 'true');
           jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
             jQuery(this).delay(index * 500).fadeIn(700);
           });
-        });
-        sessionStorage.setItem('skillsAnimation', 'true');
-      } else {
-        jQuery('div._resourceTileContainer_12s2n_39').show();
-      }
+        } else {
+          jQuery('div._resourceTileContainer_12s2n_39').show();
+        }
+      });
     </script>
   </head>
   <body class="c14 doc-content">
