@@ -20,8 +20,8 @@
     </style>
     <script type="text/javascript">
       jQuery(document).ready(function() {
-        if (sessionStorage.getItem('skillsAnimation') == null) {
-          sessionStorage.setItem('skillsAnimation', 'true');
+        if (sessionStorage.getItem('skillsAnimation') === null || sessionStorage.getItem('skillsAnimation') === false) {
+          sessionStorage.setItem('skillsAnimation', true);
           jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
             jQuery(this).delay(index * 500).fadeIn(700);
           });
