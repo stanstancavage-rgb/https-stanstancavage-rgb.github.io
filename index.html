@@ -178,7 +178,6 @@
               });
               jQuery('select#track').append("<option class='ddindent' value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
             });
-            console.log(data);
           },
           error: function(xhr, status, error) {
             jQuery('div#musicPlayer').text("Error fetching playlist: " + error);
