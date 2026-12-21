@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("pauseBtn").style.display = "none";
   // Create an audio object
-  var audio = new Audio(
+  let audio = new Audio(
     "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/Only%20God%20Knows%20Why.mp3",
   );
   document.getElementById("track").addEventListener("input", () => {
