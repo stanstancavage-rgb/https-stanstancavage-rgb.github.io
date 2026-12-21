@@ -177,9 +177,9 @@
                 url: encodeURI(jQuery(this).find('url').text())
               });
               if (data.legth === 1) {
-                jQuery('select#track').append("<option class='ddindent' value='" + encodeURI(jQuery(this).find('url').text()) + "' selected='selected'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
+                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "' selected='selected'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
               } else {
-                jQuery('select#track').append("<option class='ddindent' value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
+                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
               }
             });
           },
