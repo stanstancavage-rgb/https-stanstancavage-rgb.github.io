@@ -103,7 +103,7 @@
             <label for="email">Email:</label>
             <input type="email" id="email" name="email" placeholder="Your email..."  required />
             <label for="phone">Phone #:</label>
-            <input type="tel" id="phone" name="phone" placeholder="Your phone #..." />
+            <input type="tel" id="phone" name="phone" pattern="([0-9]{3})[0-9]{3}-[0-9]{4}" placeholder="(123) 456-7890" />
             <label for="message">Message:</label>
             <textarea id="message" name="message" placeholder="Write something..." style="height:170px"  required ></textarea>
             <label for="carbonCopy">Receive copy of email:</label> <input type="checkbox" id="carbonCopy" name="carbonCopy" value="yes" /> <input id="submitBtn" type="submit" value="Submit" />
