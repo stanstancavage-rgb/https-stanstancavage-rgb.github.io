@@ -26,7 +26,9 @@
             jQuery(this).delay(index * 500).fadeIn(700);
           });
         } else {
-          jQuery('div._resourceTileContainer_12s2n_39').show();
+          jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
+            jQuery(this).show();
+          });
         }
       });
     </script>
