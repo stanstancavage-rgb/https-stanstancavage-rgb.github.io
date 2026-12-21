@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Hide pause button
   document.getElementById("pauseBtn").style.display = "none";
   // Create an audio object
-  let audio = new Audio(document.querySelector('#track').value);
+  let audio = new Audio(document.querySelector("#track").value);
   audio.addEventListener("timeupdate", () => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
