@@ -9,7 +9,9 @@ document.addEventListener("DOMContentLoaded", function () {
     audio.currentTime = 0;
     document.getElementById("pauseBtn").style.display = "none";
     audio.pause();
+    document.getElementById("myRange").value = 0;
     document.getElementById("playBtn").style.display = "inline";
+    document.getElementById("time").textContent = "0:00";
     audio = new Audio(document.getElementById("track").value);
   });
   audio.addEventListener("timeupdate", () => {
