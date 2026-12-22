@@ -46,7 +46,7 @@
             });
           },
           error: function(xhr, status, error) {
-            jQuery('iframe#crunch').contents().find('body').html("Error fetching rss feed: " + xhr + ", " + ststus + ", " + error);
+            jQuery('iframe#crunch').contents().find('body').html("Error fetching rss feed: " + xhr + ", " + status + ", " + error);
           }
         });
         jQuery.ajax({
@@ -67,7 +67,7 @@
             });
           },
           error: function(xhr, status, error) {
-            jQuery('iframe#wired').contents().find('body').html("Error fetching rss feed: " + xhr + ", " + ststus + ", " + error);
+            jQuery('iframe#wired').contents().find('body').html("Error fetching rss feed: " + xhr + ", " + status + ", " + error);
           }
         });
     </script>
