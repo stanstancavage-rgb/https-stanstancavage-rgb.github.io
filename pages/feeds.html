@@ -29,21 +29,15 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
     <script>
         jQuery.ajax({
-          url: 'https://techcrunch.com/feed',
+          url: 'https://techcrunch.com/feed/',
           method: "GET",
           dataType: "xml",
           success: function(crunchRSS) {
-            var data = [];
+            var data = '';
             jQuery(crunchRSS).find('track').each(function() {
-              data.push({
-                title: jQuery(this).find('title').text(),
-                link: encodeURI(jQuery(this).find('title').text()),
-                pubDate: encodeURI(jQuery(this).find('url').text()),
-                dcCreator: jQuery(this).find('dc:creator').text(),
-                description: jQuery(this).find('description').text()
-              });
-              jQuery('iframe#crunch').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
+              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
+            jQuery('iframe#crunch').contents().find('body').append(data);
           }
         });
         jQuery.ajax({
