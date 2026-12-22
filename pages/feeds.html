@@ -46,7 +46,7 @@
             });
           },
           error: function(xhr, status, error) {
-            jQuery('iframe#crunch').contents().find('body').append("Error fetching playlist: " + error);
+            jQuery('iframe#crunch').contents().find('body').append("Error fetching rss feed: " + error);
           }
         });
         jQuery.ajax({
