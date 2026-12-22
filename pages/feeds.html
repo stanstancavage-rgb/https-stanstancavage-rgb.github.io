@@ -33,7 +33,7 @@
           method: "GET",
           dataType: "xml",
           success: function(crunchRSS) {
-            var data = '';
+            let data = '';
             jQuery(crunchRSS).find('track').each(function() {
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
