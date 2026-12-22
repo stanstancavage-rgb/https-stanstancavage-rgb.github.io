@@ -42,7 +42,7 @@
                 dcCreator: jQuery(this).find('dc:creator').text(),
                 description: jQuery(this).find('description').text()
               });
-              jQuery('iframe#crunch').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
+              jQuery('iframe#crunch').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
             });
           },
           error: function(xhr, status, error) {
@@ -63,7 +63,7 @@
                 dcCreator: jQuery(this).find('dc:creator').text(),
                 description: jQuery(this).find('description').text()
               });
-              jQuery('iframe#wired').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
+              jQuery('iframe#wired').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
             });
           },
           error: function(xhr, status, error) {
