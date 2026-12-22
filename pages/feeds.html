@@ -16,7 +16,7 @@
         display: inline-block;
       }
       div.column {
-        width: 31.3%;
+        width: 47.95%;
       }
       @media screen and (max-width: 900px) {
         div.column {
@@ -46,28 +46,7 @@
             });
           },
           error: function(xhr, status, error) {
-            jQuery('iframe#crunch').contents().find('body').append("Error fetching rss feed: " + error);
-          }
-        });
-        jQuery.ajax({
-          url: 'https://feeds.arstechnica.com/arstechnica/features',
-          method: "GET",
-          dataType: "xml",
-          success: function(vergeRSS) {
-            var data = [];
-            jQuery(vergeRSS).find('item').each(function() {
-              data.push({
-                title: jQuery(this).find('title').text(),
-                link: encodeURI(jQuery(this).find('title').text()),
-                pubDate: encodeURI(jQuery(this).find('url').text()),
-                dcCreator: jQuery(this).find('dc:creator').text(),
-                description: jQuery(this).find('description').text()
-              });
-              jQuery('iframe#verge').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
-            });
-          },
-          error: function(xhr, status, error) {
-            jQuery('iframe#verge').contents().find('body').append("Error fetching rss feed: " + error);
+            jQuery('iframe#crunch').contents().find('body').append("Error fetching rss feed: " + xhr + ", " + ststus + ", " + error);
           }
         });
         jQuery.ajax({
@@ -88,7 +67,7 @@
             });
           },
           error: function(xhr, status, error) {
-            jQuery('iframe#wired').contents().find('body').append("Error fetching rss feed: " + error);
+            jQuery('iframe#wired').contents().find('body').append("Error fetching rss feed: " + xhr + ", " + ststus + ", " + error);
           }
         });
     </script>
@@ -118,14 +97,6 @@
           </span>
           <div style="border:1px solid #333">
             <iframe id="crunch" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/blank.html" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-        </div>
-        <div class="column">
-          <span class="c16 c21">
-            <big>The Verge</big>
-          </span>
-          <div style="border:1px solid #333">
-            <iframe id="verge" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/blank.html" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
         <div class="column">
