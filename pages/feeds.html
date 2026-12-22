@@ -36,19 +36,17 @@
             var data = [];
             jQuery(crunchRSS).find('track').each(function() {
               data.push({
-                artist: jQuery(this).find('artist').text(),
                 title: jQuery(this).find('title').text(),
-                url: encodeURI(jQuery(this).find('url').text())
+                link: encodeURI(jQuery(this).find('title').text()),
+                pubDate: encodeURI(jQuery(this).find('url').text()),
+                dcCreator: jQuery(this).find('dc:creator').text(),
+                description: jQuery(this).find('description').text()
               });
-              if (data.length === 1) {
-                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "' selected='selected'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-              } else {
-                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-              }
+              jQuery('iframe#crunch').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
             });
           },
           error: function(xhr, status, error) {
-            jQuery('div#musicPlayer').text("Error fetching playlist: " + error);
+            jQuery('iframe#crunch').contents().find('body').append("Error fetching playlist: " + error);
           }
         });
         jQuery.ajax({
@@ -59,19 +57,17 @@
             var data = [];
             jQuery(vergeRSS).find('item').each(function() {
               data.push({
-                artist: jQuery(this).find('artist').text(),
                 title: jQuery(this).find('title').text(),
-                url: encodeURI(jQuery(this).find('url').text())
+                link: encodeURI(jQuery(this).find('title').text()),
+                pubDate: encodeURI(jQuery(this).find('url').text()),
+                dcCreator: jQuery(this).find('dc:creator').text(),
+                description: jQuery(this).find('description').text()
               });
-              if (data.length === 1) {
-                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "' selected='selected'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-              } else {
-                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-              }
+              jQuery('iframe#verge').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
             });
           },
           error: function(xhr, status, error) {
-            jQuery('div#musicPlayer').text("Error fetching playlist: " + error);
+            jQuery('iframe#verge').contents().find('body').append("Error fetching rss feed: " + error);
           }
         });
         jQuery.ajax({
@@ -82,19 +78,17 @@
             var data = [];
             jQuery(wiredRSS).find('item').each(function() {
               data.push({
-                artist: jQuery(this).find('artist').text(),
                 title: jQuery(this).find('title').text(),
-                url: encodeURI(jQuery(this).find('url').text())
+                link: encodeURI(jQuery(this).find('title').text()),
+                pubDate: encodeURI(jQuery(this).find('url').text()),
+                dcCreator: jQuery(this).find('dc:creator').text(),
+                description: jQuery(this).find('description').text()
               });
-              if (data.length === 1) {
-                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "' selected='selected'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-              } else {
-                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-              }
+              jQuery('iframe#wired').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
             });
           },
           error: function(xhr, status, error) {
-            jQuery('div#musicPlayer').text("Error fetching playlist: " + error);
+            jQuery('iframe#wired').contents().find('body').append("Error fetching rss feed: " + error);
           }
         });
     </script>
@@ -123,7 +117,7 @@
             <big>TechCrunch</big>
           </span>
           <div style="border:1px solid #333">
-            <iframe src="https://techcrunch.com/feed/" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe id="crunch" src="https://techcrunch.com/feed/" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
         <div class="column">
@@ -131,7 +125,7 @@
             <big>The Verge</big>
           </span>
           <div style="border:1px solid #333">
-            <iframe src="https://www.theverge.com/rss/partner/subscriber-only-full-feed/rss.xml" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe id="verge" src="https://www.theverge.com/rss/partner/subscriber-only-full-feed/rss.xml" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
         <div class="column">
@@ -139,7 +133,7 @@
             <big>Wired</big>
           </span>
           <div style="border:1px solid #333">
-            <iframe src="https://www.wired.com/feed/rss" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe id="wired" src="https://www.wired.com/feed/rss" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
       </div>
