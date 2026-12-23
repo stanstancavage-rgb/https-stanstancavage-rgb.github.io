@@ -161,11 +161,7 @@
           success: function(playlist) {
             var data = [];
             jQuery(playlist).find('track').each(function(index) {
-              if (index === 0) {
-                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "' selected='selected'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-              } else {
-                jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-              }
+              jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + (index === 0) ? "' selected='selected'>" : "'>" + "' selected='selected'>" + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
             });
           },
           error: function(xhr, status, error) {
