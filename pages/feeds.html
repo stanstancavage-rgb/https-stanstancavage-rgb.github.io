@@ -34,7 +34,7 @@
           dataType: "xml",
           success: function(crunchRSS) {
             let data = '';
-            jQuery(crunchRSS).find('track').each(function() {
+            jQuery(crunchRSS).find('item').each(function() {
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
             jQuery('iframe#crunch').contents().find('body').append(data);
@@ -84,7 +84,7 @@
             <big>Hacker News</big>
           </span>
           <div style="border:1px solid #333">
-            <iframe id="crunch" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/blank.html" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe id="crunch" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/blank.html" style="width:100%;border:0" allowfullscreen loading="lazy"></iframe>
           </div>
         </div>
         <div class="column">
@@ -92,7 +92,7 @@
             <big>Wired Mag</big>
           </span>
           <div style="border:1px solid #333">
-            <iframe id="wired" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/blank.html" style="width:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe id="wired" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/blank.html" style="width:100%;border:0" allowfullscreen loading="lazy"></iframe>
           </div>
         </div>
       </div>
