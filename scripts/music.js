@@ -1,9 +1,9 @@
+// Create an audio object
+let audio = new Audio();
 // Add Event Listener to document
 document.addEventListener("DOMContentLoaded", function () {
   // Hide pause button
   document.getElementById("pauseBtn").style.display = "none";
-  // Create an audio object
-  let audio = new Audio();
   const select = document.querySelector("#track");
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
