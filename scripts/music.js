@@ -3,11 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Hide pause button
   document.getElementById("pauseBtn").style.display = "none";
   // Create an audio object
-  let audio = new Audio(
-    encodeURI(
-      "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/All Summer Long.mp3",
-    ),
-  );
+  let audio = new Audio(document.getElementById("track").value);
   audio.addEventListener("timeupdate", () => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
