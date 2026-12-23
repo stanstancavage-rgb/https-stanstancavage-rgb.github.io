@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
   observer.observe(select, {
     childList: true,
   });
-  audio.addEventListener('timeupdate', (event) => {
+  audio.addEventListener("timeupdate", (event) => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
       if (audio.currentTime === audio.duration) {
@@ -30,9 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("time").textContent = "0:00";
         document.getElementById("playBtn").style.display = "inline";
       } else {
-        slider.value = Math.floor(
-          (audio.currentTime / audio.duration) * 100,
-        );
+        slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
         document.getElementById("time").textContent =
           Math.floor(audio.currentTime / 60) +
           ":" +
@@ -41,14 +39,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   // Allow the user to seek by dragging the slider
-  slider.addEventListener('input', (event) => {
+  slider.addEventListener("input", (event) => {
     if (audio.duration) {
-      audio.currentTime = Math.floor(
-        (slider.value / 100) * audio.duration,
-      );
+      audio.currentTime = Math.floor((slider.value / 100) * audio.duration);
     }
   });
-  select.addEventListener('change', (event) => {
+  select.addEventListener("change", (event) => {
     audio.currentTime = 0;
     pauseBtn.style.display = "none";
     audio.pause();
@@ -66,9 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
           clock.textContent = "0:00";
           playBtn.style.display = "inline";
         } else {
-          slider.value = Math.floor(
-            (audio.currentTime / audio.duration) * 100,
-          );
+          slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
           clock.textContent =
             Math.floor(audio.currentTime / 60) +
             ":" +
@@ -77,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   });
-  audio.addEventListener('canplaythrough', (event) => {
+  audio.addEventListener("canplaythrough", (event) => {
     // Add event listeners to buttons
     playBtn.addEventListener("click", function () {
       playBtn.style.display = "none";
