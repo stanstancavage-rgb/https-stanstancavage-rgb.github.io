@@ -180,9 +180,14 @@
         jQuery('div#musicPlayer').css({
           'right': (document.getElementById('myIframe').contentWindow.document.body.scrollWidth - document.getElementById('myIframe').clientWidth) + 'px'
         });
+        if (sessionStorage.getItem('playerVisibility') === 'hidden') {
+          jQuery('div#musicPlayer select').hide();
+          jQuery('div#musicPlayer span').hide();
+        }
         jQuery("label#playerToggle").on("click", function() {
           if (jQuery('div#musicPlayer span').is(':visible')) {
             // Element is visible
+            sessionStorage.setItem('playerVisibility', 'hidden');
             jQuery('div#musicPlayer select').hide('slide', {
               direction: 'down'
             }, 500);
@@ -192,6 +197,7 @@
             jQuery('label#playerToggle').html('&laquo;');
           } else {
             // Element is hidden
+            sessionStorage.setItem('playerVisibility', 'visible');
             jQuery('div#musicPlayer span').show('slide', {
               direction: 'right'
             }, 500);
