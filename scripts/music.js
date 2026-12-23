@@ -5,28 +5,32 @@ document.addEventListener("DOMContentLoaded", function () {
   // Hide pause button
   document.getElementById("pauseBtn").style.display = "none";
   const select = document.getElementById("track");
+  const slider = document.getElementById("myRange");
+  const pauseBtn = document.getElementById("pauseBtn");
+  const clock = document.getElementById("time");
+  const playBtn = document.getElementById("playBtn");
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       if (mutation.type === "childList" && select.options.length > 0) {
         audio = new Audio(select.options[select.selectedIndex].value);
-        observer.disconnect();
       }
+      observer.disconnect();
     }
   });
   observer.observe(select, {
     childList: true,
   });
-  audio.addEventListener("timeupdate", () => {
+  audio.addEventListener('timeupdate', (event) => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
       if (audio.currentTime === audio.duration) {
         audio.currentTime = 0;
-        document.getElementById("myRange").value = 0;
-        document.getElementById("pauseBtn").style.display = "none";
+        slider.value = 0;
+        pauseBtn.style.display = "none";
         document.getElementById("time").textContent = "0:00";
         document.getElementById("playBtn").style.display = "inline";
       } else {
-        document.getElementById("myRange").value = Math.floor(
+        slider.value = Math.floor(
           (audio.currentTime / audio.duration) * 100,
         );
         document.getElementById("time").textContent =
@@ -37,67 +41,59 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
   // Allow the user to seek by dragging the slider
-  document.getElementById("myRange").addEventListener("input", () => {
+  slider.addEventListener('input', (event) => {
     if (audio.duration) {
       audio.currentTime = Math.floor(
-        (document.getElementById("myRange").value / 100) * audio.duration,
+        (slider.value / 100) * audio.duration,
       );
     }
   });
-  select.addEventListener("input", () => {
+  select.addEventListener('change', (event) => {
     audio.currentTime = 0;
-    document.getElementById("pauseBtn").style.display = "none";
+    pauseBtn.style.display = "none";
     audio.pause();
-    document.getElementById("myRange").value = 0;
-    document.getElementById("playBtn").style.display = "inline";
-    document.getElementById("time").textContent = "0:00";
+    slider.value = 0;
+    playBtn.style.display = "inline";
+    clock.textContent = "0:00";
     audio = new Audio(document.getElementById("track").value);
     audio.addEventListener("timeupdate", () => {
       // Check for duration to avoid dividing by NaN before metadata loads
       if (audio.duration) {
         if (audio.currentTime === audio.duration) {
           audio.currentTime = 0;
-          document.getElementById("myRange").value = 0;
-          document.getElementById("pauseBtn").style.display = "none";
-          document.getElementById("time").textContent = "0:00";
-          document.getElementById("playBtn").style.display = "inline";
+          slider.value = 0;
+          pauseBtn.style.display = "none";
+          clock.textContent = "0:00";
+          playBtn.style.display = "inline";
         } else {
-          document.getElementById("myRange").value = Math.floor(
+          slider.value = Math.floor(
             (audio.currentTime / audio.duration) * 100,
           );
-          document.getElementById("time").textContent =
+          clock.textContent =
             Math.floor(audio.currentTime / 60) +
             ":" +
             String(Math.round(audio.currentTime % 60)).padStart(2, "0");
         }
       }
     });
-    // Allow the user to seek by dragging the slider
-    document.getElementById("myRange").addEventListener("input", () => {
-      if (audio.duration) {
-        audio.currentTime = Math.floor(
-          (document.getElementById("myRange").value / 100) * audio.duration,
-        );
-      }
-    });
   });
-  audio.addEventListener("canplaythrough", (event) => {
+  audio.addEventListener('canplaythrough', (event) => {
     // Add event listeners to buttons
-    document.getElementById("playBtn").addEventListener("click", function () {
-      document.getElementById("playBtn").style.display = "none";
+    playBtn.addEventListener("click", function () {
+      playBtn.style.display = "none";
       audio.play();
-      document.getElementById("pauseBtn").style.display = "inline";
+      pauseBtn.style.display = "inline";
     });
-    document.getElementById("pauseBtn").addEventListener("click", function () {
-      document.getElementById("pauseBtn").style.display = "none";
+    pauseBtn.addEventListener("click", function () {
+      pauseBtn.style.display = "none";
       audio.pause();
-      document.getElementById("playBtn").style.display = "inline";
+      playBtn.style.display = "inline";
     });
-    document.getElementById("stopBtn").addEventListener("click", function () {
+    stopBtn.addEventListener("click", function () {
       audio.currentTime = 0;
-      document.getElementById("pauseBtn").style.display = "none";
+      pauseBtn.style.display = "none";
       audio.pause();
-      document.getElementById("playBtn").style.display = "inline";
+      playBtn.style.display = "inline";
     });
   });
 });
