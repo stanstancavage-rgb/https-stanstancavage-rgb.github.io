@@ -32,9 +32,9 @@
           url: 'https://openrss.org/feed/www.techradar.com/feeds.xml',
           method: "GET",
           dataType: "xml",
-          success: function(crunchRSS) {
+          success: function(rss) {
             let data = '';
-            jQuery(crunchRSS).find('item').each(function() {
+            jQuery(rss).find('item').each(function() {
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
             jQuery('iframe#crunch').contents().find('body').append(data);
@@ -45,17 +45,11 @@
           method: "GET",
           dataType: "xml",
           success: function(wiredRSS) {
-            var data = [];
-            jQuery(wiredRSS).find('item').each(function() {
-              data.push({
-                title: jQuery(this).find('title').text(),
-                link: encodeURI(jQuery(this).find('title').text()),
-                pubDate: encodeURI(jQuery(this).find('url').text()),
-                dcCreator: jQuery(this).find('dc:creator').text(),
-                description: jQuery(this).find('description').text()
-              });
-              jQuery('iframe#wired').contents().find('body').append("<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>");
+            let data = '';
+            jQuery(rss).find('item').each(function() {
+              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
+              jQuery('iframe#wired').contents().find('body').append(data);
           }
         });
     </script>
