@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       if (mutation.type === "childList" && select.options.length > 0) {
-        audio = new Audio(select.options[select.selectedIndex].value;);
+        audio = new Audio(select.options[select.selectedIndex].value);
         observer.disconnect();
       }
     }
