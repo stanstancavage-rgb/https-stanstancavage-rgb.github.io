@@ -1,10 +1,10 @@
 // Create an audio object
 let audio = new Audio();
 // Add Event Listener to document
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function() {
   // Hide pause button
   document.getElementById("pauseBtn").style.display = "none";
-  const select = document.querySelector("#track");
+  const select = document.getElementById("track");
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       if (mutation.type === "childList" && select.options.length > 0) {
@@ -13,7 +13,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
-  observer.observe(select, { childList: true });
+  observer.observe(select, {
+    childList: true
+  });
   audio.addEventListener("timeupdate", () => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
@@ -42,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     }
   });
-  document.getElementById("track").addEventListener("input", () => {
+  select.addEventListener("input", () => {
     audio.currentTime = 0;
     document.getElementById("pauseBtn").style.display = "none";
     audio.pause();
@@ -81,17 +83,17 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   audio.addEventListener("canplaythrough", (event) => {
     // Add event listeners to buttons
-    document.getElementById("playBtn").addEventListener("click", function () {
+    document.getElementById("playBtn").addEventListener("click", function() {
       document.getElementById("playBtn").style.display = "none";
       audio.play();
       document.getElementById("pauseBtn").style.display = "inline";
     });
-    document.getElementById("pauseBtn").addEventListener("click", function () {
+    document.getElementById("pauseBtn").addEventListener("click", function() {
       document.getElementById("pauseBtn").style.display = "none";
       audio.pause();
       document.getElementById("playBtn").style.display = "inline";
     });
-    document.getElementById("stopBtn").addEventListener("click", function () {
+    document.getElementById("stopBtn").addEventListener("click", function() {
       audio.currentTime = 0;
       document.getElementById("pauseBtn").style.display = "none";
       audio.pause();
