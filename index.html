@@ -146,6 +146,7 @@
         if (sessionStorage.getItem('playerVisibility') === 'hidden') {
           jQuery('div#musicPlayer select').hide();
           jQuery('div#musicPlayer span').hide();
+          jQuery('label#playerToggle').html('&laquo;');
         }
         jQuery("label#playerToggle").on("click", function() {
           if (jQuery('div#musicPlayer span').is(':visible')) {
