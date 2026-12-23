@@ -139,9 +139,6 @@
             jQuery('div#musicPlayer').html("Error fetching playlist: " + error);
           }
         });
-        jQuery('div#musicPlayer').css({
-          'right': (document.getElementById('myIframe').contentWindow.document.body.scrollWidth - document.getElementById('myIframe').clientWidth) + 'px'
-        });
         if (sessionStorage.getItem('playerVisibility') === 'hidden') {
           jQuery('div#musicPlayer select').hide();
           jQuery('div#musicPlayer span').hide();
