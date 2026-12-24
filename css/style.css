@@ -32,6 +32,7 @@ html {
 
 div#wired,
 div#crunch {
+  text-align: left !important;
   background-color: #fff !important;
   padding: 1.5rem !important;
 }
