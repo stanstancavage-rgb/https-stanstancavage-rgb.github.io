@@ -37,6 +37,18 @@
             jQuery(rss).find('item').each(function() {
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
+            jQuery('div#hacker').append(data);
+          }
+        });
+        jQuery.ajax({
+          url: 'https://techcrunch.com/feed/',
+          method: "GET",
+          dataType: "xml",
+          success: function(rss) {
+            let data = '';
+            jQuery(rss).find('item').each(function() {
+              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
+            });
             jQuery('div#crunch').append(data);
           }
         });
@@ -75,15 +87,21 @@
       <div class="row">
         <div class="column">
           <span class="c16 c21">
-            <big>Hacker News</big>
+            <big>The Hacker News</big>
           </span>
-          <div id="crunch" style="border:1px solid #333"></div>
+          <div id="hacker"></div>
         </div>
         <div class="column">
           <span class="c16 c21">
-            <big>Wired Mag</big>
+            <big>Tech Crunch</big>
           </span>
-          <div id="wired" style="border:1px solid #333"></div>
+          <div id="crunch"></div>
+        </div>
+        <div class="column">
+          <span class="c16 c21">
+            <big>Wired Magazine</big>
+          </span>
+          <div id="wired"></div>
         </div>
       </div>
     </div>
