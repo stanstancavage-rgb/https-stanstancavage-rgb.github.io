@@ -9,17 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const pauseBtn = document.getElementById("pauseBtn");
   const clock = document.getElementById("time");
   const playBtn = document.getElementById("playBtn");
-  const observer = new MutationObserver((mutations) => {
-    for (const mutation of mutations) {
-      if (mutation.type === "childList" && select.options.length > 0) {
-        audio = new Audio(select.options[select.selectedIndex].value);
-      }
-      observer.disconnect();
-    }
-  });
-  observer.observe(select, {
-    childList: true,
-  });
+  audio = new Audio(https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/All%20Summer%20Long.mp3);
   audio.addEventListener("timeupdate", (event) => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
