@@ -9,7 +9,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const pauseBtn = document.getElementById("pauseBtn");
   const clock = document.getElementById("time");
   const playBtn = document.getElementById("playBtn");
-  audio = new Audio('https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/All%20Summer%20Long.mp3');
+  audio = new Audio(
+    "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/All%20Summer%20Long.mp3",
+  );
   audio.addEventListener("timeupdate", (event) => {
     // Check for duration to avoid dividing by NaN before metadata loads
     if (audio.duration) {
