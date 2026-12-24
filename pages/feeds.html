@@ -6,8 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <link rel="stylesheet" href="../css/style.css">
     <style type="text/css">
-      h2 {
-        font-size: 28px;
+      h3 {
+        font-size: 12pt;
       }
       form#customContactForm {
         display: inline-block;
@@ -27,19 +27,7 @@
     </style>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
-    <script>
-        jQuery.ajax({
-          url: 'https://api.allorigins.win/raw?url=https://feeds.feedburner.com/TheHackersNews',
-          method: "GET",
-          dataType: "xml",
-          success: function(rss) {
-            let data = '';
-            jQuery(rss).find('item').each(function() {
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
-            });
-            jQuery('div#hacker').append(data);
-          }
-        });
+    <script type="text/javascript">
         jQuery.ajax({
           url: 'https://api.allorigins.win/raw?url=https://techcrunch.com/feed/',
           method: "GET",
@@ -62,18 +50,6 @@
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
               jQuery('div#wired').append(data);
-          }
-        });
-        jQuery.ajax({
-          url: 'https://api.allorigins.win/raw?url=https://www.techradar.com/feeds.xml',
-          method: "GET",
-          dataType: "xml",
-          success: function(rss) {
-            let data = '';
-            jQuery(rss).find('item').each(function() {
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
-            });
-              jQuery('div#gadget').append(data);
           }
         });
     </script>
