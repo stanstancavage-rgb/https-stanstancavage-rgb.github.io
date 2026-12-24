@@ -29,7 +29,7 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
     <script>
         jQuery.ajax({
-          url: 'https://hnrss.org/frontpage',
+          url: 'https://api.allorigins.win/raw?url=https://hnrss.org/frontpage',
           method: "GET",
           dataType: "xml",
           success: function(rss) {
@@ -41,7 +41,7 @@
           }
         });
         jQuery.ajax({
-          url: 'https://techcrunch.com/feed/',
+          url: 'https://api.allorigins.win/raw?url=https://techcrunch.com/feed/',
           method: "GET",
           dataType: "xml",
           success: function(rss) {
@@ -65,7 +65,7 @@
           }
         });
         jQuery.ajax({
-          url: 'https://www.techradar.com/feeds.xml',
+          url: 'https://api.allorigins.win/raw?url=https://www.techradar.com/feeds.xml',
           method: "GET",
           dataType: "xml",
           success: function(rss) {
