@@ -110,7 +110,7 @@
           });
         }
         jQuery('body').height(jQuery(window).height());
-        jQuery('iframe#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight());
+        jQuery('iframe#myIframe').height(jQuery(window).height() - jQuery('div#header').outerHeight() - jQuery('div.ql-tickertape').outerHeight());
         jQuery('img.round-image').height(jQuery('div#header').height());
         jQuery('img.right-image').height(Math.floor(jQuery('img.round-image').height() * 0.28));
         jQuery(window).on('resize', function() {
@@ -230,7 +230,9 @@
         <a href="#" onclick="printIframe();return false;">Print</a>
       </h2>
     </div>
+    <div class="ql-tickertape" data-symbols="ETH-USD,BTC-USD,^VIX,^NDX,^GSPC,^DJI,^IXIC,AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA" data-size="compact" data-theme="light" data-speed="slow"></div>
     <iframe style="border:none;width:100%" id="myIframe" name="myIframe" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html" title="Example Website" loading="lazy"></iframe>
+    <script type="text/javascript" src="https://www.quotelinks.com/widgets/tickertape.js" async></script>
     <script type="text/javascript">
       function printIframe() {
         document.getElementById('myIframe').contentWindow.focus();
