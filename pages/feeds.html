@@ -37,7 +37,7 @@
           success: function(rss) {
             let data = '';
             jQuery(rss).find('item').each(function() {
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
+              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
             jQuery('div#crunch').append(data);
           }
@@ -49,7 +49,7 @@
           success: function(rss) {
             let data = '';
             jQuery(rss).find('item').each(function() {
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
+              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
               jQuery('div#wired').append(data);
           }
@@ -90,7 +90,7 @@
       </div>
     </div>
     <footer>
-      © <script type="text/javascript">document.write(moment(Date.now()).format('YYYY'));</script> https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/<br/>All Rights Reserved. Last Updated on <script type="text/javascript">document.write(moment(Date.now()).format('MMMM Do YYYY'));</script>
+      © <script type="text/javascript">document.write(moment(Date.now()).format('YYYY'));</script> https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/<br/>All Rights Reserved. Last Updated on <script type="text/javascript">document.write(moment(Date.now()).format('LL'));</script>
     </footer>
   </body>
   <script type="text/javascript">
