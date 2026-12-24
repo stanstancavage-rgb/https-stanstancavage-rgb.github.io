@@ -64,6 +64,18 @@
               jQuery('div#wired').append(data);
           }
         });
+        jQuery.ajax({
+          url: 'https://www.engadget.com/rss.xml',
+          method: "GET",
+          dataType: "xml",
+          success: function(rss) {
+            let data = '';
+            jQuery(rss).find('item').each(function() {
+              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('dc\:creator').text() + " - " + jQuery(this).find('pubDate').text() + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
+            });
+              jQuery('div#gadget').append(data);
+          }
+        });
     </script>
   </head>
   <body class="c14 doc-content">
@@ -102,6 +114,12 @@
             <big>Wired Magazine</big>
           </span>
           <div id="wired"></div>
+        </div>
+        <div class="column">
+          <span class="c16 c21">
+            <big>Engadget</big>
+          </span>
+          <div id="gadget"></div>
         </div>
       </div>
     </div>
