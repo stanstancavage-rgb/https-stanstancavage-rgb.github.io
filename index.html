@@ -176,11 +176,6 @@
             jQuery('label#playerToggle').html('&raquo;');
           }
         });
-        // Start observing the document body for added child elements
-        observer.observe(document.body, {
-          childList: true,
-          subtree: true
-        });
       });
     </script>
     <script type="text/javascript" src="https://www.quotelinks.com/widgets/tickertape.js"></script>
@@ -251,6 +246,15 @@
     <div class="ql-tickertape" data-symbols="ETH-USD,BTC-USD,^VIX,^NDX,^GSPC,^DJI,^IXIC,AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA,AVGO,TSM,AMD,QCOM,TXN,AMAT,MU,INTC,ORCL,CRM,ADBE,NOW,INTU,PLTR,SMH,PANW,VGT,CRWD,XLK,SNOW,QQQ" data-size="compact" data-theme="light" data-speed="slow"></div>
     <iframe style="border:none;width:100%" id="myIframe" name="myIframe" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html" title="Example Website" loading="lazy"></iframe>
     <script type="text/javascript">
+        // Target specific links (e.g., '.my-links') or all links ('a')
+        jquery('.tr a.it').addClass('disabled-link').on('click', function(e) {
+          e.preventDefault(); // Stops keyboard navigation (Enter key) as well
+        });
+        // Start observing the document body for added child elements
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
       function printIframe() {
         document.getElementById('myIframe').contentWindow.focus();
         document.getElementById('myIframe').contentWindow.print();
