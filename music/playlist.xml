@@ -2,27 +2,32 @@
 <!-- Sample XML data for XML formatter -->
 <root>
     <track>
-        <title>All Summer Long.mp3</title>
+        <title>All Summer Long</title>
         <artist>Kid Rock</artist>
         <url>https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/All Summer Long.mp3</url>
     </track>
     <track>
-        <title>Oh what a Night.mp3</title>
+        <title>Oh What a Night</title>
         <artist>Four Seasons</artist>
         <url>https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/December, 1963 - Oh what a Night.mp3</url>
     </track>
     <track>
-        <title>Jump Into The Fire.mp3</title>
+        <title>Jump Into the Fire</title>
         <artist>Harry Nilsson</artist>
         <url>https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/Jump Into The Fire.mp3</url>
     </track>
     <track>
-        <title>Only God Knows Why.mp3</title>
+        <title>Only God Knows Why</title>
         <artist>Kid Rock</artist>
         <url>https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/Only God Knows Why.mp3</url>
     </track>
     <track>
-        <title>Spirit in the Sky.mp3</title>
+        <title>Somewhere Over the Rainbow</title>
+        <artist>Israel Kamakawiwoʻole</artist>
+        <url>https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/Somewhere over the rainbow.mp3</url>
+    </track>
+    <track>
+        <title>Spirit in the Sky</title>
         <artist>Norman Greenbaum</artist>
         <url>https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/Spirit in the Sky.mp3</url>
     </track>
