@@ -168,6 +168,20 @@
           }
         });
       });
+      const observer = new MutationObserver((mutations, obs) => {
+        // Replace '.target-element' with your element's ID, class, or selector
+        const targetElement = document.querySelector('.by');
+        if (targetElement) {
+          targetElement.remove();
+          // Optional: Stop observing once the element is found and removed
+          obs.disconnect(); 
+        }
+      });
+      // Start observing the document body for added child elements
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
     </script>
     <script type="text/javascript" src="https://www.quotelinks.com/widgets/tickertape.js"></script>
     <script type="text/javascript" src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/scripts/music.js"></script>
@@ -198,9 +212,6 @@
       }
       div.ql-tickertape {
         height: 32px !important;
-      }
-      div.by {
-        display: none !important;
       }
     </style>
   </head>
