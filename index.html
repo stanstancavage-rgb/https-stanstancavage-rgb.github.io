@@ -14,6 +14,15 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
     <script type="text/javascript">
+      const observer = new MutationObserver((mutations, obs) => {
+        // Replace '.target-element' with your element's ID, class, or selector
+        const targetElement = document.querySelector('.by');
+        if (targetElement) {
+          targetElement.remove();
+          // Optional: Stop observing once the element is found and removed
+          obs.disconnect(); 
+        }
+      });
       jQuery(document).ready(function() {
         if (sessionStorage.getItem('userCoordinates') == null) {
           jQuery.ajax({
@@ -167,20 +176,11 @@
             jQuery('label#playerToggle').html('&raquo;');
           }
         });
-      });
-      const observer = new MutationObserver((mutations, obs) => {
-        // Replace '.target-element' with your element's ID, class, or selector
-        const targetElement = document.querySelector('.by');
-        if (targetElement) {
-          targetElement.remove();
-          // Optional: Stop observing once the element is found and removed
-          obs.disconnect(); 
-        }
-      });
-      // Start observing the document body for added child elements
-      observer.observe(document.body, {
-        childList: true,
-        subtree: true
+        // Start observing the document body for added child elements
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
       });
     </script>
     <script type="text/javascript" src="https://www.quotelinks.com/widgets/tickertape.js"></script>
