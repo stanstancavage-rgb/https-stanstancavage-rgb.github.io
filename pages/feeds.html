@@ -42,10 +42,10 @@
             jQuery('div#crunch').append(data);
           },
           error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#crunch').append("Status Code: " + jqXHR.status);     // e.g., 404, 500, or 0
-            jQuery('div#crunch').append("Error Type: " + textStatus);        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#crunch').append("Error Thrown: " + errorThrown);     // e.g., "Not Found"
-            jQuery('div#crunch').append("Server Response: " + jqXHR.responseText);
+            jQuery('div#crunch').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
+            jQuery('div#crunch').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#crunch').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
+            jQuery('div#crunch').append("<strong>Server Response:</strong> " + jqXHR.responseText);
           }
         });
         jQuery.ajax({
@@ -60,10 +60,10 @@
               jQuery('div#wired').append(data);
           },
           error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#wired').append("Status Code: " + jqXHR.status);     // e.g., 404, 500, or 0
-            jQuery('div#wired').append("Error Type: " + textStatus);        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#wired').append("Error Thrown: " + errorThrown);     // e.g., "Not Found"
-            jQuery('div#wired').append("Server Response: " + jqXHR.responseText);
+            jQuery('div#crunch').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
+            jQuery('div#crunch').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#crunch').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
+            jQuery('div#crunch').append("<strong>Server Response:</strong> " + jqXHR.responseText);
           }
         });
     </script>
