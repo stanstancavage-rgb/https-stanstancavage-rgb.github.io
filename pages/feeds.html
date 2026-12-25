@@ -40,6 +40,12 @@
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
             jQuery('div#crunch').append(data);
+          },
+          error: function(jqXHR, textStatus, errorThrown) {
+            jQuery('div#crunch').append("Status Code: " + jqXHR.status);     // e.g., 404, 500, or 0
+            jQuery('div#crunch').append("Error Type: " + textStatus);        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#crunch').append("Error Thrown: " + errorThrown);     // e.g., "Not Found"
+            jQuery('div#crunch').append("Server Response: " + jqXHR.responseText);
           }
         });
         jQuery.ajax({
@@ -52,6 +58,12 @@
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
               jQuery('div#wired').append(data);
+          },
+          error: function(jqXHR, textStatus, errorThrown) {
+            jQuery('div#wired').append("Status Code: " + jqXHR.status);     // e.g., 404, 500, or 0
+            jQuery('div#wired').append("Error Type: " + textStatus);        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#wired').append("Error Thrown: " + errorThrown);     // e.g., "Not Found"
+            jQuery('div#wired').append("Server Response: " + jqXHR.responseText);
           }
         });
     </script>
