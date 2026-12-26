@@ -30,6 +30,10 @@ html {
   background: #555555;
 }
 
+div.gt_switcher_wrapper {
+  right: 3rem !important;
+}
+
 div#wired,
 div#crunch,
 div#hacker,
