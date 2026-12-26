@@ -24,7 +24,7 @@
               branch: 'main'
             });
             for (;index < response.data.length;) {
-              jQuery('nav').append('<button onclick="$(\'div#spot3\').empty();$(\'div#spot3\').repo({user:\'stanstancavage-rgb\',name:\'' + response.data[index].name + '\',language:\'' + response.data[index].language + '\',description:\'' + response.data[index].description + '\',branch:\'main\'})">' + response.data[index].name + '</button>');
+              jQuery('nav').append('<button class="notranslate" onclick="$(\'div#spot3\').empty();$(\'div#spot3\').repo({user:\'stanstancavage-rgb\',name:\'' + response.data[index].name + '\',language:\'' + response.data[index].language + '\',description:\'' + response.data[index].description + '\',branch:\'main\'})">' + response.data[index].name + '</button>');
               if (index < response.data.length - 1) {
                 jQuery('nav').append(' ');
               }
@@ -70,7 +70,7 @@
       </span>
     </p>
     <hr style="height: 2px;color: #1f3d53" />
-    <div id="spot3"></div>
+    <div class="notranslate" id="spot3"></div>
     <footer>
       © <script type="text/javascript">document.write(moment(Date.now()).format('YYYY'));</script> https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/<br/>All Rights Reserved. Last updated on <script type="text/javascript">document.write(moment(Date.now()).format('LL'));</script>
     </footer>
