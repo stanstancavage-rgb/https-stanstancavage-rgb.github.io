@@ -1,3 +1,11 @@
+li {
+  --marker-color: black; /* Default fallback */
+}
+
+li::marker {
+  color: var(--marker-color);
+}
+
 html,
 body {
   margin: 0 !important;
