@@ -24,7 +24,7 @@
               branch: 'main'
             });
             for (;index < response.data.length;) {
-              jQuery('nav').append('<button class="notranslate" onclick="$(\'div#spot3\').empty();$(\'div#spot3\').repo({user:\'stanstancavage-rgb\',name:\'' + response.data[index].name + '\',language:\'' + response.data[index].language + '\',description:\'' + response.data[index].description + '\',branch:\'main\'})">' + response.data[index].name + '</button>');
+              jQuery('nav').append('<button class="notranslate" onclick="jQuery(\'div#spot3\').empty();jQuery(\'div#spot3\').repo({user:\'stanstancavage-rgb\',name:\'' + response.data[index].name + '\',language:\'' + response.data[index].language + '\',description:\'' + response.data[index].description + '\',branch:\'main\'})">' + response.data[index].name + '</button>');
               if (index < response.data.length - 1) {
                 jQuery('nav').append(' ');
               }
