@@ -178,7 +178,18 @@
         });
         jquery('div.ui-dialog-content ul li').each(function() {
           jquery(this).text(function(_, currentText) {
-            return currentText.replace(/\D/g, '');
+            if (parseFloat(currentText.replace(/\D/g, '')) < 45) {
+              jquery(this).css('--marker-color', '#33C');
+            }
+            if (parseFloat(currentText.replace(/\D/g, '')) >= 45) {
+              jquery(this).css('--marker-color', '#FF0');
+            }
+            if (parseFloat(currentText.replace(/\D/g, '')) >= 65) {
+              jquery(this).css('--marker-color', '#3F3');
+            }
+            if (parseFloat(currentText.replace(/\D/g, '')) >= 85) {
+              jquery(this).css('--marker-color', '#C00');
+            }
           });
         });
         // Target specific links (e.g., '.my-links') or all links ('a')
