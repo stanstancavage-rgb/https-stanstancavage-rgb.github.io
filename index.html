@@ -177,21 +177,21 @@
           }
         });
         jQuery('div.ui-dialog-content ul li').each(function() {
-          let liColor = '#333';
+          let liColor = '';
           jquery(this).text(function(_, currentText) {
             if (parseFloat(currentText.replace(/\D/g, '')) < 45) {
-              liColor = '#33C';
+              liColor = 'blue';
             }
             if (parseFloat(currentText.replace(/\D/g, '')) >= 45) {
-              liColor = '#FF0';
+              liColor = 'green';
             }
             if (parseFloat(currentText.replace(/\D/g, '')) >= 65) {
-              liColor = '#3F3';
+              liColor = 'yellow';
             }
             if (parseFloat(currentText.replace(/\D/g, '')) >= 85) {
-              liColor = '#C00';
+              liColor = 'orange';
             }
-            jquery(this).css('--marker-color', liColor);
+            jquery(this).addClass(liColor);
           });
         });
         // Target specific links (e.g., '.my-links') or all links ('a')
