@@ -1,9 +1,18 @@
-li {
-  --marker-color: black; /* Default fallback */
+/* Custom bullet colors */
+orange::marker {
+  color: #C90;
 }
 
-li::marker {
-  color: var(--marker-color);
+yellow::marker {
+  color: #C90;
+}
+
+green::marker {
+  color: #C90;
+}
+
+blue::marker {
+  color: #C90;
 }
 
 html,
