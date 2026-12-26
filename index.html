@@ -176,6 +176,11 @@
             jQuery('label#playerToggle').html('&raquo;');
           }
         });
+        jquery('div.ui-dialog-content ul li').each(function() {
+          jquery(this).text(function(_, currentText) {
+            return currentText.replace(/\D/g, '');
+          });
+        });
         // Target specific links (e.g., '.my-links') or all links ('a')
         jquery('.tr a.it').addClass('disabled-link').on('click', function(e) {
           e.preventDefault(); // Stops keyboard navigation (Enter key) as well
