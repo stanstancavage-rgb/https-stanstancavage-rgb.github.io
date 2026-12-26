@@ -176,7 +176,7 @@
             jQuery('label#playerToggle').html('&raquo;');
           }
         });
-        jQuery('div.ui-dialog-content ul li').each(function() {
+        jQuery('div.ui-dialog-content ul li').each(function(index, element) {
           let liColor = '';
           jquery(this).text(function(_, currentText) {
             console.log('#: ' + parseFloat(currentText.replace(/\D/g, '')));
