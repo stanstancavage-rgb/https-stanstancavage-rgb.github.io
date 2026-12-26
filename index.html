@@ -194,6 +194,17 @@
             }
             jquery(this).addClass(liColor);
           });
+          const ele = document.querySelector('.ql-tickertape');
+          // Get the attribute value
+          const rawValue = ele.getAttribute('data-symbols');
+          // Split, trim whitespace, sort, and rejoin
+          const sortedValue = rawValue
+            .split(',')
+            .map(item => item.trim())
+            .sort((a, b) => a.localeCompare(b))
+            .join(', ');
+          // Update the attribute
+          ele.setAttribute('data-symbols', sortedValue);
         });
         // Target specific links (e.g., '.my-links') or all links ('a')
         jQuery('.tr a.it').addClass('disabled-link').on('click', function(e) {
