@@ -1,17 +1,17 @@
 /* Custom bullet colors */
-orange::marker {
+li.orange::marker {
   color: #c90;
 }
 
-yellow::marker {
+li.yellow::marker {
   color: #ff0;
 }
 
-green::marker {
+li.green::marker {
   color: #0c0;
 }
 
-blue::marker {
+li.blue::marker {
   color: #33f;
 }
 
