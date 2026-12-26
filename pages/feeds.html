@@ -57,7 +57,7 @@
             jQuery(rss).find('item').each(function() {
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
-              jQuery('div#wired').append(data);
+            jQuery('div#wired').append(data);
           },
           error: function(jqXHR, textStatus, errorThrown) {
             jQuery('div#wired').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
@@ -75,13 +75,13 @@
             jQuery(rss).find('item').each(function() {
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
-              jQuery('div#verge').append(data);
+            jQuery('div#hacker').append(data);
           },
           error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#verge').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
-            jQuery('div#verge').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#verge').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
-            jQuery('div#verge').append("<strong>Server Response:</strong> " + jqXHR.responseText);
+            jQuery('div#hacker').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
+            jQuery('div#hacker').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#hacker').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
+            jQuery('div#hacker').append("<strong>Server Response:</strong> " + jqXHR.responseText);
           }
         });
     </script>
@@ -119,9 +119,9 @@
         </div>
         <div class="column">
           <span class="c16 c21">
-            <big>The Verge</big>
+            <big>Hacker News</big>
           </span>
-          <div id="verge"></div>
+          <div id="hacker"></div>
         </div>
       </div>
     <footer>
