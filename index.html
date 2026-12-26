@@ -14,15 +14,6 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
     <script type="text/javascript" src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
     <script type="text/javascript">
-      const observer = new MutationObserver((mutations, obs) => {
-        // Replace '.target-element' with your element's ID, class, or selector
-        const targetElement = document.querySelector('.by');
-        if (targetElement) {
-          targetElement.remove();
-          // Optional: Stop observing once the element is found and removed
-          obs.disconnect(); 
-        }
-      });
       jQuery(document).ready(function() {
         if (sessionStorage.getItem('userCoordinates') == null) {
           jQuery.ajax({
@@ -210,11 +201,6 @@
         jQuery('.tr a.it').addClass('disabled-link').on('click', function(e) {
           e.preventDefault(); // Stops keyboard navigation (Enter key) as well
         });
-        // Start observing the document body for added child elements
-        observer.observe(document.body, {
-          childList: true,
-          subtree: true
-        });
       });
       function printIframe() {
         document.getElementById('myIframe').contentWindow.focus();
@@ -239,7 +225,6 @@
         height: 100%;
         border: none;
         display: block;
-        /* Removes tiny bottom gap caused by inline spacing */
         background-color: #ddd !important;
       }
       span.c0,
@@ -250,11 +235,6 @@
       }
       div.ql-tickertape {
         height: 32px !important;
-      }
-      .by {
-        background-color: #333 !important;
-        color: #999 !important;
-        display: none !important;
       }
     </style>
   </head>
