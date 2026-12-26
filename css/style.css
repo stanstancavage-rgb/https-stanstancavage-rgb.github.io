@@ -212,6 +212,7 @@ textarea {
   width: 98%;
   padding: 0.3rem;
   border: 1px solid #ccc;
+  background-color: #eee;
   margin-top: 4px;
   margin-bottom: 12px;
 }
