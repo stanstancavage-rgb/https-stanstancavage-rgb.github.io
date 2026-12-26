@@ -106,6 +106,42 @@
             jQuery('div#radar').append("<strong>Server Response:</strong> " + jqXHR.responseText);
           }
         });
+        jQuery.ajax({
+          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.bleepingcomputer.com/feed/'),
+          method: "GET",
+          dataType: "xml",
+          success: function(rss) {
+            let data = '';
+            jQuery(rss).find('item').each(function() {
+              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
+            });
+            jQuery('div#bleeping').append(data);
+          },
+          error: function(jqXHR, textStatus, errorThrown) {
+            jQuery('div#bleeping').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
+            jQuery('div#bleeping').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#bleeping').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
+            jQuery('div#bleeping').append("<strong>Server Response:</strong> " + jqXHR.responseText);
+          }
+        });
+        jQuery.ajax({
+          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://hackernoon.com/feed/'),
+          method: "GET",
+          dataType: "xml",
+          success: function(rss) {
+            let data = '';
+            jQuery(rss).find('item').each(function() {
+              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
+            });
+            jQuery('div#noon').append(data);
+          },
+          error: function(jqXHR, textStatus, errorThrown) {
+            jQuery('div#noon').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
+            jQuery('div#noon').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#noon').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
+            jQuery('div#noon').append("<strong>Server Response:</strong> " + jqXHR.responseText);
+          }
+        });
     </script>
   </head>
   <body class="c14 doc-content">
@@ -150,6 +186,18 @@
             <big>Tech Radar</big>
           </span>
           <div id="radar"></div>
+        </div>
+        <div class="column">
+          <span class="c16 c21">
+            <big>Bleeping Computer</big>
+          </span>
+          <div id="bleeping"></div>
+        </div>
+        <div class="column">
+          <span class="c16 c21">
+            <big>Hacker Noon</big>
+          </span>
+          <div id="noon"></div>
         </div>
       </div>
     <footer>
