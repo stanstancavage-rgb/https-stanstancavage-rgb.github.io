@@ -107,7 +107,7 @@
           }
         });
         jQuery.ajax({
-          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.bleepingcomputer.com/feed/'),
+          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.tomshardware.com/feeds.xml'),
           method: "GET",
           dataType: "xml",
           success: function(rss) {
@@ -115,13 +115,13 @@
             jQuery(rss).find('item').each(function() {
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
-            jQuery('div#bleeping').append(data);
+            jQuery('div#hardware').append(data);
           },
           error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#bleeping').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
-            jQuery('div#bleeping').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#bleeping').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
-            jQuery('div#bleeping').append("<strong>Server Response:</strong> " + jqXHR.responseText);
+            jQuery('div#hardware').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
+            jQuery('div#hardware').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#hardware').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
+            jQuery('div#hardware').append("<strong>Server Response:</strong> " + jqXHR.responseText);
           }
         });
         jQuery.ajax({
@@ -189,9 +189,9 @@
         </div>
         <div class="column">
           <span class="c16 c21">
-            <big>Bleeping Computer</big>
+            <big>Tom's Hardware</big>
           </span>
-          <div id="bleeping"></div>
+          <div id="hardware"></div>
         </div>
         <div class="column">
           <span class="c16 c21">
