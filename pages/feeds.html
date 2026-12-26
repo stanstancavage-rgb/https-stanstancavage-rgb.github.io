@@ -15,7 +15,7 @@
         display: inline-block;
       }
       div.column {
-        width: 47.95%;
+        width: 31.3%;
       }
       div.column div {
         overflow-y: auto;
@@ -49,7 +49,7 @@
           }
         });
         jQuery.ajax({
-          url: 'https://www.wired.com/feed/rss/',
+          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.wired.com/feed/rss/'),
           method: "GET",
           dataType: "xml",
           success: function(rss) {
@@ -60,10 +60,28 @@
               jQuery('div#wired').append(data);
           },
           error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#crunch').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
-            jQuery('div#crunch').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#crunch').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
-            jQuery('div#crunch').append("<strong>Server Response:</strong> " + jqXHR.responseText);
+            jQuery('div#wired').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
+            jQuery('div#wired').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#wired').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
+            jQuery('div#wired').append("<strong>Server Response:</strong> " + jqXHR.responseText);
+          }
+        });
+        jQuery.ajax({
+          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.theverge.com/rss/index.xml'),
+          method: "GET",
+          dataType: "xml",
+          success: function(rss) {
+            let data = '';
+            jQuery(rss).find('item').each(function() {
+              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + jQuery(this).find('author').text() + " - " + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
+            });
+              jQuery('div#verge').append(data);
+          },
+          error: function(jqXHR, textStatus, errorThrown) {
+            jQuery('div#verge').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
+            jQuery('div#verge').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
+            jQuery('div#verge').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
+            jQuery('div#verge').append("<strong>Server Response:</strong> " + jqXHR.responseText);
           }
         });
     </script>
@@ -99,8 +117,13 @@
           </span>
           <div id="wired"></div>
         </div>
+        <div class="column">
+          <span class="c16 c21">
+            <big>The Verge</big>
+          </span>
+          <div id="verge"></div>
+        </div>
       </div>
-    </div>
     <footer>
       © <script type="text/javascript">document.write(moment(Date.now()).format('YYYY'));</script> https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/<br/>All Rights Reserved. Last updated on <script type="text/javascript">document.write(moment(Date.now()).format('LL'));</script>
     </footer>
