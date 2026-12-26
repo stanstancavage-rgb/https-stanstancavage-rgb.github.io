@@ -179,6 +179,7 @@
         jQuery('div.ui-dialog-content ul li').each(function() {
           let liColor = '';
           jquery(this).text(function(_, currentText) {
+            console.log('#: ' + parseFloat(currentText.replace(/\D/g, '')));
             if (parseFloat(currentText.replace(/\D/g, '')) < 45) {
               liColor = 'blue';
             }
