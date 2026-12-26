@@ -211,10 +211,15 @@ select,
 textarea {
   width: 98%;
   padding: 0.3rem;
-  border: 1px solid #ccc;
+  border: 1px solid #999;
   background-color: #eee;
   margin-top: 4px;
   margin-bottom: 12px;
+}
+
+input[type="checkbox"] {
+  border: 1px solid #999;
+  background-color: #eee;
 }
 
 textarea {
