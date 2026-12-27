@@ -48,7 +48,9 @@ html {
 }
 
 div.gt_switcher_wrapper {
-  right: 3rem !important;
+  position: fixed;
+  right: 3rem;
+  z-index: 10000;
 }
 
 div#banner {
