@@ -31,6 +31,7 @@
       jQuery(document).ready(function() {
         if (sessionStorage.getItem('skillsAnimation') === null) {
           sessionStorage.setItem('skillsAnimation', true);
+          var count = jQuery('div._resourceTileContainer_12s2n_39:hidden').length;
           jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
             jQuery(this).delay(index * 500).fadeIn(500);
           });
