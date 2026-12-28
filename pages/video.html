@@ -9,7 +9,7 @@
     <script type="text/javascript">
       jQuery(document).ready(function() {
         function resizeVideos() {
-          jQuery('video#videoPlayer').height(jQuery(window).outerHeight() - jQuery('footer').outerHeight());
+          jQuery('video#videoPlayer').height(jQuery(document).height() - jQuery('footer').outerHeight());
           // Select your video element
           jQuery('video#videoPlayer').each(function() {
             var currentHeight = jQuery(this).height();
