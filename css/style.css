@@ -348,8 +348,8 @@ div h2 a img {
 div h2 a {
   display: inline-block;
   text-transform: uppercase;
-  font-size: 1rem;
-  padding: 0.3rem;
+  font-size: 1.1rem;
+  padding: 0.4rem;
   border-radius: 0.6rem;
   background: #333;
   background: linear-gradient(
