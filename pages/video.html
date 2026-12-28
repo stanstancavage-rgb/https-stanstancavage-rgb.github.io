@@ -1,30 +1,44 @@
-<video id="videoPlayer" controls autoplay muted></video>
-
-<script>
-  const video = document.getElementById('videoPlayer');
-  const mediaSource = new MediaSource();
-  video.src = URL.createObjectURL(mediaSource);
-
-  mediaSource.addEventListener('sourceopen', () => {
-    // Specify the exact codec your server is sending
-    const sourceBuffer = mediaSource.addSourceBuffer('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
-    const ws = new WebSocket('ws://your-server-url:8080');
-    ws.binaryType = 'arraybuffer';
-
-    const queue = [];
-
-    ws.onmessage = (event) => {
-      if (sourceBuffer.updating || queue.length > 0) {
-        queue.push(event.data);
-      } else {
-        sourceBuffer.appendBuffer(event.data);
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="c14 doc-content">
+    <video id="videoPlayer" controls autoplay muted></video>
+    <footer>
+      © <script type="text/javascript">document.write(moment(Date.now()).format('YYYY'));</script> https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/<br/>All Rights Reserved. Last updated on <script type="text/javascript">document.write(moment(Date.now()).format('LL'));</script>
+    </footer>
+    <script type="text/javascript">
+      const video = document.getElementById('videoPlayer');
+      const mediaSource = new MediaSource();
+      video.src = URL.createObjectURL(mediaSource);
+      mediaSource.addEventListener('sourceopen', () => {
+        // Specify the exact codec your server is sending
+        const sourceBuffer = mediaSource.addSourceBuffer('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
+        const ws = new WebSocket('ws://10.0.0.215:3003');
+        ws.binaryType = 'arraybuffer';
+        const queue = [];
+        ws.onmessage = (event) => {
+          if (sourceBuffer.updating || queue.length > 0) {
+            queue.push(event.data);
+          } else {
+            sourceBuffer.appendBuffer(event.data);
+          }
+        };
+        sourceBuffer.addEventListener('updateend', () => {
+          if (queue.length > 0 && !sourceBuffer.updating) {
+            sourceBuffer.appendBuffer(queue.shift());
+          }
+        });
+      });
+      if (window.self === window.top) {
+        window.location.replace('https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/');
       }
-    };
-
-    sourceBuffer.addEventListener('updateend', () => {
-      if (queue.length > 0 && !sourceBuffer.updating) {
-        sourceBuffer.appendBuffer(queue.shift());
-      }
-    });
-  });
-</script>
+    </script>
+  </body>
+</html>
