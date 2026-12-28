@@ -9,7 +9,7 @@
     <script type="text/javascript">
       jQuery(document).ready(function() {
         function resizeVideos() {
-          jQuery('video#videoPlayer').height(jQuery(window).height() - jQuery('footer').height());
+          jQuery('video#videoPlayer').height(jQuery(window).innerHeight() - jQuery('footer').outerHeight());
           // Select your video element
           jQuery('video#videoPlayer').each(function() {
             var currentHeight = jQuery(this).height();
@@ -30,8 +30,6 @@
       html,
       body {
         text-align: center;
-        margin: 0 !important;
-        padding: 0 !important;
         height: 100%;
         overflow: hidden;
         /* Prevents outer page scrollbars */
