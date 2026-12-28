@@ -47,8 +47,10 @@ html {
   background: #555555;
 }
 
-div.gt_switcher_wrapper {
+div.gtranslate_wrapper {
+  text-align: right;
   position: fixed;
+  top: 0;
   right: 3rem;
   z-index: 10000;
 }
@@ -670,13 +672,6 @@ h6 {
   orphans: 2;
   widows: 2;
   text-align: left;
-}
-
-div.gtranslate_wrapper {
-  text-align: right;
-  position: fixed;
-  top: 0;
-  right: 7%;
 }
 
 .lst-kix_list_2-6 > li:before {
