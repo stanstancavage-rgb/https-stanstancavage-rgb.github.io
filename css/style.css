@@ -1087,13 +1087,17 @@ html {
 ::-webkit-scrollbar-track {
   background-color: #dfdfdf;
   /* Creates a subtle checkerboard/dithered retro pattern */
-  background-image: 
-    linear-gradient(45deg, #c0c0c0 25%, transparent 25%), 
-    linear-gradient(-45deg, #c0c0c0 25%, transparent 25%), 
-    linear-gradient(45deg, transparent 75%, #c0c0c0 75%), 
+  background-image:
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(-45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c0c0c0 75%),
     linear-gradient(-45deg, transparent 75%, #c0c0c0 75%);
   background-size: 4px 4px;
-  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  background-position:
+    0 0,
+    0 2px,
+    2px -2px,
+    -2px 0;
 }
 
 /* The draggable scrolling handle (Thumb) */
@@ -1104,7 +1108,9 @@ html {
   border-left: 2px solid #ffffff;
   border-right: 2px solid #404040;
   border-bottom: 2px solid #404040;
-  box-shadow: inset -1px -1px 0px #808080, inset 1px 1px 0px #dfdfdf;
+  box-shadow:
+    inset -1px -1px 0px #808080,
+    inset 1px 1px 0px #dfdfdf;
 }
 
 /* Thumb when actively clicked/dragged */
@@ -1130,7 +1136,7 @@ html {
   width: 16px;
   background-repeat: no-repeat;
   background-position: center;
-  
+
   /* Raised 3D button borders */
   border-top: 2px solid #ffffff;
   border-left: 2px solid #ffffff;
@@ -1167,4 +1173,3 @@ html {
 ::-webkit-scrollbar-button:single-button:horizontal:increment {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='16' height='16' fill='%23000000'><polygon points='11,8 6,3 6,13'/></svg>");
 }
-
