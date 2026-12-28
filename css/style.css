@@ -1,4 +1,10 @@
-/* Custom bullet colors */
+/* Custom bullet size and color */
+
+li::marker {
+  font-size: 1.5em;
+  line-height: 0;
+}
+
 li.orange::marker {
   color: #c90;
 }
