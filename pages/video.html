@@ -50,7 +50,10 @@
         // Specify the exact codec your server is sending
         const sourceBuffer = mediaSource.addSourceBuffer('video/mp4; codecs="avc1.42E01E, mp4a.40.2"');
         const ws = new WebSocket('ws://10.0.0.215:4455');
-        ws.binaryType = 'arraybuffer';
+        ws.binaryType = 'arraybuffer';ws.onopen = () => {
+        log("Socket opened. Connecting...");
+          ws.send(JSON.stringify({type: "auth", password: 'A1zGVAtZa9iKHlK2'}));
+        };
         const queue = [];
         ws.onmessage = (event) => {
           if (sourceBuffer.updating || queue.length > 0) {
