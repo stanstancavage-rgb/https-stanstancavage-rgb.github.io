@@ -64,7 +64,7 @@
           }
         };
         ws.onclose = (event) => {
-          log(`Disconnected (Code: ${event.code}, Reason: ${event.reason || "None"})`);
+          console.log(`Disconnected (Code: ${event.code}, Reason: ${event.reason || "None"})`);
         };
         sourceBuffer.addEventListener('updateend', () => {
           if (queue.length > 0 && !sourceBuffer.updating) {
