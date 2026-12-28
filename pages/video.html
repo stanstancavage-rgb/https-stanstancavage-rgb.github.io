@@ -7,11 +7,24 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
     <script type="text/javascript">
-      jQuery('video#videoPlayer').height(jQuery(window).height() - jQuery('footer').outerHeight());
+      jQuery(document).ready(function() {
+        function resizeVideos() {
+          jQuery('video#videoPlayer').height(jQuery(window).innerHeight() - jQuery('footer').outerHeight());
+          // Select your video element
+          jQuery('video#videoPlayer').each(function() {
+            var currentHeight = jQuery(this).height();
+            var newWidth = currentHeight * 1.7778; 
+            jQuery(this).width(newWidth);
+          });
+        }
+        resizeVideos();
+        // Re-calculate whenever the browser window is resized
+        jQuery(window).on('resize', resizeVideos);
+      });
     </script>
     <link rel="stylesheet" href="../css/style.css" />
   </head>
-  <body class="c14 doc-content">
+  <body class="c14 doc-content" style="text-align: center;">
     <video id="videoPlayer" controls autoplay muted></video>
     <footer>
       © <script type="text/javascript">document.write(moment(Date.now()).format('YYYY'));</script> https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/<br/>All Rights Reserved. Last updated on <script type="text/javascript">document.write(moment(Date.now()).format('LL'));</script>
