@@ -21,6 +21,7 @@ Personal portfolio and professional landing page for **Stanley Stancavage**, a S
   - **Print:** Quick-print functionality for the page or résumé
 
 ## Summary of Technical Areas
+
 This page highlights 34 technical skills organized across five core engineering domains:
 
 1. **Programming & Web Markup (9 skills):** Core languages and front-end standards such as Java, JavaScript, HTML5, and 6 other scripting, query, and markup formats.
@@ -30,9 +31,11 @@ This page highlights 34 technical skills organized across five core engineering 
 5. **Operating Systems (3 skills):** Desktop and server environments covering Linux, MAC, and Windows.
 
 ---
-*Source: [Skills Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/skills.html)*
+
+_Source: [Skills Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/skills.html)_
 
 ## Summary of Resume work experience
+
 QA and data professional with over three years of experience testing applications, writing SQL reports, and managing databases.
 
 1. **The GUIDE App** (2023–2026): Designed and ran manual tests in BrowserStack and built SQL/PostgreSQL reports.
@@ -41,12 +44,15 @@ QA and data professional with over three years of experience testing application
 4. Plus earlier roles in CMS development (2017) and rideshare driving (2021–Present).
 
 ---
-*Source: [Resume Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html)*
+
+_Source: [Resume Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html)_
 
 ## Summary of RSS Feeds
+
 Top RSS feeds that I associate with for topics learning
 
 ### Tech & Developer Feeds
+
 - Tech Crunch
 - Wired Mag
 - Hacker News
@@ -55,10 +61,12 @@ Top RSS feeds that I associate with for topics learning
 - Hacker Noon
 
 ---
-*Source: [Feeds Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/feeds.html)*
+
+_Source: [Feeds Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/feeds.html)_
 
 ## Summary of Contact Form
-*(Note: Standard Markdown files are static and cannot process interactive HTML form submissions directly unless embedded with HTML or linked to your live page.)*
+
+_(Note: Standard Markdown files are static and cannot process interactive HTML form submissions directly unless embedded with HTML or linked to your live page.)_
 
 - Google map location
 - Full Name
@@ -68,4 +76,5 @@ Top RSS feeds that I associate with for topics learning
 - Receive copy of email
 
 ---
-*Source: [Feeds Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/contact.html)*
+
+_Source: [Feeds Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/contact.html)_
