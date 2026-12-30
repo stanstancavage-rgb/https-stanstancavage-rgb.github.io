@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"></script>
-    <script type="module" src="https://jsdelivr.net"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+    <script type="text/javascript">
+      const converter = new showdown.Converter();
+      fetch('https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/README.md')
+        .then(res => res.text())
+        .then(md => {
+          document.getElementById('content').innerHTML = converter.makeHtml(md);
+        });
+    </script>
     <link rel="stylesheet" href="../css/style.css" />
     </style>
   </head>
@@ -26,8 +34,8 @@
         <a href="https://www.google.com/maps/@41.3562482,-75.7487774,15z" target="_blank">Old Forge, PA 18518</a> | <a href="tel:+12723476647">+1 (272) 347-6647</a> | <a href="mailto:stan.stancavage@verizon.net">stan.stancavage@verizon.net</a>
       </span>
     </p>
-    <hr style="height: 2px; color: #1f3d53" />
-    <zero-md src="https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/README.md"></zero-md>
+    <hr style="height: 2px; color: #1f3d53;" />
+    <div id="content"></div>
     <footer>
       © <script type="text/javascript">document.write(moment(Date.now()).format('YYYY'));</script> https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/<br/>All Rights Reserved. Last updated on <script type="text/javascript">document.write(moment(Date.now()).format('LL'));</script>
     </footer>
