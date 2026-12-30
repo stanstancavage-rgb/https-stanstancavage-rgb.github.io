@@ -30,9 +30,9 @@ This page highlights 34 technical skills organized across five core engineering 
 4. **Cloud, Analytics & DevOps (8 skills):** Cloud workspace suites, developer collaboration, and CMS platforms including GitHub, Google Apps Scripts, Jira, and 5 other productivity and deployment tools.
 5. **Operating Systems (3 skills):** Desktop and server environments covering Linux, MAC, and Windows.
 
----
-
 _Source: [Skills Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/skills.html)_
+
+---
 
 ## Summary of Resume work experience
 
@@ -43,9 +43,9 @@ QA and data professional with over three years of experience testing application
 3. **LSEO** (2020–2021): Developed, updated, and migrated multiple WordPress sites monthly.
 4. Plus earlier roles in CMS development (2017) and rideshare driving (2021–Present).
 
----
-
 _Source: [Resume Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html)_
+
+---
 
 ## Summary of RSS Feeds
 
@@ -60,9 +60,9 @@ Top RSS feeds that I associate with for topics learning
 - Tom's Hardware
 - Hacker Noon
 
----
-
 _Source: [Feeds Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/feeds.html)_
+
+---
 
 ## Summary of Contact Form
 
@@ -74,7 +74,5 @@ _(Note: Standard Markdown files are static and cannot process interactive HTML f
 - Phone number
 - Message
 - Receive copy of email
-
----
 
 _Source: [Feeds Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/contact.html)_
