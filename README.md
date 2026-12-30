@@ -19,3 +19,53 @@ Personal portfolio and professional landing page for **Stanley Stancavage**, a S
   - **Contact** — Direct contact details (`stan.stancavage@verizon.net` / `+1 (272) 347-6647`) and Contact Form processed using Google Apps Scripts.
   - **Gaming Links / Badges:** Features logos for _Kingshot_, _Last War_, and _Penn State Scranton_
   - **Print:** Quick-print functionality for the page or résumé
+
+## Summary of Technical Areas
+This page highlights 34 technical skills organized across five core engineering domains:
+
+1. **Programming & Web Markup (9 skills):** Core languages and front-end standards such as Java, JavaScript, HTML5, and 6 other scripting, query, and markup formats.
+2. **Databases & Enterprise Systems (7 skills):** Relational, search, and enterprise platforms including PostgreSQL, MySQL, Elasticsearch, and 4 additional database and ERP connectors.
+3. **APIs, Messaging & Integrations (7 skills):** Web service protocols and third-party APIs such as REST/JSON, GraphQL, Salesforce, and 4 other communication and email tools.
+4. **Cloud, Analytics & DevOps (8 skills):** Cloud workspace suites, developer collaboration, and CMS platforms including GitHub, Google Apps Scripts, Jira, and 5 other productivity and deployment tools.
+5. **Operating Systems (3 skills):** Desktop and server environments covering Linux, MAC, and Windows.
+
+---
+*Source: [Skills Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/skills.html)*
+
+## Summary of Resume work experience
+QA and data professional with over three years of experience testing applications, writing SQL reports, and managing databases.
+
+1. **The GUIDE App** (2023–2026): Designed and ran manual tests in BrowserStack and built SQL/PostgreSQL reports.
+2. **Waverly Cabinets** (2020–2022): Managed daily e-commerce operations, IT infrastructure, and WooCommerce sites.
+3. **LSEO** (2020–2021): Developed, updated, and migrated multiple WordPress sites monthly.
+4. Plus earlier roles in CMS development (2017) and rideshare driving (2021–Present).
+
+---
+*Source: [Resume Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/resume.html)*
+
+## Summary of RSS Feeds
+Top RSS feeds that I associate with for topics learning
+
+### Tech & Developer Feeds
+- Tech Crunch
+- Wired Mag
+- Hacker News
+- Tech Radar
+- Tom's Hardware
+- Hacker Noon
+
+---
+*Source: [Feeds Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/feeds.html)*
+
+## Summary of Contact Form
+*(Note: Standard Markdown files are static and cannot process interactive HTML form submissions directly unless embedded with HTML or linked to your live page.)*
+
+- Google map location
+- Full Name
+- Email
+- Phone number
+- Message
+- Receive copy of email
+
+---
+*Source: [Feeds Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/contact.html)*
