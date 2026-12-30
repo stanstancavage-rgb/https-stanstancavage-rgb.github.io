@@ -6,6 +6,7 @@ A brief, one-sentence description of what your project does and who it is for.
 ![License](https://shields.io)
 
 ## Table of Contents
+
 - [About the Project](#about-the-project)
 - [Features](#features)
 - [Getting Started](#getting-started)
@@ -25,13 +26,15 @@ Provide a more detailed overview of your project. Explain the problem it solves,
 ![App Screenshot](https://placeholder.com)
 
 ### Built With
-* [HTML5](https://mozilla.org)
-* [CSS3](https://mozilla.org)
-* [JavaScript](https://mozilla.org)
+
+- [HTML5](https://mozilla.org)
+- [CSS3](https://mozilla.org)
+- [JavaScript](https://mozilla.org)
 
 ---
 
 ## Features
+
 - **Feature 1:** Brief explanation of a key feature.
 - **Feature 2:** Brief explanation of another feature.
 - **Feature 3:** Brief explanation of a third feature.
@@ -43,14 +46,17 @@ Provide a more detailed overview of your project. Explain the problem it solves,
 Follow these steps to set up a local copy of the project.
 
 ### Prerequisites
+
 List any software, tools, or packages required before installation:
-* Node.js (v18 or higher)
-* npm
+
+- Node.js (v18 or higher)
+- npm
   ```bash
   npm install npm@latest -g
   ```
 
 ### Installation
+
 1. Clone the repository:
    ```bash
    git clone https://github.com
@@ -81,6 +87,7 @@ Open `http://localhost:3000` in your browser to view the application.
 ## Contributing
 
 Contributions are welcome! To contribute:
+
 1. Fork the project.
 2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
