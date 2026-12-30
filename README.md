@@ -75,4 +75,4 @@ _(Note: Standard Markdown files are static and cannot process interactive HTML f
 - Message
 - Receive copy of email
 
-_Source: [Feeds Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/contact.html)_
+_Source: [Contact Page](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/pages/contact.html)_
