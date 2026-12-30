@@ -6,6 +6,21 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
+    <script type="text/javascript">
+      jQuery(document).ready(function() {
+        if (sessionStorage.getItem('skillsAnimation') === null) {
+          sessionStorage.setItem('skillsAnimation', true);
+          var count = jQuery('div._resourceTileContainer_12s2n_39:hidden').length;
+          jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
+            jQuery(this).delay(index * 500).fadeIn(500);
+          });
+        } else {
+          jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
+            jQuery(this).show();
+          });
+        }
+      });
+    </script>
     <link rel="stylesheet" href="../css/style.css" />
     <style type="text/css">
       div._resourceTileContainer_12s2n_39 {
@@ -27,21 +42,6 @@
         justify-content: center !important;
       }
     </style>
-    <script type="text/javascript">
-      jQuery(document).ready(function() {
-        if (sessionStorage.getItem('skillsAnimation') === null) {
-          sessionStorage.setItem('skillsAnimation', true);
-          var count = jQuery('div._resourceTileContainer_12s2n_39:hidden').length;
-          jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
-            jQuery(this).delay(index * 500).fadeIn(500);
-          });
-        } else {
-          jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
-            jQuery(this).show();
-          });
-        }
-      });
-    </script>
   </head>
   <body class="c14 doc-content">
     <div class="gtranslate_wrapper"></div>
@@ -237,9 +237,4 @@
     }
   </script>
   <script type="text/javascript" src="https://cdn.gtranslate.net/widgets/latest/dwf.js" defer></script>
-  <script type="text/javascript">
-    if (window.self === window.top) {
-      window.location.replace('https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/');
-    }
-  </script>
 </html>
