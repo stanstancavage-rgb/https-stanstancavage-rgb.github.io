@@ -43,6 +43,9 @@
       © <script type="text/javascript">document.write(moment(Date.now()).format('YYYY'));</script> https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/<br/>All Rights Reserved. Last updated on <script type="text/javascript">document.write(moment(Date.now()).format('LL'));</script>
     </footer>
     <script type="text/javascript">
+      if (window.self === window.top) {
+        window.location.replace('https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/');
+      }
       const video = document.getElementById('videoPlayer');
       const mediaSource = new MediaSource();
       video.src = URL.createObjectURL(mediaSource);
