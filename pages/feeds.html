@@ -17,15 +17,16 @@
             jQuery(rss).find('item').each(function() {
               data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + (jQuery(this).find('author').text().match(/\(([^)]+)\)/) !== null ? jQuery(this).find('author').text().match(/\(([^)]+)\)/).split(',')[1] + ' - ' : '') + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
             });
+            return data;
           },
           error: function(jqXHR, textStatus, errorThrown) {
             data += "<strong>Status Code:</strong> " + jqXHR.status + "<br/>";
             data += "<strong>Error Type:</strong> " + textStatus + "<br/>";
             data += "<strong>Error Thrown:</strong> " + errorThrown + "<br/>";
             data += "<strong>Server Response:</strong> " + jqXHR.responseText;
+            return data;
           }
         });
-        return data;
       }
       jQuery('div#crunch').append(rssFetch('https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.wired.com/feed/rss/')));
       
