@@ -28,7 +28,7 @@
         });
         return data;
       }
-      jQuery('div#crunch').rssFetch('https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.wired.com/feed/rss/'));
+      jQuery('div#crunch').append(rssFetch('https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.wired.com/feed/rss/')));
       
         jQuery.ajax({
           url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.wired.com/feed/rss/'),
