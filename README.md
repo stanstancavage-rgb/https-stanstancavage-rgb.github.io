@@ -14,7 +14,7 @@ Personal portfolio and professional landing page for **Stanley Stancavage**, a S
 - **Professional Profile:** Features an anime-style avatar alongside branding associated with Penn State Scranton (`PSU_WSO_RGB_2C`).
 - **Interactive Media:** Includes an embedded audio/media player bar at the top of the page.
 - **Site Navigation:**
-  - **Résumé** — Professional experience and background
+  - **Resumé** — Professional experience and background
   - **Repos** — Code repositories and software projects
   - **Skills** — Technical stack and core competencies
   - **RSS** — Content or update feed
