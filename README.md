@@ -1,7 +1,7 @@
 # Stanley Stancavage — Software, Data, & QA Engineer
 
-_Source: [https://stanstancavage-rgb.github.io](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/README.md)_
 **Location:** Old Forge, PA 18518
+_Source: [https://stanstancavage-rgb.github.io](https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/README.md)_
 
 ## Overview
 
