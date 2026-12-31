@@ -4,6 +4,7 @@ _Source: [stanstancavage-rgb.github.io](https://stanstancavage-rgb.github.io/htt
 **Location:** Old Forge, PA 18518
 
 ## Overview
+
 TEADME
 Personal portfolio and professional landing page for **Stanley Stancavage**, a Software, Data, and Quality Assurance (QA) Engineer based in Old Forge, Pennsylvania.
 
