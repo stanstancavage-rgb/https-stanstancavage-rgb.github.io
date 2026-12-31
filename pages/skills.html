@@ -10,10 +10,22 @@
       jQuery(document).ready(function() {
         if (sessionStorage.getItem('skillsAnimation') === null) {
           sessionStorage.setItem('skillsAnimation', true);
-          var count = jQuery('div._resourceTileContainer_12s2n_39:hidden').length;
-          jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
-            jQuery(this).delay(index * 500).fadeIn(500);
-          });
+          var $tiles = jQuery('div._resourceTileContainer_12s2n_39:hidden');
+          var count = $tiles.length;
+          if (count > 0) {
+            var startDuration = 1000;
+            var endDuration = 100;
+            var factor = count > 1 ? Math.pow(endDuration / startDuration, 1 / (count - 1)) : 1;
+            var cumulativeDelay = 0;
+            $tiles.each(function(index) {
+              // Calculate the exponentially shrinking interval for this tile (1000ms -> 100ms)
+              var stepInterval = Math.round(startDuration * Math.pow(factor, index));
+              // Apply the cumulative delay AND scale the fadeIn speed to match
+              jQuery(this).delay(cumulativeDelay).fadeIn(stepInterval);
+              // Add this step's interval to the cumulative delay for the next tile
+              cumulativeDelay += stepInterval;
+            });
+          }
         } else {
           jQuery('div._resourceTileContainer_12s2n_39:hidden').each(function(index) {
             jQuery(this).show();
