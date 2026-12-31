@@ -1,5 +1,9 @@
 /* Custom bullet size and color */
 
+div.file.page {
+  padding: 0 0.9rem;
+}
+
 li::marker {
   font-size: 1.5em;
   line-height: 0;
