@@ -259,13 +259,13 @@ nav button {
   text-transform: uppercase;
   font-weight: 700;
   font-family: "Play";
-  color: #000 !important;
+  color: #fff !important;
   padding: 0.5rem 0.9rem;
   margin: 0 0 0 0.5rem;
   border-radius: 1rem;
   border: none;
   background-color: #0f9;
-  background: linear-gradient(180deg, #063 0, #096 35%, #0c9 100%);
+  background: linear-gradient(180deg, #036 0, #069 35%, #09c 100%);
   cursor: pointer;
 }
 
