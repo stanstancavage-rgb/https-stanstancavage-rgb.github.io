@@ -248,7 +248,7 @@ textarea {
 }
 
 input[type="submit"] {
-  font-weight: 500;
+  font-weight: 700;
   border-radius: 1rem;
   background-color: #0f9;
   background: linear-gradient(180deg, #093 0, #0c6 35%, #0f9 100%);
