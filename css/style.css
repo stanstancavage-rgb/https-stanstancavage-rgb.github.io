@@ -252,7 +252,7 @@ input[type="submit"] {
   background-color: #0f9;
   background: linear-gradient(180deg, #093 0, #0c6 35%, #0f9 100%);
   color: #333;
-  padding: 12px 20px;
+  padding: 6px 10px;
   border: none;
   cursor: pointer;
 }
