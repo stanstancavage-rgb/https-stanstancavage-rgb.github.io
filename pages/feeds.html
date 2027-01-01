@@ -65,7 +65,9 @@
           }
         });
       }
-      loadRssFeed('https://techcrunch.com/feed/', 'div#crunch');
+      jQuery(document).ready(function() {
+        loadRssFeed('https://techcrunch.com/feed/', 'div#crunch');
+      });
         jQuery.ajax({
           url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.wired.com/feed/rss/'),
           method: "GET",
