@@ -231,7 +231,16 @@ textarea {
   margin-bottom: 12px;
 }
 
+input[type="email"],
+input[type="tel"],
+input[type="text"],
+textarea,
+div.gMaps{
+  border-radius: 0.6rem;
+}
+
 input[type="checkbox"] {
+  border-radius: 1rem;
   border: 1px solid #999;
   background-color: #eee;
 }
