@@ -242,8 +242,8 @@ textarea {
 
 input[type="submit"] {
   border-radius: 1rem;
-  background-color: #0c6;
-  background: linear-gradient(180deg, 093# 0, #0c6 35%, #0f9 100%);
+  background-color: #0f9;
+  background: linear-gradient(180deg, #093 0, #0c6 35%, #0f9 100%);
   color: white;
   padding: 12px 20px;
   border: none;
@@ -251,7 +251,8 @@ input[type="submit"] {
 }
 
 input[type="submit"]:hover {
-  background-color: #45a049;
+  background-color: #093;
+  background: linear-gradient(180deg, #0f9 0, #0c6 35%, #093 100%);
 }
 
 select {
