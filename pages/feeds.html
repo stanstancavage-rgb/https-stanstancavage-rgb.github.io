@@ -15,7 +15,7 @@
        * @param {number} [options.limit] - Max number of items to display.
        * @param {string} [options.proxyUrl] - Custom CORS proxy base URL.
        */
-      function loadRssFeed(feedUrl, containerSelector, options = {}) {
+      async function loadRssFeed(feedUrl, containerSelector, options = {}) {
         const {
           limit = Infinity,
           proxyUrl = 'https://cors-proxy.stan-stancavage.workers.dev/?url='
@@ -68,100 +68,12 @@
       }
       jQuery(document).ready(function() {
         loadRssFeed('https://techcrunch.com/feed/', 'div#crunch');
+        loadRssFeed('https://www.wired.com/feed/rss/', 'div#wired');
+        loadRssFeed('https://hnrss.org/frontpage', 'div#hacker');
+        loadRssFeed('https://www.techradar.com/feeds.xml', 'div#radar');
+        loadRssFeed('https://www.tomshardware.com/feeds.xml', 'div#hardware');
+        loadRssFeed('https://hackernoon.com/feed/', 'div#noon');
       });
-        jQuery.ajax({
-          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.wired.com/feed/rss/'),
-          method: "GET",
-          dataType: "xml",
-          success: function(rss) {
-            let data = '';
-            jQuery(rss).find('item').each(function() {
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + (jQuery(this).find('author').text().match(/\(([^)]+)\)/) !== null ? jQuery(this).find('author').text().match(/\(([^)]+)\)/).split(',')[1] + ' - ' : '') + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
-            });
-            jQuery('div#wired').append(data);
-          },
-          error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#wired').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
-            jQuery('div#wired').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#wired').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
-            jQuery('div#wired').append("<strong>Server Response:</strong> " + jqXHR.responseText);
-          }
-        });
-        jQuery.ajax({
-          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://hnrss.org/frontpage'),
-          method: "GET",
-          dataType: "xml",
-          success: function(rss) {
-            let data = '';
-            jQuery(rss).find('item').each(function() {
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + (jQuery(this).find('author').text().match(/\(([^)]+)\)/) !== null ? jQuery(this).find('author').text().match(/\(([^)]+)\)/).split(',')[1] + ' - ' : '') + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text().split('<p>​</p>').join('') + "<p></div>";
-            });
-            jQuery('div#hacker').append(data);
-          },
-          error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#hacker').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
-            jQuery('div#hacker').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#hacker').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
-            jQuery('div#hacker').append("<strong>Server Response:</strong> " + jqXHR.responseText);
-          }
-        });
-        jQuery.ajax({
-          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.techradar.com/feeds.xml'),
-          method: "GET",
-          dataType: "xml",
-          success: function(rss) {
-            let data = '';
-            jQuery(rss).find('item').each(function() {
-              const author = jQuery(this).find("author > name").text() || jQuery(this).find("dc\\:creator").text() || jQuery(this).find("author").text() || '';
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + (author.length > 0 ? author + ' - ' : '') + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
-            });
-            jQuery('div#radar').append(data);
-          },
-          error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#radar').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
-            jQuery('div#radar').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#radar').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
-            jQuery('div#radar').append("<strong>Server Response:</strong> " + jqXHR.responseText);
-          }
-        });
-        jQuery.ajax({
-          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.tomshardware.com/feeds.xml'),
-          method: "GET",
-          dataType: "xml",
-          success: function(rss) {
-            let data = '';
-            jQuery(rss).find('item').each(function() {
-              const author = jQuery(this).find("author > name").text() || jQuery(this).find("dc\\:creator").text() || jQuery(this).find("author").text() || '';
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + (author.length > 0 ? author + ' - ' : '') + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
-            });
-            jQuery('div#hardware').append(data);
-          },
-          error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#hardware').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
-            jQuery('div#hardware').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#hardware').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
-            jQuery('div#hardware').append("<strong>Server Response:</strong> " + jqXHR.responseText);
-          }
-        });
-        jQuery.ajax({
-          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://hackernoon.com/feed/'),
-          method: "GET",
-          dataType: "xml",
-          success: function(rss) {
-            let data = '';
-            jQuery(rss).find('item').each(function() {
-              const author = jQuery(this).find("author > name").text() || jQuery(this).find("dc\\:creator").text() || jQuery(this).find("author").text() || '';
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + (author.length > 0 ? author + ' - ' : '') + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
-            });
-            jQuery('div#noon').append(data);
-          },
-          error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#noon').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
-            jQuery('div#noon').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#noon').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
-            jQuery('div#noon').append("<strong>Server Response:</strong> " + jqXHR.responseText);
-          }
-        });
     </script>
     <link rel="stylesheet" href="../css/style.css">
     <style type="text/css">
