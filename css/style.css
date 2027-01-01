@@ -260,7 +260,7 @@ input[type="submit"] {
 
 input[type="submit"]:hover {
   background-color: #093;
-  background: linear-gradient(180deg, #0f9 0, #0c6 35%, #093 100%);
+  background: linear-gradient(180deg, #0c9 0, #096 35%, #063 100%);
 }
 
 select {
