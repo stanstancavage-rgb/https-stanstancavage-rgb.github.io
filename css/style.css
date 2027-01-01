@@ -253,7 +253,8 @@ nav {
   justify-content: center !important;
 }
 
-input[type="submit"], nav button {
+input[type="submit"],
+nav button {
   cursor: pointer;
   text-transform: uppercase;
   font-weight: 700;
@@ -268,7 +269,8 @@ input[type="submit"], nav button {
   cursor: pointer;
 }
 
-input[type="submit"]:hover, nav button:hover {
+input[type="submit"]:hover,
+nav button:hover {
   filter: invert(90%);
 }
 
