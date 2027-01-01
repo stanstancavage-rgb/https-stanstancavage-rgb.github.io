@@ -13,7 +13,7 @@
           var $tiles = jQuery('div._resourceTileContainer_12s2n_39:hidden');
           var count = $tiles.length;
           if (count > 0) {
-            var startDuration = 1000;
+            var startDuration = 800;
             var endDuration = 100;
             var factor = count > 1 ? Math.pow(endDuration / startDuration, 1 / (count - 1)) : 1;
             var cumulativeDelay = 0;
