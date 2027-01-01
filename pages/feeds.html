@@ -6,25 +6,66 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
-    <script type="text/javascript">
+    <script type="text/javascript">/**
+       * Fetches an RSS feed via CORS proxy and renders items into a target container.
+       * @param {string} feedUrl - The URL of the RSS feed.
+       * @param {string} containerSelector - The jQuery selector where items will be appended (e.g., '#crunch').
+       * @param {Object} [options] - Optional settings.
+       * @param {number} [options.limit] - Max number of items to display.
+       * @param {string} [options.proxyUrl] - Custom CORS proxy base URL.
+       */
+      function loadRssFeed(feedUrl, containerSelector, options = {}) {
+        const {
+          limit = Infinity,
+          proxyUrl = 'https://cors-proxy.stan-stancavage.workers.dev/?url='
+        } = options;
+        const $container = jQuery(containerSelector);
         jQuery.ajax({
-          url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://techcrunch.com/feed/'),
-          method: "GET",
-          dataType: "xml",
+          url: proxyUrl + encodeURIComponent(feedUrl),
+          method: 'GET',
+          dataType: 'xml',
           success: function(rss) {
-            let data = '';
-            jQuery(rss).find('item').each(function() {
-              data += "<div><h3><a href='" + encodeURI(jQuery(this).find('link').text()) + "' target='_blank'>" + jQuery(this).find('title').text() + "</a></h3><p>" + (jQuery(this).find('author').text().match(/\(([^)]+)\)/) !== null ? jQuery(this).find('author').text().match(/\(([^)]+)\)/).split(',')[1] + ' - ' : '') + moment(jQuery(this).find('pubDate').text()).format('LLL') + "</p><p>" + jQuery(this).find('description').text() + "<p></div>";
+            let html = '';
+            jQuery(rss).find('item').slice(0, limit).each(function() {
+              const $item = jQuery(this);
+              const title = $item.find('title').text();
+              const link = encodeURI($item.find('link').text());
+              const description = $item.find('description').text();
+              const pubDate = moment($item.find('pubDate').text()).format('LLL');
+              // Handle both standard <author> ("email (Name)") and WordPress <dc:creator>
+              let author = '';
+              const rawAuthor = $item.find('author').text();
+              const dcCreator = $item.find('dc\\:creator, creator').map((_, el) => jQuery(el).text()).get().join(', ');
+              if (dcCreator) {
+                author = dcCreator;
+              } else if (rawAuthor) {
+                const match = rawAuthor.match(/\(([^)]+)\)/);
+                author = match ? match[1] : rawAuthor;
+              }
+              const meta = author ? `${author} - ${pubDate}` : pubDate;
+              html += `
+                <div>
+                  <h3><a href="${link}" target="_blank" rel="noopener noreferrer">${title}</a></h3>
+                  <p>${meta}</p>
+                  <p>${description}</p>
+                </div>
+              `;
             });
-            jQuery('div#crunch').append(data);
+            $container.append(html);
           },
           error: function(jqXHR, textStatus, errorThrown) {
-            jQuery('div#crunch').append("<strong>Status Code:</strong> " + jqXHR.status + "<br/>");     // e.g., 404, 500, or 0
-            jQuery('div#crunch').append("<strong>Error Type:</strong> " + textStatus + "<br/>");        // "timeout", "error", "abort", or "parsererror"
-            jQuery('div#crunch').append("<strong>Error Thrown:</strong> " + errorThrown + "<br/>");     // e.g., "Not Found"
-            jQuery('div#crunch').append("<strong>Server Response:</strong> " + jqXHR.responseText);
+            $container.append(`
+              <div class="rss-error">
+                <strong>Status Code:</strong> ${jqXHR.status}<br/>
+                <strong>Error Type:</strong> ${textStatus}<br/>
+                <strong>Error Thrown:</strong> ${errorThrown}<br/>
+                <strong>Server Response:</strong> ${jqXHR.responseText || 'None'}
+              </div>
+            `);
           }
         });
+      }
+      loadRssFeed('https://techcrunch.com/feed/', 'div#crunch');
         jQuery.ajax({
           url: 'https://cors-proxy.stan-stancavage.workers.dev/?url=' + encodeURI('https://www.wired.com/feed/rss/'),
           method: "GET",
