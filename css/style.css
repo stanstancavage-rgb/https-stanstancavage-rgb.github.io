@@ -221,7 +221,6 @@ textarea::placeholder {
 input[type="email"],
 input[type="tel"],
 input[type="text"],
-select,
 textarea {
   width: 98%;
   padding: 0.3rem;
@@ -237,8 +236,6 @@ div.gMaps {
 }
 
 input[type="checkbox"] {
-  border-radius: 1rem;
-  border-radius: 0.6rem;
   border: 1px solid #999;
   background-color: #eee;
 }
