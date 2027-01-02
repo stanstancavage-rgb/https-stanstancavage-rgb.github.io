@@ -581,7 +581,7 @@
                 element: $(
                   '<div class="page" id="' +
                     id +
-                    '"><ul><li class="titles"><span>name</span></li><li class="back"><a href="#">&#8592;</a></li></ul></page>',
+                    '"><ul><li class="titles"><span>name</span></li><li class="back"><a href="#">&larr; Back</a></li></ul></page>',
                 ).appendTo(_this.container)[0],
               });
               index = ctx.folders.length - 1;
@@ -745,7 +745,7 @@
           <p class="description">${_this.settings.description !== "null" ? _this.settings.description : ""}</p>
           <div class="loader"></div>
           <div class="page" id="${_this.namespace}_split_default">
-            <ul><li class="titles"><span>name</span></li></ul>
+            <ul><li class="titles"><span>Name</span></li></ul>
           </div>
         </div>
       `).appendTo($(this));
