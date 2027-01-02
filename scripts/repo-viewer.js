@@ -272,7 +272,7 @@ class RepoViewer {
   }
 
   async loadTree() {
-    const apiUrl = `https://github.com{this.settings.user}/${this.settings.name}/git/trees/${this.settings.branch}?recursive=1`;
+    const apiUrl = `https://api.github.com/repos/${this.settings.user}/${this.settings.name}/git/trees/${this.settings.branch}?recursive=1`;
     const res = await fetch(apiUrl);
     if (!res.ok) throw new Error(`GitHub API returned ${res.status}`);
 
@@ -370,7 +370,7 @@ class RepoViewer {
   async fetchAndRenderFile(fileId, filePath, parentId) {
     if (this.fileCache.has(filePath)) return this.fileCache.get(filePath);
     const url =
-      "github.com" +
+      "https://api.github.com/repos/" +
       this.settings.user +
       "/" +
       this.settings.name +
