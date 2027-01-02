@@ -745,12 +745,12 @@
           '_split_default">' +
           _this.settings.name +
           '</a></h2><p class="language">' +
-          _this.settings.language ?? '' +
-          '</p><p class="description">' +
-          _this.settings.description ?? '' +
-          '</p><div class="loader"></div><div class="page" id="' +
-          _this.namespace +
-          '_split_default"><ul><li class="titles"><span>name</span></li></ul></div></div>',
+          _this.settings.language ??
+          "" + '</p><p class="description">' + _this.settings.description ??
+          "" +
+            '</p><div class="loader"></div><div class="page" id="' +
+            _this.namespace +
+            '_split_default"><ul><li class="titles"><span>name</span></li></ul></div></div>',
       ).appendTo($(this));
     });
   };
