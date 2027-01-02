@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const title = jQuery(this).find("title").text().trim();
           // Using index + 1 so the list starts at 1 instead of 0
           $select.append(
-            `<option value="${url}">${index + 1}. ${artist} - ${title}</option>`
+            `<option value="${url}">${index + 1}. ${artist} - ${title}</option>`,
           );
         });
       // Automatically load the first track from the XML once populated
@@ -80,4 +80,3 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   stopBtn.addEventListener("click", resetPlayer);
 });
-
