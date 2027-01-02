@@ -452,7 +452,7 @@ async function initRepoPortfolio() {
   if (!nav || !container) return;
   try {
     const res = await fetch(
-      "github.com" + CONFIG.username + "/repos?sort=updated",
+      "https://api.github.com/users/" + CONFIG.username + "/repos?sort=updated",
     );
     if (!res.ok) throw new Error("HTTP " + res.status);
     const repos = await res.json();
