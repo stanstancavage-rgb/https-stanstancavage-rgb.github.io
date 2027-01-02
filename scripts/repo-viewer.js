@@ -164,11 +164,11 @@ const CodeHighlighter = {
       const hljs = await this.loadHighlightJS();
       if (hljs) {
         highlightedHTML =
-          language && hljs.getLanguage(language) ?
-          hljs.highlight(rawCode, {
-            language
-          }).value :
-          hljs.highlightAuto(rawCode).value;
+          language && hljs.getLanguage(language)
+            ? hljs.highlight(rawCode, {
+                language,
+              }).value
+            : hljs.highlightAuto(rawCode).value;
       }
     } catch (err) {
       console.warn("Highlight fallback triggered:", err);
@@ -184,7 +184,7 @@ const CodeHighlighter = {
     const codeHTML = lines
       .map(
         (line, i) =>
-        `<div class="vg-line" id="${uniqueId}-${i + 1}">${line || " "}</div>`
+          `<div class="vg-line" id="${uniqueId}-${i + 1}">${line || " "}</div>`,
       )
       .join("");
 
@@ -211,10 +211,14 @@ const CodeHighlighter = {
         const start = Math.min(lastClickedLine, lineNum);
         const end = Math.max(lastClickedLine, lineNum);
         for (let i = start; i <= end; i++) {
-          preElement.querySelector(`#${uniqueId}-${i}`)?.classList.add("vg-highlight");
+          preElement
+            .querySelector(`#${uniqueId}-${i}`)
+            ?.classList.add("vg-highlight");
         }
       } else {
-        preElement.querySelector(`#${uniqueId}-${lineNum}`)?.classList.toggle("vg-highlight");
+        preElement
+          .querySelector(`#${uniqueId}-${lineNum}`)
+          ?.classList.toggle("vg-highlight");
         lastClickedLine = lineNum;
       }
     });
@@ -262,7 +266,8 @@ class RepoViewer {
     try {
       await this.loadTree();
     } catch (err) {
-      this.container.querySelector(".loader").textContent = `Error loading repository: ${err.message}`;
+      this.container.querySelector(".loader").textContent =
+        `Error loading repository: ${err.message}`;
     }
   }
 
@@ -292,27 +297,20 @@ class RepoViewer {
         const folderId = this.namespace + "dir" + Utils.sanitizeId(item.path);
         const li = document.createElement("li");
         li.className = "dir";
-        li.innerHTML = '' + Utils.escapeHTML(itemName) + "";
+        li.innerHTML = "" + Utils.escapeHTML(itemName) + "";
         ul.appendChild(li);
         const pageDiv = document.createElement("div");
         pageDiv.className = "page";
         pageDiv.id = folderId;
         pageDiv.dataset.parent = parentPage.id;
-        pageDiv.innerHTML =
-          "" +
-          'name' +
-          '← Back' +
-          "";
+        pageDiv.innerHTML = "" + "name" + "← Back" + "";
         this.container.appendChild(pageDiv);
         folders.set(item.path, pageDiv);
       } else if (item.type === "blob") {
         const fileId = this.namespace + "file" + Utils.sanitizeId(item.path);
         const li = document.createElement("li");
         li.className = "file";
-        li.innerHTML =
-          '' +
-          Utils.escapeHTML(itemName) +
-          "";
+        li.innerHTML = "" + Utils.escapeHTML(itemName) + "";
         ul.appendChild(li);
       }
     }
@@ -332,7 +330,11 @@ class RepoViewer {
         this.updateBreadcrumbs(link.textContent, fileId);
         let filePage = this.container.querySelector("#" + fileId);
         if (!filePage) {
-          filePage = await this.fetchAndRenderFile(fileId, filePath, currentPage.id);
+          filePage = await this.fetchAndRenderFile(
+            fileId,
+            filePath,
+            currentPage.id,
+          );
         }
         if (filePage) this.transitionTo(filePage, "left");
         return;
@@ -388,7 +390,13 @@ class RepoViewer {
     if (mime.startsWith("image/")) {
       const cleanBase64 = data.content.replace(/\s/g, "");
       pageDiv.innerHTML =
-        '<img src="data:' + mime + ";base64," + cleanBase64 + '" alt="' + Utils.escapeHTML(data.name) + '" />';
+        '<img src="data:' +
+        mime +
+        ";base64," +
+        cleanBase64 +
+        '" alt="' +
+        Utils.escapeHTML(data.name) +
+        '" />';
     } else {
       const pre = document.createElement("pre");
       pageDiv.appendChild(pre);
@@ -400,7 +408,9 @@ class RepoViewer {
     return pageDiv;
   }
   updateBreadcrumbs(label, targetId) {
-    this.header.querySelectorAll("a").forEach((a) => a.classList.remove("active"));
+    this.header
+      .querySelectorAll("a")
+      .forEach((a) => a.classList.remove("active"));
     const crumb = document.createElement("a");
     crumb.href = "#";
     crumb.dataset.target = targetId;
@@ -422,10 +432,13 @@ class RepoViewer {
     if (!activePage) return;
     requestAnimationFrame(() => {
       const headerHeight = this.header.offsetHeight || 0;
-      const langHeight = this.container.querySelector(".language")?.offsetHeight || 0;
-      const descHeight = this.container.querySelector(".description")?.offsetHeight || 0;
+      const langHeight =
+        this.container.querySelector(".language")?.offsetHeight || 0;
+      const descHeight =
+        this.container.querySelector(".description")?.offsetHeight || 0;
       const pageHeight = activePage.offsetHeight || 200;
-      this.container.style.height = (headerHeight + langHeight + descHeight + pageHeight + 35) + "px";
+      this.container.style.height =
+        headerHeight + langHeight + descHeight + pageHeight + 35 + "px";
     });
   }
 }
@@ -438,7 +451,9 @@ async function initRepoPortfolio() {
   const container = document.querySelector(CONFIG.containerSelector);
   if (!nav || !container) return;
   try {
-    const res = await fetch("github.com" + CONFIG.username + "/repos?sort=updated");
+    const res = await fetch(
+      "github.com" + CONFIG.username + "/repos?sort=updated",
+    );
     if (!res.ok) throw new Error("HTTP " + res.status);
     const repos = await res.json();
     if (!repos.length) {
