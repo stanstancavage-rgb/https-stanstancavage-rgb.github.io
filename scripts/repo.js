@@ -581,7 +581,7 @@
                 element: $(
                   '<div class="page" id="' +
                     id +
-                    '"><ul><li class="titles"><span>name</span></li><li class="back"><a href="#">&larr; Back</a></li></ul></page>',
+                    '"><ul><li class="titles"><span>name</span></li><li class="back"><a href="#">&laquo; Back</a></li></ul></page>',
                 ).appendTo(_this.container)[0],
               });
               index = ctx.folders.length - 1;
