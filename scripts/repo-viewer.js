@@ -289,37 +289,30 @@ class RepoViewer {
       if (!parentPage) continue;
       const ul = parentPage.querySelector("ul");
       if (item.type === "tree") {
-        const folderId = $ {
-          this.namespace
-        }
-        _dir_$ {
-          Utils.sanitizeId(item.path)
-        };
-        // Add directory link to parent page
+        const folderId = this.namespace + "dir" + Utils.sanitizeId(item.path);
         const li = document.createElement("li");
         li.className = "dir";
-        li.innerHTML = < a href = "#"
-        data - target = "${folderId}" > $ {
-          Utils.escapeHTML(itemName)
-        } < /a>;
+        li.innerHTML = '' + Utils.escapeHTML(itemName) + "";
         ul.appendChild(li);
-        // Create sub-page for this directory
         const pageDiv = document.createElement("div");
         pageDiv.className = "page";
         pageDiv.id = folderId;
         pageDiv.dataset.parent = parentPage.id;
-        pageDiv.innerHTML = `
-• name
-• ← Back
-; this.container.appendChild(pageDiv); folders.set(item.path, pageDiv); } else if (item.type === "blob") { const fileId = ${this.namespace}file${Utils.sanitizeId(item.path)}`;
-        // Add file link to parent page
+        pageDiv.innerHTML =
+          "" +
+          'name' +
+          '← Back' +
+          "";
+        this.container.appendChild(pageDiv);
+        folders.set(item.path, pageDiv);
+      } else if (item.type === "blob") {
+        const fileId = this.namespace + "file" + Utils.sanitizeId(item.path);
         const li = document.createElement("li");
         li.className = "file";
-        li.innerHTML = < a href = "#"
-        data - target = "${fileId}"
-        data - path = "${Utils.escapeHTML(item.path)}" > $ {
-          Utils.escapeHTML(itemName)
-        } < /a>;
+        li.innerHTML =
+          '' +
+          Utils.escapeHTML(itemName) +
+          "";
         ul.appendChild(li);
       }
     }
@@ -333,36 +326,27 @@ class RepoViewer {
       e.preventDefault();
       const li = link.closest("li");
       const currentPage = link.closest(".page");
-      // 1. Clicked a File
       if (li && li.classList.contains("file")) {
         const fileId = link.dataset.target;
         const filePath = link.dataset.path;
         this.updateBreadcrumbs(link.textContent, fileId);
-        let filePage = this.container.querySelector(#$ {
-          fileId
-        });
+        let filePage = this.container.querySelector("#" + fileId);
         if (!filePage) {
           filePage = await this.fetchAndRenderFile(fileId, filePath, currentPage.id);
         }
         if (filePage) this.transitionTo(filePage, "left");
         return;
       }
-      // 2. Clicked a Folder
       if (li && li.classList.contains("dir")) {
         const targetId = link.dataset.target;
-        const targetPage = this.container.querySelector(#$ {
-          targetId
-        });
+        const targetPage = this.container.querySelector("#" + targetId);
         this.updateBreadcrumbs(link.textContent, targetId);
         if (targetPage) this.transitionTo(targetPage, "left");
         return;
       }
-      // 3. Clicked "Back"
       if (li && li.classList.contains("back")) {
         const parentId = currentPage.dataset.parent;
-        const parentPage = this.container.querySelector(#$ {
-          parentId
-        });
+        const parentPage = this.container.querySelector("#" + parentId);
         if (this.header.children.length > 1) {
           this.header.lastElementChild.remove();
           this.header.lastElementChild.classList.add("active");
@@ -370,12 +354,9 @@ class RepoViewer {
         if (parentPage) this.transitionTo(parentPage, "right");
         return;
       }
-      // 4. Clicked a Breadcrumb in 
       if (link.closest("h2")) {
         const targetId = link.dataset.target;
-        const targetPage = this.container.querySelector(#$ {
-          targetId
-        });
+        const targetPage = this.container.querySelector("#" + targetId);
         const crumbs = Array.from(this.header.querySelectorAll("a"));
         const clickedIndex = crumbs.indexOf(link);
         crumbs.slice(clickedIndex + 1).forEach((el) => el.remove());
@@ -386,8 +367,16 @@ class RepoViewer {
   }
   async fetchAndRenderFile(fileId, filePath, parentId) {
     if (this.fileCache.has(filePath)) return this.fileCache.get(filePath);
-    const url = https: //github.com{this.settings.user}/${this.settings.name}/contents/${filePath}?ref=${this.settings.branch};
-      const res = await fetch(url);
+    const url =
+      "github.com" +
+      this.settings.user +
+      "/" +
+      this.settings.name +
+      "/contents/" +
+      filePath +
+      "?ref=" +
+      this.settings.branch;
+    const res = await fetch(url);
     if (!res.ok) return null;
     const data = await res.json();
     const ext = data.name.split(".").pop().toLowerCase();
@@ -398,8 +387,8 @@ class RepoViewer {
     pageDiv.dataset.parent = parentId;
     if (mime.startsWith("image/")) {
       const cleanBase64 = data.content.replace(/\s/g, "");
-      pageDiv.innerHTML = < div class = "image" > < img src = "data:${mime};base64,${cleanBase64}"
-      alt = "${Utils.escapeHTML(data.name)}" / > < /div>;
+      pageDiv.innerHTML =
+        '<img src="data:' + mime + ";base64," + cleanBase64 + '" alt="' + Utils.escapeHTML(data.name) + '" />';
     } else {
       const pre = document.createElement("pre");
       pageDiv.appendChild(pre);
@@ -436,56 +425,52 @@ class RepoViewer {
       const langHeight = this.container.querySelector(".language")?.offsetHeight || 0;
       const descHeight = this.container.querySelector(".description")?.offsetHeight || 0;
       const pageHeight = activePage.offsetHeight || 200;
-      this.container.style.height = $ {
-        headerHeight + langHeight + descHeight + pageHeight + 35
-      }
-      px;
+      this.container.style.height = (headerHeight + langHeight + descHeight + pageHeight + 35) + "px";
     });
   }
 }
 /* ==========================================================================
-MODULE 4: App Initialization (Replaces getRepos)
+MODULE 4: App Initialization
 ========================================================================== */
 async function initRepoPortfolio() {
-    Utils.injectAssets();
-    const nav = document.querySelector(CONFIG.navSelector);
-    const container = document.querySelector(CONFIG.containerSelector);
-    if (!nav || !container) return;
-    try {
-      const res = await fetch(https: //github.com{CONFIG.username}/repos?sort=updated);
-        if (!res.ok) throw new Error(HTTP $ {
-          res.status
-        });
-        const repos = await res.json();
-        if (!repos.length) {
-          container.textContent = "No repositories found.";
-          return;
-        }
-        const renderRepo = (repo) => {
-          new RepoViewer(container, {
-            user: CONFIG.username,
-            name: repo.name,
-            language: repo.language,
-            description: repo.description,
-            branch: repo.default_branch || CONFIG.defaultBranch,
-          });
-        };
-        const fragment = document.createDocumentFragment(); repos.forEach((repo, idx) => {
-          const btn = document.createElement("button");
-          btn.className = "notranslate";
-          btn.textContent = repo.name;
-          btn.addEventListener("click", () => renderRepo(repo));
-          fragment.appendChild(btn);
-          if (idx < repos.length - 1) {
-            fragment.appendChild(document.createTextNode(" "));
-          }
-        }); nav.innerHTML = ""; nav.appendChild(fragment);
-        // Load the first repository automatically
-        renderRepo(repos[0]);
-      }
-      catch (err) {
-        console.error("Failed to fetch repositories:", err);
-        container.textContent = "Unable to load GitHub repositories.";
-      }
+  Utils.injectAssets();
+  const nav = document.querySelector(CONFIG.navSelector);
+  const container = document.querySelector(CONFIG.containerSelector);
+  if (!nav || !container) return;
+  try {
+    const res = await fetch("github.com" + CONFIG.username + "/repos?sort=updated");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const repos = await res.json();
+    if (!repos.length) {
+      container.textContent = "No repositories found.";
+      return;
     }
-    document.addEventListener("DOMContentLoaded", initRepoPortfolio);
+    const renderRepo = (repo) => {
+      new RepoViewer(container, {
+        user: CONFIG.username,
+        name: repo.name,
+        language: repo.language,
+        description: repo.description,
+        branch: repo.default_branch || CONFIG.defaultBranch,
+      });
+    };
+    const fragment = document.createDocumentFragment();
+    repos.forEach((repo, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "notranslate";
+      btn.textContent = repo.name;
+      btn.addEventListener("click", () => renderRepo(repo));
+      fragment.appendChild(btn);
+      if (idx < repos.length - 1) {
+        fragment.appendChild(document.createTextNode(" "));
+      }
+    });
+    nav.innerHTML = "";
+    nav.appendChild(fragment);
+    renderRepo(repos[0]);
+  } catch (err) {
+    console.error("Failed to fetch repositories:", err);
+    container.textContent = "Unable to load GitHub repositories.";
+  }
+}
+document.addEventListener("DOMContentLoaded", initRepoPortfolio);
