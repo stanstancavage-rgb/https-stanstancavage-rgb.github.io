@@ -41,7 +41,6 @@ const MIME_MAP = {
    ========================================================================== */
 
 const Utils = {
-  // Properly decodes UTF-8 Base64 strings from GitHub API (replaces deprecated escape/unescape)
   decodeBase64UTF8(base64) {
     const clean = base64.replace(/\s/g, "");
     const binary = atob(clean);
@@ -159,20 +158,20 @@ const CodeHighlighter = {
   },
 
   async render(preElement, rawCode, language) {
-    const hljs = await this.loadHighlightJS();
     let highlightedHTML = Utils.escapeHTML(rawCode);
 
-    if (hljs) {
-      try {
+    try {
+      const hljs = await this.loadHighlightJS();
+      if (hljs) {
         highlightedHTML =
           language && hljs.getLanguage(language) ?
           hljs.highlight(rawCode, {
             language
           }).value :
           hljs.highlightAuto(rawCode).value;
-      } catch (err) {
-        console.warn("Highlight fallback triggered:", err);
       }
+    } catch (err) {
+      console.warn("Highlight fallback triggered:", err);
     }
 
     const lines = highlightedHTML.split("\n");
@@ -246,7 +245,7 @@ class RepoViewer {
   async init() {
     this.target.innerHTML = `
       <div class="repo">
-        <h2><a data-target="${this.namespace}_root" class="active">${Utils.escapeHTML(this.settings.name)}</a></h2>
+        <h2><a href="#" data-target="${this.namespace}_root" class="active">${Utils.escapeHTML(this.settings.name)}</a></h2>
         <p class="language">${Utils.escapeHTML(this.settings.language || "Repository")}</p>
         <p class="description">${Utils.escapeHTML(this.settings.description || "")}</p>
         <div class="loader">Loading repository files...</div>
@@ -268,220 +267,225 @@ class RepoViewer {
   }
 
   async loadTree() {
-      const apiUrl = `https://github.com{this.settings.user}/${this.settings.name}/git/trees/${this.settings.branch}?recursive=1`;
-      const res = await fetch(apiUrl);
-      if (!res.ok) throw new Error(`GitHub API returned ${res.status}`);
+    const apiUrl = `https://github.com{this.settings.user}/${this.settings.name}/git/trees/${this.settings.branch}?recursive=1`;
+    const res = await fetch(apiUrl);
+    if (!res.ok) throw new Error(`GitHub API returned ${res.status}`);
 
-      const data = await res.json();
-      const folders = new Map();
-      folders.set("", this.container.querySelector(`#${this.namespace}_root`));
+    const data = await res.json();
+    const folders = new Map();
+    folders.set("", this.container.querySelector(`#${this.namespace}_root`));
 
-      // Sort folders before files alphabetically
-      const sortedTree = (data.tree || []).sort((a, b) => {
+    // Sort folders before files alphabetically
+    const sortedTree = (data.tree || []).sort((a, b) => {
+      if (a.type !== b.type) return a.type === "tree" ? -1 : 1;
+      return a.path.localeCompare(b.path);
+    });
 
-        if (a.type !== b.type) return a.type === "tree" ? -1 : 1;
-        return a.path.localeCompare(b.path);
-      });
-      for (const item of sortedTree) {
-        const parts = item.path.split("/");
-        const itemName = parts.pop();
-        const parentPath = parts.join("/");
-        const parentPage = folders.get(parentPath);
-        if (!parentPage) continue;
-        const ul = parentPage.querySelector("ul");
-        if (item.type === "tree") {
-          const folderId = $ {
-            this.namespace
-          }
-          _dir_$ {
-            Utils.sanitizeId(item.path)
-          };
-          // Add directory link to parent page
-          const li = document.createElement("li");
-          li.className = "dir";
-          li.innerHTML = < a href = "#"
-          data - target = "${folderId}" > $ {
-            Utils.escapeHTML(itemName)
-          } < /a>;
-          ul.appendChild(li);
-          // Create sub-page for this directory
-          const pageDiv = document.createElement("div");
-          pageDiv.className = "page";
-          pageDiv.id = folderId;
-          pageDiv.dataset.parent = parentPage.id;
-          pageDiv.innerHTML = `
-          • name
-          • ← Back
-          ;
-          this.container.appendChild(pageDiv);
-          folders.set(item.path, pageDiv);
-        } else if (item.type === "blob") {
-          const fileId = $ {
-            this.namespace
-          }
-          file$ {
-            Utils.sanitizeId(item.path)
-          };
-          const li = document.createElement("li");
-          li.className = "file";
-          li.innerHTML = $ {
-            Utils.escapeHTML(itemName)
-          }
-          `;
-ul.appendChild(li);
-}
-}
-this.container.classList.add("loaded");
-this.updateHeight(this.container.querySelector(".page.active"));
-}
-bindEvents() {
-this.container.addEventListener("click", async (e) => {
-const link = e.target.closest("a");
-if (!link || !this.container.contains(link)) return;
-e.preventDefault();
-const li = link.closest("li");
-const currentPage = link.closest(".page");
-// 1. Clicked a File
-if (li && li.classList.contains("file")) {
-const fileId = link.dataset.target;
-const filePath = link.dataset.path;
-this.updateBreadcrumbs(link.textContent, fileId);
-let filePage = this.container.querySelector(#${fileId});
-if (!filePage) {
-filePage = await this.fetchAndRenderFile(fileId, filePath, currentPage.id);
-}
-if (filePage) this.transitionTo(filePage, "left");
-return;
-}
-// 2. Clicked a Folder
-if (li && li.classList.contains("dir")) {
-const targetId = link.dataset.target;
-const targetPage = this.container.querySelector(#${targetId});
-this.updateBreadcrumbs(link.textContent, targetId);
-if (targetPage) this.transitionTo(targetPage, "left");
-return;
-}
-// 3. Clicked "Back"
-if (li && li.classList.contains("back")) {
-const parentId = currentPage.dataset.parent;
-const parentPage = this.container.querySelector(#${parentId});
-if (this.header.children.length > 1) {
-this.header.lastElementChild.remove();
-this.header.lastElementChild.classList.add("active");
-}
-if (parentPage) this.transitionTo(parentPage, "right");
-return;
-}
-// 4. Clicked a Breadcrumb in 
-if (link.closest("h2")) {
-const targetId = link.dataset.target;
-const targetPage = this.container.querySelector(#${targetId});
-const crumbs = Array.from(this.header.querySelectorAll("a"));
-const clickedIndex = crumbs.indexOf(link);
-crumbs.slice(clickedIndex + 1).forEach((el) => el.remove());
-link.classList.add("active");
-if (targetPage) this.transitionTo(targetPage, "right");
-}
-});
-}
-async fetchAndRenderFile(fileId, filePath, parentId) {
-if (this.fileCache.has(filePath)) return this.fileCache.get(filePath);
-const url = https://github.com{this.settings.user}/${this.settings.name}/contents/${filePath}?ref=${this.settings.branch};
-const res = await fetch(url);
-if (!res.ok) return null;
-const data = await res.json();
-const ext = data.name.split(".").pop().toLowerCase();
-const mime = MIME_MAP[ext] || "text/plain";
-const pageDiv = document.createElement("div");
-pageDiv.className = "file page";
-pageDiv.id = fileId;
-pageDiv.dataset.parent = parentId;
-if (mime.startsWith("image/")) {
-const cleanBase64 = data.content.replace(/\s/g, "");
-pageDiv.innerHTML = <div class="image"> <img src="data:${mime};base64,${cleanBase64}" alt="${Utils.escapeHTML(data.name)}" /> </div>;
-} else {
-const pre = document.createElement("pre");
-pageDiv.appendChild(pre);
-const decodedText = Utils.decodeBase64UTF8(data.content);
-await CodeHighlighter.render(pre, decodedText, EXT_MAP[ext]);
-}
-this.container.appendChild(pageDiv);
-this.fileCache.set(filePath, pageDiv);
-return pageDiv;
-}
-updateBreadcrumbs(label, targetId) {
-this.header.querySelectorAll("a").forEach((a) => a.classList.remove("active"));
-const crumb = document.createElement("a");
-crumb.dataset.target = targetId;
-crumb.className = "active";
-crumb.textContent = label;
-this.header.appendChild(crumb);
-}
-transitionTo(nextPage, direction) {
-const activePage = this.container.querySelector(".page.active");
-if (activePage && activePage !== nextPage) {
-activePage.classList.remove("active");
-if (direction === "left") activePage.classList.add("left");
-}
-nextPage.classList.remove("left");
-nextPage.classList.add("active");
-this.updateHeight(nextPage);
-}
-updateHeight(activePage) {
-if (!activePage) return;
-requestAnimationFrame(() => {
-const headerHeight = this.header.offsetHeight || 0;
-const langHeight = this.container.querySelector(".language")?.offsetHeight || 0;
-const descHeight = this.container.querySelector(".description")?.offsetHeight || 0;
-const pageHeight = activePage.offsetHeight || 200;
-this.container.style.height = ${headerHeight + langHeight + descHeight + pageHeight + 35}px;
-});
-}
+    for (const item of sortedTree) {
+      const parts = item.path.split("/");
+      const itemName = parts.pop();
+      const parentPath = parts.join("/");
+      const parentPage = folders.get(parentPath);
+      if (!parentPage) continue;
+      const ul = parentPage.querySelector("ul");
+      if (item.type === "tree") {
+        const folderId = $ {
+          this.namespace
+        }
+        _dir_$ {
+          Utils.sanitizeId(item.path)
+        };
+        // Add directory link to parent page
+        const li = document.createElement("li");
+        li.className = "dir";
+        li.innerHTML = < a href = "#"
+        data - target = "${folderId}" > $ {
+          Utils.escapeHTML(itemName)
+        } < /a>;
+        ul.appendChild(li);
+        // Create sub-page for this directory
+        const pageDiv = document.createElement("div");
+        pageDiv.className = "page";
+        pageDiv.id = folderId;
+        pageDiv.dataset.parent = parentPage.id;
+        pageDiv.innerHTML = `
+• name
+• ← Back
+; this.container.appendChild(pageDiv); folders.set(item.path, pageDiv); } else if (item.type === "blob") { const fileId = ${this.namespace}file${Utils.sanitizeId(item.path)}`;
+        // Add file link to parent page
+        const li = document.createElement("li");
+        li.className = "file";
+        li.innerHTML = < a href = "#"
+        data - target = "${fileId}"
+        data - path = "${Utils.escapeHTML(item.path)}" > $ {
+          Utils.escapeHTML(itemName)
+        } < /a>;
+        ul.appendChild(li);
+      }
+    }
+    this.container.classList.add("loaded");
+    this.updateHeight(this.container.querySelector(".page.active"));
+  }
+  bindEvents() {
+    this.container.addEventListener("click", async (e) => {
+      const link = e.target.closest("a");
+      if (!link || !this.container.contains(link)) return;
+      e.preventDefault();
+      const li = link.closest("li");
+      const currentPage = link.closest(".page");
+      // 1. Clicked a File
+      if (li && li.classList.contains("file")) {
+        const fileId = link.dataset.target;
+        const filePath = link.dataset.path;
+        this.updateBreadcrumbs(link.textContent, fileId);
+        let filePage = this.container.querySelector(#$ {
+          fileId
+        });
+        if (!filePage) {
+          filePage = await this.fetchAndRenderFile(fileId, filePath, currentPage.id);
+        }
+        if (filePage) this.transitionTo(filePage, "left");
+        return;
+      }
+      // 2. Clicked a Folder
+      if (li && li.classList.contains("dir")) {
+        const targetId = link.dataset.target;
+        const targetPage = this.container.querySelector(#$ {
+          targetId
+        });
+        this.updateBreadcrumbs(link.textContent, targetId);
+        if (targetPage) this.transitionTo(targetPage, "left");
+        return;
+      }
+      // 3. Clicked "Back"
+      if (li && li.classList.contains("back")) {
+        const parentId = currentPage.dataset.parent;
+        const parentPage = this.container.querySelector(#$ {
+          parentId
+        });
+        if (this.header.children.length > 1) {
+          this.header.lastElementChild.remove();
+          this.header.lastElementChild.classList.add("active");
+        }
+        if (parentPage) this.transitionTo(parentPage, "right");
+        return;
+      }
+      // 4. Clicked a Breadcrumb in 
+      if (link.closest("h2")) {
+        const targetId = link.dataset.target;
+        const targetPage = this.container.querySelector(#$ {
+          targetId
+        });
+        const crumbs = Array.from(this.header.querySelectorAll("a"));
+        const clickedIndex = crumbs.indexOf(link);
+        crumbs.slice(clickedIndex + 1).forEach((el) => el.remove());
+        link.classList.add("active");
+        if (targetPage) this.transitionTo(targetPage, "right");
+      }
+    });
+  }
+  async fetchAndRenderFile(fileId, filePath, parentId) {
+    if (this.fileCache.has(filePath)) return this.fileCache.get(filePath);
+    const url = https: //github.com{this.settings.user}/${this.settings.name}/contents/${filePath}?ref=${this.settings.branch};
+      const res = await fetch(url);
+    if (!res.ok) return null;
+    const data = await res.json();
+    const ext = data.name.split(".").pop().toLowerCase();
+    const mime = MIME_MAP[ext] || "text/plain";
+    const pageDiv = document.createElement("div");
+    pageDiv.className = "file page";
+    pageDiv.id = fileId;
+    pageDiv.dataset.parent = parentId;
+    if (mime.startsWith("image/")) {
+      const cleanBase64 = data.content.replace(/\s/g, "");
+      pageDiv.innerHTML = < div class = "image" > < img src = "data:${mime};base64,${cleanBase64}"
+      alt = "${Utils.escapeHTML(data.name)}" / > < /div>;
+    } else {
+      const pre = document.createElement("pre");
+      pageDiv.appendChild(pre);
+      const decodedText = Utils.decodeBase64UTF8(data.content);
+      await CodeHighlighter.render(pre, decodedText, EXT_MAP[ext]);
+    }
+    this.container.appendChild(pageDiv);
+    this.fileCache.set(filePath, pageDiv);
+    return pageDiv;
+  }
+  updateBreadcrumbs(label, targetId) {
+    this.header.querySelectorAll("a").forEach((a) => a.classList.remove("active"));
+    const crumb = document.createElement("a");
+    crumb.href = "#";
+    crumb.dataset.target = targetId;
+    crumb.className = "active";
+    crumb.textContent = label;
+    this.header.appendChild(crumb);
+  }
+  transitionTo(nextPage, direction) {
+    const activePage = this.container.querySelector(".page.active");
+    if (activePage && activePage !== nextPage) {
+      activePage.classList.remove("active");
+      if (direction === "left") activePage.classList.add("left");
+    }
+    nextPage.classList.remove("left");
+    nextPage.classList.add("active");
+    this.updateHeight(nextPage);
+  }
+  updateHeight(activePage) {
+    if (!activePage) return;
+    requestAnimationFrame(() => {
+      const headerHeight = this.header.offsetHeight || 0;
+      const langHeight = this.container.querySelector(".language")?.offsetHeight || 0;
+      const descHeight = this.container.querySelector(".description")?.offsetHeight || 0;
+      const pageHeight = activePage.offsetHeight || 200;
+      this.container.style.height = $ {
+        headerHeight + langHeight + descHeight + pageHeight + 35
+      }
+      px;
+    });
+  }
 }
 /* ==========================================================================
 MODULE 4: App Initialization (Replaces getRepos)
 ========================================================================== */
 async function initRepoPortfolio() {
-Utils.injectAssets();
-const nav = document.querySelector(CONFIG.navSelector);
-const container = document.querySelector(CONFIG.containerSelector);
-if (!nav || !container) return;
-try {
-const res = await fetch(https://github.com{CONFIG.username}/repos?sort=updated);
-if (!res.ok) throw new Error(HTTP ${res.status});
-const repos = await res.json();
-if (!repos.length) {
-container.textContent = "No repositories found.";
-return;
-}
-const renderRepo = (repo) => {
-new RepoViewer(container, {
-user: CONFIG.username,
-name: repo.name,
-language: repo.language,
-description: repo.description,
-branch: repo.default_branch || CONFIG.defaultBranch,
-});
-};
-// Build navigation buttons cleanly without inline onclick strings
-const fragment = document.createDocumentFragment();
-repos.forEach((repo, idx) => {
-const btn = document.createElement("button");
-btn.className = "notranslate";
-btn.textContent = repo.name;
-btn.addEventListener("click", () => renderRepo(repo));
-fragment.appendChild(btn);
-if (idx < repos.length - 1) {
-fragment.appendChild(document.createTextNode(" "));
-}
-});
-nav.innerHTML = "";
-nav.appendChild(fragment);
-// Load the first repository automatically
-renderRepo(repos[0]);
-} catch (err) {
-console.error("Failed to fetch repositories:", err);
-container.textContent = "Unable to load GitHub repositories.";
-}
-}
-document.addEventListener("DOMContentLoaded", initRepoPortfolio);
+    Utils.injectAssets();
+    const nav = document.querySelector(CONFIG.navSelector);
+    const container = document.querySelector(CONFIG.containerSelector);
+    if (!nav || !container) return;
+    try {
+      const res = await fetch(https: //github.com{CONFIG.username}/repos?sort=updated);
+        if (!res.ok) throw new Error(HTTP $ {
+          res.status
+        });
+        const repos = await res.json();
+        if (!repos.length) {
+          container.textContent = "No repositories found.";
+          return;
+        }
+        const renderRepo = (repo) => {
+          new RepoViewer(container, {
+            user: CONFIG.username,
+            name: repo.name,
+            language: repo.language,
+            description: repo.description,
+            branch: repo.default_branch || CONFIG.defaultBranch,
+          });
+        };
+        const fragment = document.createDocumentFragment(); repos.forEach((repo, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "notranslate";
+          btn.textContent = repo.name;
+          btn.addEventListener("click", () => renderRepo(repo));
+          fragment.appendChild(btn);
+          if (idx < repos.length - 1) {
+            fragment.appendChild(document.createTextNode(" "));
+          }
+        }); nav.innerHTML = ""; nav.appendChild(fragment);
+        // Load the first repository automatically
+        renderRepo(repos[0]);
+      }
+      catch (err) {
+        console.error("Failed to fetch repositories:", err);
+        container.textContent = "Unable to load GitHub repositories.";
+      }
+    }
+    document.addEventListener("DOMContentLoaded", initRepoPortfolio);
