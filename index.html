@@ -123,19 +123,6 @@
             }
           });
         }
-        jQuery.ajax({
-          url: 'https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/playlist.xml',
-          method: "GET",
-          dataType: "xml",
-          success: function(playlist) {
-            jQuery(playlist).find('track').each(function(index, element) {
-              jQuery('select#track').append("<option value='" + encodeURI(jQuery(this).find('url').text()) + "'>" + index + ". " + jQuery(this).find('artist').text() + " - " + jQuery(this).find('title').text() + "</option>");
-            });
-          },
-          error: function(xhr, status, error) {
-            jQuery('div#musicPlayer').html("Error fetching playlist: " + error);
-          }
-        });
         if (sessionStorage.getItem('playerVisibility') === 'hidden') {
           jQuery('div#musicPlayer select').hide();
           jQuery('div#musicPlayer span').hide();
