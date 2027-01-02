@@ -485,7 +485,7 @@
       _this.settings.css !== "" &&
       $("#repojs_css").length <= 0
     )
-      $("body").prepend($('<style id="repojs_css">').html(_this.settings.css));
+    $("body").prepend($('<style id="repojs_css">').html(_this.settings.css));
 
     // Query Github Tree API
     $.ajax({
@@ -745,9 +745,9 @@
           '_split_default">' +
           _this.settings.name +
           '</a></h2><p class="language">' +
-          _this.settings.language +
+          _this.settings.language || '' +
           '</p><p class="description">' +
-          _this.settings.description +
+          _this.settings.description || '' +
           '</p><div class="loader"></div><div class="page" id="' +
           _this.namespace +
           '_split_default"><ul><li class="titles"><span>name</span></li></ul></div></div>',
