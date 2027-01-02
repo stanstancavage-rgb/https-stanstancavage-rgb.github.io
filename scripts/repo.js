@@ -721,6 +721,7 @@
             el = el.length
               ? el
               : _this.container.find(".page").eq(link.index());
+
             if (link[0] !== _this.container.find("h1 a")[0])
               link.addClass("active");
             _this.container
