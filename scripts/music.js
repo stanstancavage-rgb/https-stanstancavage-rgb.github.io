@@ -1,85 +1,83 @@
-// Create an audio object
-let audio = new Audio();
-// Add Event Listener to document
+// Create a single reusable audio object
+const audio = new Audio();
 document.addEventListener("DOMContentLoaded", function () {
-  // Hide pause button
-  document.getElementById("pauseBtn").style.display = "none";
   const select = document.getElementById("track");
   const slider = document.getElementById("myRange");
   const pauseBtn = document.getElementById("pauseBtn");
-  const clock = document.getElementById("time");
   const playBtn = document.getElementById("playBtn");
-  audio = new Audio(
-    "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/All%20Summer%20Long.mp3",
-  );
-  audio.addEventListener("timeupdate", (event) => {
-    // Check for duration to avoid dividing by NaN before metadata loads
-    if (audio.duration) {
-      if (audio.currentTime === audio.duration) {
-        audio.currentTime = 0;
-        slider.value = 0;
-        pauseBtn.style.display = "none";
-        document.getElementById("time").textContent = "0:00";
-        document.getElementById("playBtn").style.display = "inline";
-      } else {
-        slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
-        document.getElementById("time").textContent =
-          Math.floor(audio.currentTime / 60) +
-          ":" +
-          String(Math.round(audio.currentTime % 60)).padStart(2, "0");
-      }
-    }
-  });
-  // Allow the user to seek by dragging the slider
-  slider.addEventListener("input", (event) => {
-    if (audio.duration) {
-      audio.currentTime = Math.floor((slider.value / 100) * audio.duration);
-    }
-  });
-  select.addEventListener("change", (event) => {
-    audio.currentTime = 0;
-    pauseBtn.style.display = "none";
+  const stopBtn = document.getElementById("stopBtn"); // Defined missing reference
+  const clock = document.getElementById("time");
+  // Hide pause button initially
+  pauseBtn.style.display = "none";
+  // Helper function to reset UI and audio state
+  function resetPlayer() {
     audio.pause();
+    audio.currentTime = 0;
     slider.value = 0;
-    playBtn.style.display = "inline";
     clock.textContent = "0:00";
-    audio = new Audio(document.getElementById("track").value);
-    audio.addEventListener("timeupdate", () => {
-      // Check for duration to avoid dividing by NaN before metadata loads
-      if (audio.duration) {
-        if (audio.currentTime === audio.duration) {
-          audio.currentTime = 0;
-          slider.value = 0;
-          pauseBtn.style.display = "none";
-          clock.textContent = "0:00";
-          playBtn.style.display = "inline";
-        } else {
-          slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
-          clock.textContent =
-            Math.floor(audio.currentTime / 60) +
-            ":" +
-            String(Math.round(audio.currentTime % 60)).padStart(2, "0");
-        }
+    pauseBtn.style.display = "none";
+    playBtn.style.display = "inline";
+  }
+  // Fetch XML Playlist
+  jQuery.ajax({
+    url: "https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/music/playlist.xml",
+    method: "GET",
+    dataType: "xml",
+    success: function (playlist) {
+      const $select = jQuery(select); // Wrap in jQuery so .append() parses HTML strings
+      jQuery(playlist)
+        .find("track")
+        .each(function (index) {
+          const url = encodeURI(jQuery(this).find("url").text().trim());
+          const artist = jQuery(this).find("artist").text().trim();
+          const title = jQuery(this).find("title").text().trim();
+          // Using index + 1 so the list starts at 1 instead of 0
+          $select.append(
+            `<option value="${url}">${index + 1}. ${artist} - ${title}</option>`
+          );
+        });
+      // Automatically load the first track from the XML once populated
+      if (select.options.length > 0) {
+        audio.src = select.value;
       }
-    });
+    },
+    error: function (xhr, status, error) {
+      jQuery("div#musicPlayer").html("Error fetching playlist: " + error);
+    },
   });
-  audio.addEventListener("canplaythrough", (event) => {
-    // Add event listeners to buttons
-    playBtn.addEventListener("click", function () {
-      playBtn.style.display = "none";
+  // Attach Audio Event Listeners ONCE (reuse the same audio object)
+  audio.addEventListener("timeupdate", () => {
+    if (audio.duration) {
+      slider.value = Math.floor((audio.currentTime / audio.duration) * 100);
+      const mins = Math.floor(audio.currentTime / 60);
+      const secs = String(Math.floor(audio.currentTime % 60)).padStart(2, "0");
+      clock.textContent = `${mins}:${secs}`;
+    }
+  });
+  // Use the built-in 'ended' event instead of checking currentTime === duration
+  audio.addEventListener("ended", resetPlayer);
+  // UI Control Listeners
+  slider.addEventListener("input", () => {
+    if (audio.duration) {
+      audio.currentTime = (slider.value / 100) * audio.duration;
+    }
+  });
+  select.addEventListener("change", () => {
+    resetPlayer();
+    audio.src = select.value; // Swap the source instead of creating a new Audio()
+  });
+  playBtn.addEventListener("click", () => {
+    if (audio.src) {
       audio.play();
+      playBtn.style.display = "none";
       pauseBtn.style.display = "inline";
-    });
-    pauseBtn.addEventListener("click", function () {
-      pauseBtn.style.display = "none";
-      audio.pause();
-      playBtn.style.display = "inline";
-    });
-    stopBtn.addEventListener("click", function () {
-      audio.currentTime = 0;
-      pauseBtn.style.display = "none";
-      audio.pause();
-      playBtn.style.display = "inline";
-    });
+    }
   });
+  pauseBtn.addEventListener("click", () => {
+    audio.pause();
+    pauseBtn.style.display = "none";
+    playBtn.style.display = "inline";
+  });
+  stopBtn.addEventListener("click", resetPlayer);
 });
+
