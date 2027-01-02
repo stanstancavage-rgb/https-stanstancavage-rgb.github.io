@@ -42,8 +42,12 @@
     <footer>
       © <script type="text/javascript">document.write(moment(Date.now()).format('YYYY'));</script> https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/<br/>All Rights Reserved. Last updated on <script type="text/javascript">document.write(moment(Date.now()).format('LL'));</script>
     </footer>
-    <script type="text/javascript" src="../scripts/repo-viewer.js"></script>
+    <script type="text/javascript" src="https://unpkg.com/repowidget/dist/repoWidget.min.js"></script>
     <script type="text/javascript">
+      createRepoWidget({
+        username: 'stanstancavage-rgb',
+        containerId: 'spot3',
+      });
       if (window.self === window.top) {
         window.location.replace('https://stanstancavage-rgb.github.io/https-stanstancavage-rgb.github.io/');
       }
