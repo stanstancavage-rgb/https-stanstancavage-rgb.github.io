@@ -268,15 +268,15 @@
  * http://darcyclarke.me/
  */
 
-function getRepos() {
-  jQuery.ajax({
+(function ($) {
+  $.ajax({
     url: "https://api.github.com/users/stanstancavage-rgb/repos",
     type: "GET",
     dataType: "jsonp",
     success: function (response) {
       // Loop using jQuery's $.each or native .forEach()
       var index = 0;
-      jQuery("div#spot3").repo({
+      $("div#spot3").repo({
         user: "stanstancavage-rgb",
         name: response.data[index].name,
         language: response.data[index].language,
@@ -284,7 +284,7 @@ function getRepos() {
         branch: "main",
       });
       for (; index < response.data.length;) {
-        jQuery("nav").append(
+        $("nav").append(
           "<button class=\"notranslate\" onclick=\"jQuery('div#spot3').empty();jQuery('div#spot3').repo({user:'stanstancavage-rgb',name:'" +
             response.data[index].name +
             "',language:'" +
@@ -296,7 +296,7 @@ function getRepos() {
             "</button>",
         );
         if (index < response.data.length - 1) {
-          jQuery("nav").append(" ");
+          $("nav").append(" ");
         }
         index++;
       }
@@ -305,7 +305,8 @@ function getRepos() {
       if (console && console.log) console.log("Request Error:", response);
     },
   });
-}
+})(jQuery);
+
 (function ($) {
   // Github repo
   $.fn.repo = function (options) {
